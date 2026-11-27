@@ -785,3 +785,5 @@ button.qd-task__go:hover .qd-task__title { color: var(--qd-primary); }
 }
 .qd-college__drive .qd-ic { flex: none; margin-top: 2px; color: var(--qd-muted); }
 
+/* Feature placeholder slots — the pivot's blank canvases. */
+.qd-feature { min-height: 60vh; }

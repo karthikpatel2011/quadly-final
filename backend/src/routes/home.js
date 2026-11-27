@@ -168,12 +168,6 @@ router.get('/home', async (req, res) => {
     // Hired state: the manager only hands out work after the student joins
     // the company (the Workspace first-day flow, backend/data/
     // job-onboarding.json). Until then Home says so — no missions shown.
-    const jobDoc = readJSON('job-onboarding.json', null);
-    const myJob = jobDoc?.[email] ?? null;
-    const companyJoined = Boolean(myJob?.steps?.card);
-    // Work-ready: the entire first-day flow is done (card taken AND the
-    // first ticket raised) — the Home screen switches to the work view.
-    const workReady = Boolean(myJob?.steps?.firstday);
     // Manual streak freeze state (POST /api/dashboard/freeze writes dash.frozen).
     const dash = session.account.dashboard || {};
     const frozenDays = Array.isArray(dash.frozen) ? dash.frozen.map(String) : [];
@@ -218,9 +212,6 @@ router.get('/home', async (req, res) => {
         frozenToday,
         canFreeze: !frozenToday && !countedToday && !freezeCooldown,
         activity,
-        companyJoined,
-        workReady,
-        company: companyJoined ? String(myJob.company || '') : null,
       },
     };
   } catch {

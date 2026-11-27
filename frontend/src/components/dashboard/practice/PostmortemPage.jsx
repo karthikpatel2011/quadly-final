@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiFetch } from '../../../lib/api.js';
-import { gotoRoute } from './PracticeHome.jsx';
+import gotoRoute from '../nav.js';
 
 // Postmortem & Defend — the write-up after the incident. A fixed template,
 // a rubric the code partly computes (the root-cause call comes from the
@@ -117,7 +117,7 @@ export default function PostmortemPage() {
         <div className="qd-p__err qd-card" role="alert">
           <h2 className="qd-h2">No incident selected</h2>
           <p className="qd-muted">Resolve an incident first — the postmortem is the write-up after it.</p>
-          <button type="button" className="qd-btn qd-btn--primary" onClick={() => gotoRoute('/app/practice')}>Back to Practice</button>
+          <button type="button" className="qd-btn qd-btn--primary" onClick={() => gotoRoute('/app')}>Back to Home</button>
         </div>
       </div>
     );

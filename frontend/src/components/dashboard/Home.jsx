@@ -53,15 +53,6 @@ function fmtDay(iso) {
   return new Date(`${String(iso).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 }
 
-// Category → the workspace where the task is actually done. Categories with
-// no built home yet (ship, apply) render as plain rows — never a dead link.
-const MISSION_DEST = {
-  learn: '/app/practice',
-  ship: '/app/practice',
-  interview: '/app/interviews',
-  network: '/app/squad',
-};
-
 const CAT_ICON = {
   learn: 'code',
   interview: 'mics',
@@ -74,7 +65,6 @@ const CAT_ICON = {
    anchor — a minutes capsule, or the green check once it's verified. Kept
    deliberately short; the detail sentence lives in the row's tooltip. */
 function MissionRow({ mission }) {
-  const dest = MISSION_DEST[mission.category];
   const inner = (
     <>
       <span className={`qs-row__ic qs-row__ic--${mission.category}`}><Icon name={CAT_ICON[mission.category] || 'code'} size={18} /></span>
@@ -90,13 +80,7 @@ function MissionRow({ mission }) {
   );
   return (
     <li className={`qs-row${mission.done ? ' is-done' : ''}`}>
-      {dest ? (
-        <button type="button" className="qs-row__go" onClick={() => gotoRoute(dest)} title={mission.detail || mission.title}>
-          {inner}
-        </button>
-      ) : (
-        <div className="qs-row__go qs-row__go--flat" title={mission.detail || mission.title}>{inner}</div>
-      )}
+      <div className="qs-row__go qs-row__go--flat" title={mission.detail || mission.title}>{inner}</div>
     </li>
   );
 }
@@ -623,10 +607,6 @@ export default function Home() {
   const squadDone = squadInfo ? squadInfo.members.filter((m) => m.doneToday).length : 0;
   const avatarNum = (t?.avatar || '').replace(/[^0-9]/g, '');
   const pulse = data?.pulse?.status === 'ok' ? data.pulse.data : null;
-  // Hired at the company? The manager hands out work only after the student
-  // joins (the Workspace first-day flow) — before that, Home says so.
-  const joined = t?.companyJoined === true;
-  const companyName = t?.company || null;
   // The personal best: the busiest verified day on record (activity is a
   // day → completed-tasks count, straight from the done-map).
   const highestDay = t?.activity
@@ -711,22 +691,10 @@ export default function Home() {
               <section className="qs-card" aria-label="From your manager">
                 <header className="qs-card__head">
                   <h3 className="qs-card__title">From your manager</h3>
-                  <span className="qs-card__meta">{joined && t?.plan ? `Day ${t.plan.dayNumber} of ${t.plan.totalDays} · ends ${fmtDay(t.plan.endsAt)}` : ''}</span>
+                  <span className="qs-card__meta">{t?.plan ? `Day ${t.plan.dayNumber} of ${t.plan.totalDays} · ends ${fmtDay(t.plan.endsAt)}` : ''}</span>
                 </header>
 
-                {!joined ? (
-                  <div className="qd-empty">
-                    <p className="qd-empty__title">You didn’t join the company yet.</p>
-                    <p className="qd-muted">
-                      {companyName
-                        ? `${companyName} is holding your desk. Join — the short interview, your company repo, VS Code, and your ID card — and your manager starts handing you the daily work.`
-                        : 'A company is holding your desk. Join — the short interview, your company repo, VS Code, and your ID card — and your manager starts handing you the daily work.'}
-                    </p>
-                    <button type="button" className="qs-cta" onClick={() => gotoRoute('/app/practice')}>
-                      Join the company
-                    </button>
-                  </div>
-                ) : t && !t.hasPlan ? (
+                {t && !t.hasPlan ? (
                   <div className="qd-empty">
                     <p className="qd-empty__title">Your plan is eight questions away.</p>
                     <p className="qd-muted">

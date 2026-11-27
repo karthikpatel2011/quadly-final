@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../../lib/api.js';
 import gsap from 'gsap';
-import { gotoRoute } from './PracticeHome.jsx';
+import gotoRoute from '../nav.js';
 
 // Incident Room — the student is the on-call. Evidence is server-scripted;
 // every action costs simulated minutes; the reveal happens once. Keyboard
@@ -189,7 +189,7 @@ export default function IncidentRoom() {
         <div className="qd-p__err qd-card" role="alert">
           <h2 className="qd-h2">That incident is not available</h2>
           <p className="qd-muted">It may have been removed from the library. Pick one from the Practice home.</p>
-          <button type="button" className="qd-btn qd-btn--primary" onClick={() => gotoRoute('/app/practice')}>Back to Practice</button>
+          <button type="button" className="qd-btn qd-btn--primary" onClick={() => gotoRoute('/app')}>Back to Home</button>
         </div>
       </div>
     );
@@ -201,7 +201,7 @@ export default function IncidentRoom() {
         <div className="qd-p__err qd-card" role="note">
           <h2 className="qd-h2">That’s this week’s free incidents used</h2>
           <p className="qd-muted">The free plan includes a few incident rooms a week; the next window opens on Monday. The daily drill stays free every day, and unfinished rooms can always be resumed.</p>
-          <button type="button" className="qd-btn qd-btn--primary" onClick={() => gotoRoute('/app/practice')}>Back to Practice</button>
+          <button type="button" className="qd-btn qd-btn--primary" onClick={() => gotoRoute('/app')}>Back to Home</button>
         </div>
       </div>
     );
@@ -265,7 +265,7 @@ export default function IncidentRoom() {
           <p className="qd-muted qd-pr-inspired">{reveal.inspiredByNote}</p>
           <div className="qd-act__actions">
             <button type="button" className="qd-btn qd-btn--primary" onClick={() => gotoRoute(`/app/practice/postmortem?attempt=${encodeURIComponent(attempt.attemptId)}`)}>Write the postmortem</button>
-            <button type="button" className="qd-btn qd-btn--ghost" onClick={() => gotoRoute('/app/practice')}>Back to Practice</button>
+            <button type="button" className="qd-btn qd-btn--ghost" onClick={() => gotoRoute('/app')}>Back to Home</button>
           </div>
         </section>
       </div>

@@ -4,18 +4,11 @@ import { Icon } from './icons.jsx';
 import './dashboard.css';
 import './workspace.css';
 import Logo from '../Logo.jsx';
-import SquadPage from './SquadPage.jsx';
-import ContestsPage from './ContestsPage.jsx';
-import InterviewsDashboard from './interviews/InterviewsDashboard.jsx';
-import InterviewSetup from './interviews/InterviewSetup.jsx';
-import InterviewRoom from './interviews/InterviewRoom.jsx';
-import InterviewReport from './interviews/InterviewReport.jsx';
-import PracticeHome from './practice/PracticeHome.jsx';
+import FeaturePage from './FeaturePage.jsx';
 import DrillPage from './practice/DrillPage.jsx';
 import IncidentRoom from './practice/IncidentRoom.jsx';
 import PostmortemPage from './practice/PostmortemPage.jsx';
 import RecordPage from './practice/RecordPage.jsx';
-import LaunchpadPage from './LaunchpadPage.jsx';
 import ProfilePage from './ProfilePage.jsx';
 import SettingsPage from './SettingsPage.jsx';
 import Home from './Home.jsx';
@@ -27,22 +20,14 @@ import Home from './Home.jsx';
 
 const THEME_KEY = 'quadly:theme';
 
+// The pivot rail: blank feature slots, enabled one at a time as they are
+// built. Home, Profile and Settings are the only live items.
 const NAV_ITEMS = [
   { id: 'app', label: 'Home', icon: 'home' },
-  { id: 'practice', label: 'Workspace', icon: 'work' },
-  { id: 'squad', label: 'Squad', icon: 'squad' },
-  {
-    id: 'interviews',
-    label: 'Interviews',
-    icon: 'mics',
-    children: [
-      { id: 'interviews/dash', label: 'Dashboard' },
-      { id: 'interviews/mock', label: 'Mock interview' },
-      { id: 'interviews/drive', label: 'Mock drive' },
-    ],
-  },
-  // Real internships, not college boards — curated starting points.
-  { id: 'launchpad', label: 'Launchpad', icon: 'launch' },
+  { id: 'feature-1', label: 'Feature 1', icon: 'work' },
+  { id: 'feature-2', label: 'Feature 2', icon: 'squad' },
+  { id: 'feature-3', label: 'Feature 3', icon: 'mics' },
+  { id: 'feature-4', label: 'Feature 4', icon: 'launch' },
   { id: 'profile', label: 'Profile', icon: 'record' },
   { id: 'settings', label: 'Settings', icon: 'lock' },
 ];
@@ -50,7 +35,6 @@ const NAV_ITEMS = [
 // Real routes that live under a group but don't need a rail entry. The
 // incident room, drill, postmortem, and record open from inside Workspace.
 const EXTRA_ROUTES = new Set([
-  'interviews/setup', 'interviews/report',
   'practice/incident', 'practice/postmortem', 'practice/record', 'practice/drill',
 ]);
 
@@ -63,8 +47,6 @@ function routeFromLocation() {
   const path = window.location.pathname.replace(/\/+$/, '');
   if (path === '' || path === '/app') return 'app';
   const sub = path.replace(/^\/app\/?/, '');
-  if (sub === 'interviews') return 'interviews/dash';
-  if (sub === 'practice' || sub === 'practice/home') return 'practice';
   for (const n of NAV_ITEMS) {
     if (n.id === sub || n.children?.some((c) => c.id === sub)) return sub;
   }
@@ -257,11 +239,6 @@ export default function Dashboard() {
     );
   }
 
-  // The live interview takes over the whole viewport — no dashboard chrome.
-  if (route === 'interviews/mock') {
-    return <InterviewRoom />;
-  }
-
   const isOn = (n) => n.id === route || n.children?.some((c) => c.id === route);
 
   return (
@@ -336,18 +313,13 @@ export default function Dashboard() {
       )}
 
       <div className="qd-main">
-        {/* Home waits on the rebuilt feed; the two workspaces are live. */}
-        {route === 'squad' && <main className="qd-home"><SquadPage /></main>}
-        {route === 'interviews/dash' && <main className="qd-ivrhome"><InterviewsDashboard /></main>}
-        {route === 'interviews/setup' && <main className="qd-ivrhome"><InterviewSetup /></main>}
-        {route === 'interviews/report' && <main className="qd-ivrhome"><InterviewReport /></main>}
-        {route === 'interviews/drive' && <main className="qd-home"><ContestsPage /></main>}
-        {route === 'practice' && <main className="qd-prhome"><PracticeHome /></main>}
+        {/* Feature slots render blank until their build lands; the drill and
+            incident pages stay because Home's cards open them. */}
+        {route.startsWith('feature-') && <main className="qd-home"><FeaturePage label={NAV_LABELS[route]} /></main>}
         {route === 'practice/drill' && <main className="qd-prhome"><DrillPage /></main>}
         {route === 'practice/incident' && <main className="qd-prhome"><IncidentRoom /></main>}
         {route === 'practice/postmortem' && <main className="qd-prhome"><PostmortemPage /></main>}
         {route === 'practice/record' && <main className="qd-prhome"><RecordPage /></main>}
-        {route === 'launchpad' && <main className="qd-home"><LaunchpadPage /></main>}
         {route === 'profile' && <main className="qd-home"><ProfilePage /></main>}
         {route === 'settings' && <main className="qd-home"><SettingsPage /></main>}
         {route === 'app' && <Home />}

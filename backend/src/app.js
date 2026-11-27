@@ -26,8 +26,6 @@ import interviewSessionsRoutes from './routes/interview-sessions.js';
 import homeRoutes from './routes/home.js';
 import personalizeRoutes from './routes/personalize.js';
 import opportunitiesRoutes from './routes/opportunities.js';
-// The simulated first job — onboarding state under /api/workspace.
-import workspaceRoutes from './routes/workspace.js';
 
 export function createApp() {
   const app = express();
@@ -56,7 +54,6 @@ export function createApp() {
   app.use('/api', homeRoutes);
   app.use('/api/personalize', personalizeRoutes);
   app.use('/api/opportunities', opportunitiesRoutes);
-  app.use('/api/workspace', workspaceRoutes);
 
   // Any /api path no route handled answers as JSON, never an HTML error page
   app.use('/api', (req, res) => {

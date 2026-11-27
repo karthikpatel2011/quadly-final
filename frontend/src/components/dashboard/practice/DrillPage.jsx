@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiFetch } from '../../../lib/api.js';
-import { gotoRoute } from './PracticeHome.jsx';
+import gotoRoute from '../nav.js';
 
 // Daily Drill — one moment from an incident, five minutes, one question:
 // what went wrong, and what would you check next? Instant feedback, the
@@ -146,7 +146,7 @@ export default function DrillPage() {
             </p>
             <p className="qd-pr-why">{result.why}</p>
             <p className="qd-pr-takeaway">{result.takeaway}</p>
-            <button type="button" className="qd-btn qd-btn--ghost" onClick={() => gotoRoute('/app/practice')}>Back to Practice</button>
+            <button type="button" className="qd-btn qd-btn--ghost" onClick={() => gotoRoute('/app')}>Back to Home</button>
           </div>
         )}
       </section>

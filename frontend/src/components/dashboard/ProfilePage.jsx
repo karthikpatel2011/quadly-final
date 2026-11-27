@@ -24,7 +24,6 @@ export default function ProfilePage() {
   const [phase, setPhase] = useState('loading');
   const [dash, setDash] = useState(null);
   const [home, setHome] = useState(null);
-  const [job, setJob] = useState(null);
   const [avatarUrl, setAvatarUrl] = useState(null);
   const [form, setForm] = useState({ name: '', college: '', phone: '' });
   const [saveState, setSaveState] = useState('idle');
@@ -42,12 +41,10 @@ export default function ProfilePage() {
     Promise.all([
       apiFetch('/dashboard', { headers: authHeaders(), signal: ctrl.signal }),
       apiFetch('/home', { headers: authHeaders(), signal: ctrl.signal }).catch(() => null),
-      apiFetch('/workspace/job', { headers: authHeaders(), signal: ctrl.signal }).catch(() => null),
     ])
-      .then(async ([d, h, j]) => {
+      .then(async ([d, h]) => {
         setDash(d);
         setHome(h);
-        setJob(j?.job ?? null);
         setForm({
           name: d.name || '',
           college: d.college || '',
@@ -183,11 +180,7 @@ export default function ProfilePage() {
   }
 
   const t = home?.today?.status === 'ok' ? home.today.data : null;
-  const joined = t?.companyJoined === true;
   const firstName = (dash.name || 'You').split(' ')[0];
-  const joinedOn = job?.joinedAt
-    ? new Date(job.joinedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-    : '';
 
   return (
     <div className="pf">
@@ -203,27 +196,11 @@ export default function ProfilePage() {
           {avatarUrl && <img src={avatarUrl} alt="" />}
         </div>
         <div className="pf-idcard__body">
-          {joined ? (
-            <>
-              <p className="pf-idcard__company">{job?.company}</p>
-              <p className="pf-idcard__name">{dash.name || 'You'}</p>
-              <p className="pf-idcard__role">{job?.role}</p>
-              <p className="pf-idcard__meta">{job?.empId} · joined {joinedOn}</p>
-            </>
-          ) : (
-            <>
-              <p className="pf-idcard__company">Not hired yet</p>
-              <p className="pf-idcard__name">{dash.name || 'You'}</p>
-              <p className="pf-idcard__role">No company ID card yet</p>
-              <p className="pf-idcard__meta">Join the company from Workspace to get one</p>
-            </>
-          )}
+          <p className="pf-idcard__name">{dash.name || 'You'}</p>
         </div>
-        {joined && (
-          <span className="pf-idcard__streak" title="Current streak">
-            🔥 {t?.streak ?? 0}
-          </span>
-        )}
+        <span className="pf-idcard__streak" title="Current streak">
+          🔥 {t?.streak ?? 0}
+        </span>
       </section>
 
       {/* Picture */}

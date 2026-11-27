@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiFetch } from '../../../lib/api.js';
-import { gotoRoute } from './PracticeHome.jsx';
+import gotoRoute from '../nav.js';
 
 // Work record — the private proof: the incident, the path the student took,
 // the score, the postmortem and its revisions, the defend result. Sharing
@@ -82,7 +82,7 @@ export default function RecordPage() {
         <div className="qd-p__err qd-card" role="alert">
           <h2 className="qd-h2">No such record</h2>
           <p className="qd-muted">Work records exist per incident attempt — yours appear under recent work on the Practice home.</p>
-          <button type="button" className="qd-btn qd-btn--primary" onClick={() => gotoRoute('/app/practice')}>Back to Practice</button>
+          <button type="button" className="qd-btn qd-btn--primary" onClick={() => gotoRoute('/app')}>Back to Home</button>
         </div>
       </div>
     );
