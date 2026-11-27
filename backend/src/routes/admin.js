@@ -1,12 +1,32 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { updateAccount } from './auth.js';
 
-// Admin sessions are in-memory tokens issued by POST /login. Sign-in
-// credentials come from backend/.env (ADMIN_EMAIL / ADMIN_PASSWORD).
+// Admin sessions are tokens issued by POST /login, persisted to
+// backend/data/admin-sessions.json so a backend restart never logs the
+// admin out — once signed in, always signed in until they clear it. Sign-in
+// is password-only by design (the email in .env is optional); credentials
+// come from backend/.env (ADMIN_EMAIL / ADMIN_PASSWORD).
+const SESSIONS_FILE = fileURLToPath(new URL('../../data/admin-sessions.json', import.meta.url));
+
 const adminSessions = new Set();
+try {
+  const stored = JSON.parse(readFileSync(SESSIONS_FILE, 'utf8'));
+  if (Array.isArray(stored?.tokens)) stored.tokens.forEach((t) => adminSessions.add(String(t)));
+} catch {
+  /* first boot: no sessions yet */
+}
+function persistSessions() {
+  try {
+    const tmp = SESSIONS_FILE + '.tmp';
+    writeFileSync(tmp, JSON.stringify({ tokens: [...adminSessions] }, null, 2));
+    renameSync(tmp, SESSIONS_FILE);
+  } catch { /* sessions stay in memory — sign-in still works this boot */
+  }
+}
 
 const DATA_DIR = fileURLToPath(new URL('../../data/', import.meta.url));
 
@@ -26,23 +46,36 @@ const str = (v, max) => String(v ?? '').trim().slice(0, max) || null;
 
 const router = Router();
 
-// Admin sign-in: email + password from backend/.env. Issues a session token;
-// every route registered below the requireAdmin gate needs Bearer auth.
+// Admin sign-in: password-only (the .env email is optional — if typed it
+// must match). Issues a session token that survives restarts; every route
+// registered below the requireAdmin gate needs Bearer auth.
 router.post('/login', (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
 
-  if (!ADMIN_EMAIL || !ADMIN_PASSWORD || email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
-    return res.status(401).json({ error: 'Wrong admin email or password.' });
+  const passwordOk = ADMIN_PASSWORD && password === ADMIN_PASSWORD;
+  const emailOk = !email || (ADMIN_EMAIL && email === ADMIN_EMAIL);
+  if (!passwordOk || !emailOk) {
+    return res.status(401).json({ error: 'Wrong admin password.' });
   }
 
   const token = randomUUID();
   adminSessions.add(token);
+  persistSessions();
   res.json({ ok: true, token });
 });
 
-// Named export so sibling route modules (home.js moderation queue) can gate
-// their admin endpoints with the identical session check.
+// Sign out on demand: removes this token alone. Everything else stays.
+router.post('/logout', (req, res) => {
+  const header = req.get('authorization') || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : '';
+  adminSessions.delete(token);
+  persistSessions();
+  res.json({ ok: true });
+});
+
+// Named export so admin-only endpoints anywhere in the app can gate
+// themselves with the identical session check.
 export function requireAdmin(req, res, next) {
   const header = req.get('authorization') || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : '';
@@ -122,6 +155,54 @@ router.post('/ambassadors/delete', async (req, res) => {
     return res.status(404).json({ error: 'Ambassador not found.' });
   }
   await writeJSON('ambassadors.json', { ...data, ambassadors: next });
+  res.json({ ok: true });
+});
+
+// ── Ideas board (admin's own storage) — add, read all, delete by id ──
+router.post('/ideas', async (req, res) => {
+  const title = str(req.body?.title, 120);
+  const body = str(req.body?.body, 2000);
+  if (!title && !body) return res.status(400).json({ error: 'Write the idea first.' });
+  const doc = await readJSON('ideas.json', { ideas: [] });
+  const idea = {
+    id: 'idea_' + randomUUID(),
+    title: title || String(body).slice(0, 60),
+    body,
+    author: str(req.body?.author, 80) || 'admin',
+    at: new Date().toISOString(),
+  };
+  doc.ideas = [...(doc.ideas || []), idea];
+  await writeJSON('ideas.json', doc);
+  res.status(201).json({ ok: true, idea });
+});
+
+router.get('/ideas', async (req, res) => {
+  const doc = await readJSON('ideas.json', { ideas: [] });
+  res.json((doc.ideas || []).slice().reverse());
+});
+
+router.post('/ideas/:id/delete', async (req, res) => {
+  const id = String(req.params.id || '');
+  const doc = await readJSON('ideas.json', { ideas: [] });
+  const next = (doc.ideas || []).filter((i) => i.id !== id);
+  if (next.length === (doc.ideas || []).length) {
+    return res.status(404).json({ error: 'Idea not found.' });
+  }
+  await writeJSON('ideas.json', { ideas: next });
+  res.json({ ok: true });
+});
+
+// ── Onboarding profiles — delete by email (the admin's own data) ──
+router.post('/profiles/delete', async (req, res) => {
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  if (!email) return res.status(400).json({ error: 'Missing email.' });
+  const list = await readJSON('onboarding-profiles.json', []);
+  if (!Array.isArray(list)) return res.json({ ok: true });
+  const next = list.filter((p) => String(p.email || '').toLowerCase() !== email);
+  if (next.length === list.length) {
+    return res.status(404).json({ error: 'Profile not found.' });
+  }
+  await writeJSON('onboarding-profiles.json', next);
   res.json({ ok: true });
 });
 
@@ -221,6 +302,20 @@ router.post('/mail/:id/delete', async (req, res) => {
   if (next.length === doc.length) return res.status(404).json({ error: 'Mail not found.' });
   await writeJSON('mail.json', next);
   res.json({ ok: true });
+});
+
+// ── College outreach campaign ──
+// The lists live in backend/data/outreach/colleges-*.json; the sent log
+// decides who still needs a mail. Send accepts a batch size only — caps,
+// dedupe and personalization are enforced by the lib, not the caller.
+router.get('/outreach', async (req, res) => {
+  const { outreachStatus } = await import('../lib/outreach.js');
+  res.json(await outreachStatus());
+});
+
+router.post('/outreach/send', async (req, res) => {
+  const { sendOutreachBatch } = await import('../lib/outreach.js');
+  res.json(await sendOutreachBatch({ limit: Number(req.body?.limit) || 40 }));
 });
 
 const ADMIN_EMAIL = String(process.env.ADMIN_EMAIL || '').trim().toLowerCase();

@@ -18,6 +18,10 @@ backend/data/opportunity-tracker.json
 backend/data/ambassador-applications.json
 backend/data/avatars/
 
+# Outreach campaign runtime state (who has been mailed; the college
+# lists themselves are tracked research data)
+backend/data/outreach/sent-log.json
+
 # 1.5 GB research evidence store (source videos) — too heavy for GitHub
 design-intelligence/media/
 
@@ -40,8 +44,8 @@ backend/data/practice-streaks.json
 backend/data/practice-ai-usage.json
 backend/data/practice-queue.json
 
-# Workplace per-student runtime state (progress, submissions, passports, chat quota)
-backend/data/workplace-progress.json
-backend/data/workplace-submissions.json
-backend/data/workplace-passports.json
-backend/data/workplace-chat.json
+# Standalone company repo (own git history; lives on GitHub, not here)
+companies/kaveri-logistics/repo/
+
+# Court trial artifacts (local only)
+.court/

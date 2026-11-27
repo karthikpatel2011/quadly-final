@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050505; }
+    #tw3-blue { position: absolute; inset: 0; background: var(--hero-blue); opacity: 0; }
+    #tw3-push { position: absolute; inset: 0; }
+    #tw3-persp { position: absolute; left: 780px; top: 300px; width: 360px; height: 480px; perspective: 1400px; }
+    #tw3-flip { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .tw3-face { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
+    #tw3-back { background: #101014; border: 1px solid #26272c; }
+    #tw3-back .diamond { position: absolute; left: 50%; top: 120px; margin-left: -36px; width: 72px; height: 72px; border: 2px solid #2e3036; transform: rotate(45deg); }
+    #tw3-back .lbl { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: var(--font-mono); font-size: 26px; letter-spacing: 0.2em; color: #6a6c72; }
+    #tw3-back .q { position: absolute; left: 0; right: 0; top: 320px; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 96px; color: #33353b; }
+    #tw3-redact { position: absolute; left: 36px; right: 36px; top: 244px; height: 34px; background: #050505; transform: scaleX(0); transform-origin: left center; }
+    #tw3-front { background: var(--hero-blue); transform: rotateY(180deg); }
+    #tw3-front img { position: absolute; left: 34px; top: 60px; width: 220px; }
+    #tw3-front .sim { position: absolute; left: 34px; bottom: 44px; font-family: var(--font-mono); font-size: 24px; letter-spacing: 0.22em; color: rgba(255,255,255,0.85); }
+    #tw3-lines { position: absolute; left: 0; right: 0; top: 800px; text-align: center; }
+    #tw3-l1 { font-family: var(--font-display); font-weight: 600; font-size: 76px; color: var(--ink); }
+    #tw3-l2 { font-family: var(--font-display); font-weight: 600; font-size: 76px; color: #9cc2ff; margin-top: 14px; }
+  </style>
+  <div id="root" data-composition-id="twist" data-width="1920" data-height="1080">
+    <div class="clip" id="tw3-world" data-start="0" data-duration="5.4">
+      <div id="tw3-blue"></div>
+      <div id="tw3-push">
+        <div id="tw3-persp">
+          <div id="tw3-flip">
+            <div class="tw3-face" id="tw3-back">
+              <div class="diamond"></div>
+              <div class="lbl" data-layout-ignore>SETU FREIGHT</div>
+              <div class="q">?</div>
+              <div id="tw3-redact"></div>
+            </div>
+            <div class="tw3-face" id="tw3-front" data-layout-allow-occlusion>
+              <img src="assets/quadly-logo.png" alt="Quadly" />
+              <div class="sim" data-layout-ignore>WORKPLACE</div>
+            </div>
+          </div>
+        </div>
+        <div id="tw3-lines">
+          <div id="tw3-l1">There is no company.</div>
+          <div id="tw3-l2">There never was.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#tw3-l1", { opacity: 0, filter: "blur(6px)" });
+      gsap.set("#tw3-l2", { opacity: 0, filter: "blur(6px)" });
+      // matched cut: the same face-down card, now under an empty black light
+      tl.fromTo("#tw3-persp", { scale: 1 }, { scale: 1.06, duration: 3.6, ease: "power1.inOut" }, 0);
+      tl.fromTo("#tw3-l1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" }, 0.4);
+      // the company name is redacted out of the record
+      tl.fromTo("#tw3-redact", { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power3.inOut" }, 1.8);
+      tl.fromTo("#tw3-l2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" }, 3.2);
+      // the card flips: the answer was behind the question
+      tl.fromTo("#tw3-flip", { rotationY: 0 }, { rotationY: 180, duration: 0.45, ease: "power3.inOut" }, 3.7);
+      // the reveal floods the world blue
+      tl.fromTo("#tw3-blue", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 4.2);
+      tl.to("#tw3-l1", { opacity: 0, duration: 0.3, ease: "power1.in" }, 4.2);
+      tl.to("#tw3-l2", { opacity: 0, duration: 0.3, ease: "power1.in" }, 4.28);
+      // zoom through the card into the product world
+      tl.fromTo("#tw3-push", { scale: 1 }, { scale: 7.5, duration: 0.55, ease: "power3.in" }, 4.85);
+      window.__timelines["twist"] = tl;
+    })();
+  </script>
+</template>

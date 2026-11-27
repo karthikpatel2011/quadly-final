@@ -1,7 +1,9 @@
-/* Ambassador program page — styled only via tokens from styles/tokens.css. */
+/* Ambassador program page — the quarterly program. Sky hero painted by the
+   CloudShader (WebGL), then the black body: what you get, the entry test,
+   what you actually do, one quarter at a time, and the apply form.
+   Styled only via tokens from styles/tokens.css. */
 
 .amb-page {
-  position: relative;
   min-height: 100vh;
   background: var(--color-page);
   color: var(--color-text);
@@ -9,80 +11,153 @@
   overflow-x: clip;
 }
 
-/* Very subtle hero-blue radial tint (rgba overlay only). */
-.amb-glow {
-  position: absolute;
-  top: -240px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 960px;
-  height: 680px;
-  background: radial-gradient(closest-side, rgba(67, 40, 248, 0.18), transparent 72%);
-  pointer-events: none;
+/* ---------- Sky hero ---------- */
+
+/* The gradient is the no-WebGL fallback: if the canvas never paints, the
+   page still shows a sky. The shader covers it when it runs. */
+.amb-sky {
+  position: relative;
+  height: 100vh;
+  height: clamp(600px, 100svh, 940px);
+  background: linear-gradient(180deg, #3876ba 0%, #8cbfe8 100%);
+  overflow: hidden;
 }
 
-.amb-container {
-  position: relative;
+/* Two classes on purpose: the shader component's own .cs rules load after
+   this sheet, so the consumer side needs higher specificity to position it. */
+.amb-sky .amb-sky__shader {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+.amb-sky__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 980px;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+
+.amb-sky__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(42px, 8.4vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #fff;
+  text-shadow: 0 2px 30px rgba(9, 26, 48, 0.3);
+}
+
+.amb-sky__role {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(17px, 2.5vw, 27px);
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 22px rgba(9, 26, 48, 0.32);
+}
+
+.amb-sky__apply {
+  margin-top: 38px;
+  border: 0;
+  background: #fff;
+  color: #06070b;
+  font: inherit;
+  font-weight: 600;
+  font-size: clamp(15.5px, 1.8vw, 17px);
+  padding: 16px 34px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 12px 34px rgba(9, 26, 48, 0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.amb-sky__apply:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px rgba(9, 26, 48, 0.38);
+}
+
+.amb-sky__apply:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Top bar, overlaid on the sky */
+.amb-sky__top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+}
+
+.amb-sky__bar {
   max-width: var(--container);
   margin: 0 auto;
-  padding: var(--space-lg) var(--gutter) var(--space-2xl);
-}
-
-/* ---------- Top bar ---------- */
-
-.amb-topbar {
+  padding: 24px var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-  padding: var(--space-xs) 0;
-  margin-bottom: var(--space-2xl);
 }
 
-.amb-topbar__logo {
+.amb-sky__logo {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
 }
 
-.amb-topbar__logo img {
-  height: 25px;
+.amb-sky__logo img {
+  height: 26px;
   width: auto;
   display: block;
 }
 
-.amb-footer__logo {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.amb-footer__logo img {
-  height: 24px;
-  width: auto;
-  display: block;
-}
-
-.amb-topbar__nav {
+.amb-sky__nav {
   display: flex;
+  align-items: center;
   gap: var(--space-sm);
 }
 
-.amb-toplink {
+.amb-sky__link {
   border: 0;
   background: transparent;
-  color: var(--color-text-muted);
+  color: rgba(255, 255, 255, 0.88);
   font: inherit;
-  font-size: 14px;
+  font-size: 14.5px;
   padding: 8px 14px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: color 0.15s ease, background 0.15s ease;
 }
 
-.amb-toplink:hover {
-  color: var(--color-text);
-  background: rgba(255, 255, 255, 0.05);
+.amb-sky__link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Fade the sky's foot into the page color — the cut reads as designed
+   rather than stopped. */
+.amb-sky__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--color-page));
+}
+
+/* ---------- Body ---------- */
+
+.amb-body {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 56px var(--gutter) var(--space-2xl);
 }
 
 /* ---------- Kicker / headings ---------- */
@@ -99,69 +174,24 @@
 .amb-h2 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(24px, 3vw, 30px);
-  letter-spacing: -0.01em;
+  font-size: clamp(26px, 3.4vw, 34px);
+  letter-spacing: -0.015em;
   margin: 0 0 var(--space-sm);
   scroll-margin-top: var(--space-lg);
 }
 
 .amb-section__sub {
   color: var(--color-text-muted);
-  font-size: 15px;
-  max-width: 560px;
-  margin: 0 0 var(--space-lg);
-}
-
-/* ---------- Hero ---------- */
-
-.amb-hero {
-  padding: var(--space-lg) 0 var(--space-2xl);
-  max-width: 760px;
-}
-
-.amb-hero__title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(42px, 6.4vw, 72px);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  margin: 0 0 var(--space-lg);
-}
-
-.amb-hero__sub {
-  color: var(--color-text-muted);
-  font-size: 17px;
+  font-size: 15.5px;
   line-height: 1.6;
   max-width: 620px;
   margin: 0 0 var(--space-xl);
 }
 
-.amb-hero__apply {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: transparent;
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 500;
-  font-size: 15px;
-  padding: 12px 22px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
-}
-
-.amb-hero__apply:hover {
-  border-color: rgba(255, 255, 255, 0.36);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.amb-hero__apply:active {
-  transform: scale(0.98);
-}
-
 /* ---------- Sections / shared card ---------- */
 
 .amb-section {
-  margin: 0 0 var(--space-2xl);
+  margin: 0 0 var(--space-3xl);
   scroll-margin-top: var(--space-lg);
 }
 
@@ -171,195 +201,208 @@
   border-radius: var(--radius-card);
 }
 
-/* ---------- Perks ---------- */
+/* ---------- What you will get — clean cards, no icons ---------- */
 
-.amb-perks {
+.amb-get {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--space-md);
   margin-top: var(--space-lg);
 }
 
-.amb-perk {
-  padding: var(--space-lg);
+.amb-get__card {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.amb-perk__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: rgba(32, 120, 255, 0.12);
-  color: var(--color-streak-cyan);
-  margin-bottom: var(--space-md);
+.amb-get__card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
 }
 
-.amb-perk__title {
+.amb-get__index {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+}
+
+.amb-get__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.amb-get__body {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ---------- The entry test ---------- */
+
+.amb-test {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.amb-test__step {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.amb-test__num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--color-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.amb-test__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.amb-test__body {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.amb-test__pass {
+  margin: var(--space-md) 0 0;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  margin-top: auto;
+}
+
+/* ---------- What you actually do — hairline rows ---------- */
+
+.amb-do {
+  margin-top: var(--space-lg);
+  overflow: hidden;
+}
+
+.amb-do__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-md) var(--space-xl);
+  align-items: baseline;
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.amb-do__row:last-child {
+  border-bottom: 0;
+}
+
+.amb-do__lead {
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 18px;
   letter-spacing: -0.01em;
-  margin: 0 0 var(--space-xs);
 }
 
-.amb-perk__body {
-  color: var(--color-text-muted);
-  font-size: 14.5px;
-  line-height: 1.55;
+.amb-do__rest {
   margin: 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-/* ---------- Tiers ---------- */
+/* ---------- One quarter, start to finish ---------- */
 
-.amb-tiers {
+.amb-term {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--space-md);
+  gap: var(--space-lg);
   margin-top: var(--space-lg);
 }
 
-.amb-tier {
-  padding: var(--space-lg);
-  transition: border-color 0.15s ease;
-}
-
-.amb-tier:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.amb-tier--lead {
-  border-color: rgba(255, 255, 255, 0.24);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 60%),
-    var(--color-surface);
-}
-
-.amb-tier__top {
+.amb-term__phase {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-md);
+  flex-direction: column;
+  gap: var(--space-xs);
 }
 
-.amb-tier__step {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--color-text-muted);
-  letter-spacing: 0.08em;
-}
-
-.amb-tier__threshold {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--color-text);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--color-border);
+.amb-term__weeks {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  background: rgba(32, 120, 255, 0.13);
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  white-space: nowrap;
+  margin-bottom: var(--space-xs);
 }
 
-.amb-tier__name {
+.amb-term__name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 22px;
+  font-size: 19px;
   letter-spacing: -0.01em;
-  margin: 0 0 var(--space-xs);
+  margin: 0;
 }
 
-.amb-tier__reward {
+.amb-term__body {
+  margin: 0;
   color: var(--color-text-muted);
   font-size: 14.5px;
-  line-height: 1.55;
-  margin: 0;
+  line-height: 1.62;
 }
 
-/* ---------- Responsibilities ---------- */
-
-.amb-duties {
-  padding: var(--space-lg) var(--space-xl);
+.amb-cohort {
   margin-top: var(--space-lg);
-}
-
-.amb-duties__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--space-md) var(--space-xl);
-}
-
-.amb-duties__list li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-sm);
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.amb-duty__check {
-  flex: none;
-  margin-top: 3px;
-  color: var(--color-success);
-}
-
-/* ---------- Current ambassadors ---------- */
-
-.amb-chips {
-  list-style: none;
-  margin: var(--space-lg) 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-}
-
-.amb-chip {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 18px 8px 8px;
-  border-radius: var(--radius-pill);
+  padding: 16px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
 }
 
-.amb-chip__avatar {
+.amb-cohort__dot {
   flex: none;
-  width: 38px;
-  height: 38px;
+  width: 8px;
+  height: 8px;
   border-radius: var(--radius-pill);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: #0b0b0b;
+  background: var(--color-success);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
 }
 
-.amb-chip__avatar--blue { background: linear-gradient(180deg, var(--chip-blue-a), var(--chip-blue-b)); }
-.amb-chip__avatar--purple { background: linear-gradient(180deg, var(--chip-purple-a), var(--chip-purple-b)); }
-.amb-chip__avatar--mint { background: linear-gradient(180deg, var(--chip-mint-a), var(--chip-mint-b)); }
-.amb-chip__avatar--pink { background: linear-gradient(180deg, var(--chip-pink-a), var(--chip-pink-b)); }
-.amb-chip__avatar--amber { background: linear-gradient(180deg, var(--chip-amber-a), var(--chip-amber-b)); }
-
-.amb-chip__meta {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.3;
-}
-
-.amb-chip__name {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.amb-chip__college {
-  font-size: 12.5px;
+.amb-cohort__text {
+  margin: 0;
+  font-size: 14.5px;
   color: var(--color-text-muted);
+}
+
+.amb-cohort__text strong {
+  color: var(--color-text);
+  font-weight: 600;
 }
 
 /* ---------- Apply form ---------- */
@@ -599,11 +642,15 @@ fieldset.amb-field {
 }
 
 .amb-submit:focus-visible,
-.amb-hero__apply:focus-visible,
-.amb-toplink:focus-visible,
 .amb-consent input:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+.amb-sky__apply:focus-visible,
+.amb-sky__link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 /* Success state */
@@ -673,7 +720,7 @@ fieldset.amb-field {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-top: var(--space-3xl);
+  margin-top: var(--space-2xl);
   color: var(--color-text-muted);
   font-size: 14px;
 }
@@ -685,6 +732,12 @@ fieldset.amb-field {
   text-decoration: none;
 }
 
+.amb-footer__logo img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
 /* ---------- Entrance motion (skipped entirely under reduced motion) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -692,16 +745,12 @@ fieldset.amb-field {
     animation: amb-rise 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
   }
 
-  .amb-rise--1 {
+  .amb-rise--2 {
     animation-delay: 0.08s;
   }
 
-  .amb-rise--2 {
-    animation-delay: 0.16s;
-  }
-
   .amb-rise--3 {
-    animation-delay: 0.24s;
+    animation-delay: 0.16s;
   }
 
   @keyframes amb-rise {
@@ -727,11 +776,17 @@ fieldset.amb-field {
     padding: var(--space-lg);
   }
 
-  .amb-topbar__nav {
+  .amb-sky__nav {
     display: none;
   }
 
-  .amb-duties {
+  .amb-do__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
     padding: var(--space-lg);
+  }
+
+  .amb-sky__bar {
+    padding: 18px var(--gutter);
   }
 }

@@ -27,6 +27,8 @@ const api = async (path, { method = 'GET', token, body } = {}) => {
   return { status: res.status, json };
 };
 
+// UTC day keys — the same date the engine's dayNow() uses (work is
+// recorded under the UTC date, so the squad reads that key too).
 const dayKey = (offset) => new Date(Date.now() - offset * 86400000).toISOString().slice(0, 10);
 
 test.before?.('noop');

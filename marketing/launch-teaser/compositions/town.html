@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050505; }
+    #tw-stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; }
+    /* town silhouette — flat documentary night, one lit window */
+    #tw-town { position: absolute; top: 520px; left: 0; width: 1920px; height: 560px; }
+    #tw-b1 { position: absolute; top: 230px; left: 0;     width: 340px; height: 330px; background: #12141b; }
+    #tw-b2 { position: absolute; top: 130px; left: 340px; width: 250px; height: 430px; background: #12141b; }
+    #tw-b3 { position: absolute; top: 300px; left: 590px; width: 420px; height: 260px; background: #14161d; }
+    #tw-b4 { position: absolute; top: 180px; left: 1010px;width: 300px; height: 380px; background: #12141b; }
+    #tw-b5 { position: absolute; top: 260px; left: 1310px;width: 260px; height: 300px; background: #14161d; }
+    #tw-b6 { position: absolute; top: 120px; left: 1570px;width: 350px; height: 440px; background: #12141b; }
+    #tw-w1  { position: absolute; top: 410px; left: 660px; width: 26px; height: 34px; background: #1d2029; }
+    #tw-w2  { position: absolute; top: 410px; left: 760px; width: 26px; height: 34px; background: #1d2029; }
+    #tw-w3  { position: absolute; top: 410px; left: 860px; width: 26px; height: 34px; background: #1d2029; }
+    #tw-w4  { position: absolute; top: 350px; left: 660px; width: 26px; height: 34px; background: #1d2029; }
+    #tw-w6  { position: absolute; top: 350px; left: 860px; width: 26px; height: 34px; background: #1d2029; }
+    #tw-w7  { position: absolute; top: 470px; left: 660px; width: 26px; height: 34px; background: #1d2029; }
+    #tw-w8  { position: absolute; top: 470px; left: 760px; width: 26px; height: 34px; background: #1d2029; }
+    #tw-w9  { position: absolute; top: 470px; left: 860px; width: 26px; height: 34px; background: #1d2029; }
+    #tw-wlit { position: absolute; top: 350px; left: 760px; width: 26px; height: 34px; background: #ffce3c; opacity: 0; }
+    #tw-moon { position: absolute; top: 130px; right: 280px; width: 84px; height: 84px; border-radius: 50%; background: #262a33; }
+    #tw-lamp { position: absolute; top: 890px; left: 250px; width: 300px; height: 130px; border-radius: 50%; background: #1c1815; opacity: 0.6; }
+    #tw-lamp-post { position: absolute; top: 794px; left: 388px; width: 8px; height: 190px; background: #17181d; }
+    #tw-lamp-head { position: absolute; top: 712px; left: 366px; width: 52px; height: 18px; background: #191a20; border-radius: 6px 6px 2px 2px; }
+    /* case stamp, top left */
+    #tw-stamp { position: absolute; left: 150px; top: 132px; font-family: var(--font-mono); color: var(--muted); }
+    #tw-stamp .line1 { font-size: 54px; letter-spacing: 0.06em; color: #e8e8ea; white-space: nowrap; }
+    #tw-stamp .line2 { font-size: 28px; letter-spacing: 0.22em; margin-top: 18px; color: var(--muted); white-space: nowrap; }
+    #tw-stamp .rule { width: 430px; height: 2px; background: #232428; margin-top: 22px; }
+    #tw-caret { display: inline-block; width: 26px; height: 46px; background: #e8e8ea; vertical-align: -6px; margin-left: 2px; }
+    #tw-sub { position: absolute; right: 170px; top: 918px; font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.18em; color: #3f4147; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="town" data-width="1920" data-height="1080">
+    <div class="clip" id="tw-world" data-start="0" data-duration="5.4">
+      <div id="tw-stage">
+        <div id="tw-moon"></div>
+        <div id="tw-lamp"></div>
+        <div id="tw-lamp-post"></div>
+        <div id="tw-lamp-head"></div>
+        <div id="tw-town">
+          <div id="tw-b1"></div>
+          <div id="tw-b2"></div>
+          <div id="tw-b3"></div>
+          <div id="tw-b4"></div>
+          <div id="tw-b5"></div>
+          <div id="tw-b6"></div>
+          <div id="tw-w1"></div>
+          <div id="tw-w2"></div>
+          <div id="tw-w3"></div>
+          <div id="tw-w4"></div>
+          <div id="tw-wlit"></div>
+          <div id="tw-w6"></div>
+          <div id="tw-w7"></div>
+          <div id="tw-w8"></div>
+          <div id="tw-w9"></div>
+        </div>
+        <div id="tw-stamp">
+          <div class="line1"><span id="tw-type"></span><span id="tw-caret"></span></div>
+          <div class="line2" id="tw-line2">RE: THE FIRST-YEAR HIRES</div>
+          <div class="rule" id="tw-rule"></div>
+        </div>
+        <div id="tw-sub">FILED 11:59 PM</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const text = "CASE NO. 114 — OPEN";
+      const el = document.getElementById("tw-type");
+      el.textContent = text;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#tw-wlit", { opacity: 0 });
+      gsap.set("#tw-caret", { opacity: 0 });
+      gsap.set("#tw-sub", { opacity: 0 });
+      // typewriter: reveal characters over ~1.4 s (deterministic char clip)
+      tl.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.45, ease: "none" }, 0.3);
+      tl.fromTo("#tw-caret", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 0.3);
+      tl.to("#tw-caret", { opacity: 0, duration: 0.05, ease: "none" }, 1.85);
+      tl.fromTo("#tw-rule", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 1.6);
+      // one window lights — the story starts
+      tl.fromTo("#tw-wlit", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.in" }, 2.1);
+      tl.to("#tw-wlit", { opacity: 0.82, duration: 0.3, ease: "power2.out" }, 2.35);
+      tl.fromTo("#tw-sub", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 2.3);
+      // slow push on the whole town
+      tl.fromTo("#tw-stage", { scale: 1, y: 0 }, { scale: 1.07, y: -18, duration: 5.4, ease: "power1.inOut" }, 0);
+      // whip down out of the shot (handoff to the badge, same direction)
+      tl.fromTo("#tw-world", { y: 0 }, { y: 640, duration: 0.4, ease: "power3.in" }, 5.0);
+      tl.fromTo("#tw-world", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.4, ease: "power3.in" }, 5.0);
+      window.__timelines["town"] = tl;
+    })();
+  </script>
+</template>

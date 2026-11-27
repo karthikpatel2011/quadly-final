@@ -6,10 +6,14 @@
 // document — visible in the admin mail center, deliverable the moment
 // SMTP is added. No Cloudflare routing, no third-party mail service.
 
-const SMTP_READY = () => Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+// Shared by the admin mail center and the college outreach campaign: both
+// refuse to claim SMTP delivery until the three required variables exist.
+export function smtpReady() {
+  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+}
 
 export async function deliverMail({ to, subject, body }) {
-  if (!SMTP_READY()) {
+  if (!smtpReady()) {
     return {
       status: 'queued',
       provider: 'outbox',

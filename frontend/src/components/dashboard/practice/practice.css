@@ -37,6 +37,45 @@
 .qd-pr-levelpill { font-variant-numeric: tabular-nums; }
 .qd-pr-leveltier { font-size: 12px; color: var(--qd-muted); }
 
+/* Inline icons sit on the text baseline, never stretch a row */
+.qd-pr .qd-ic { flex: none; }
+.qd-pr .qd-pill .qd-ic,
+.qd-pr .qd-pr-planline .qd-ic,
+.qd-pr .qd-pr-recentmeta .qd-ic { vertical-align: -2px; margin-right: 3px; }
+
+/* ---- where you stand: the stat strip ---- */
+.qd-pr-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--qd-border);
+  border: 1px solid var(--qd-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.qd-pr-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--qd-surface);
+  min-width: 0;
+}
+.qd-pr-stat .qd-ic { color: var(--qd-muted); }
+.qd-pr-stat > span:last-child { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.qd-pr-statval {
+  font-family: var(--qd-mono);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--qd-text);
+  white-space: nowrap;
+}
+.qd-pr-statlabel { font-size: 12px; color: var(--qd-muted); }
+@media (min-width: 900px) {
+  .qd-pr-stats { grid-template-columns: repeat(4, 1fr); }
+}
+
 /* ---- notices ---- */
 .qd-pr-notice {
   margin: 0;
@@ -436,4 +475,819 @@ a.qd-pr-srcline { font-size: 13px; color: var(--qd-primary); }
   .qd-pr-alert { flex-direction: column; }
   .qd-pr-alertmeta { justify-content: flex-start; }
   .qd-pr-level { align-items: flex-start; }
+}
+
+/* ============================================================
+   Bento system pass — the Workspace wears the same system as
+   Home: pitch-black canvas, borderless #121215 cards (luminance
+   does the separating), elevated #1C1C21 inners, cobalt for
+   active states, stark white for the primary CTA, metadata at
+   11px #8A8A93, KPI numbers at 28px/700 tabular. Scoped under
+   .qd-pr so the other workspaces keep the shell theme.
+   ============================================================ */
+
+.qd-pr { gap: 20px; }
+
+.qd-pr .qd-card {
+  background: var(--qs-card);
+  border: none;
+  border-radius: 20px;
+  box-shadow: none;
+  padding: 22px 24px;
+}
+
+.qd-pr .qd-muted { color: var(--qs-text-2); font-size: 13px; }
+
+.qd-pr .qd-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--qs-text-2);
+}
+
+.qd-pr .qd-h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.qd-pr .qd-pill {
+  background: var(--qs-elevated);
+  border: none;
+  color: var(--qd-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+/* The one primary action: the stark white pill. */
+.qd-pr .qd-btn--primary {
+  background: var(--qs-stark);
+  color: var(--qs-on-stark);
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.qd-pr .qd-btn--primary:hover { opacity: 0.92; }
+
+.qd-pr .qd-btn--ghost {
+  background: var(--qs-elevated);
+  border: none;
+  border-radius: 999px;
+  color: var(--qd-text);
+}
+
+.qd-pr .qd-btn:focus-visible,
+.qd-pr .qd-pr-catbtn:focus-visible,
+.qd-pr .qd-pr-act:focus-visible,
+.qd-pr .qd-pr-opt:focus-visible { outline: 2px solid var(--qs-accent-hi); outline-offset: 2px; }
+
+/* Where you stand — four KPI cards at the spec's type scale. */
+.qd-pr-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  background: none;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.qd-pr-stat {
+  background: var(--qs-card);
+  border-radius: 16px;
+  padding: 18px 20px;
+  gap: 14px;
+}
+
+.qd-pr-stat .qd-ic { color: var(--qs-text-2); }
+
+.qd-pr-statval {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--qd-text);
+}
+
+.qd-pr-statlabel { font-size: 11px; color: var(--qs-text-2); }
+
+.qd-pr-cardtitle { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+
+.qd-pr-takeaway {
+  background: var(--qs-elevated);
+  border: none;
+  border-radius: 12px;
+  color: var(--qd-text);
+  font-size: 13px;
+}
+
+.qd-pr-rescue, .qd-pr-planline, .qd-pr-resolvenote, .qd-pr-fixnote { color: var(--qs-text-2); }
+
+.qd-pr-notice { background: var(--qs-elevated); border-radius: 12px; }
+
+/* Level path: the current step carries the cobalt date-pill fill. */
+.qd-pr-pathitem { border-radius: 12px; color: var(--qs-text-2); }
+
+.qd-pr-pathitem.is-on { background: var(--qs-elevated); color: var(--qd-text); }
+
+.qd-pr-pathitem.is-on .qd-pr-pathnum {
+  background: var(--qs-accent);
+  border: none;
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
+}
+
+.qd-pr-recentbtn { border-bottom: 1px solid var(--qs-border-subtle); }
+
+/* Type B rows: elevated containers, no borders, gentle hover. */
+.qd-pr-catbtn {
+  background: var(--qs-elevated);
+  border: none;
+  border-radius: 14px;
+}
+
+.qd-pr-catbtn:hover { background: color-mix(in srgb, var(--qs-stark) 6%, var(--qs-elevated)); }
+
+.qd-pr-act,
+.qd-pr-hinttext,
+.qd-pr-snippet,
+.qd-pr-metrics > div,
+.qd-pr-tlrow,
+.qd-pr-gate,
+.qd-pr-sharelink {
+  background: var(--qs-elevated);
+  border: none;
+  border-radius: 12px;
+}
+
+.qd-pr-act:hover:not(:disabled) { background: color-mix(in srgb, var(--qs-stark) 6%, var(--qs-elevated)); }
+
+.qd-pr-opt { border: 1px solid var(--qs-border-subtle); background: transparent; border-radius: 12px; }
+
+.qd-pr-opt:hover:not(:disabled) { border-color: var(--qs-text-2); }
+
+.qd-pr-opt.is-on {
+  background: color-mix(in srgb, var(--qs-accent) 20%, transparent);
+  border-color: var(--qs-accent);
+  color: var(--qd-text);
+}
+
+/* Guidance and timeline events — the cobalt tint, data-active. */
+.qd-pr-guidance,
+.qd-pr-tlrow--event {
+  background: color-mix(in srgb, var(--qs-accent) 16%, transparent);
+  color: var(--qd-text);
+  border-radius: 12px;
+}
+
+.qd-pr-scorenum { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
+
+a.qd-pr-srcline { color: var(--qs-accent-hi); }
+
+.qd-pr-revealrow, .qd-pr-dq { border-top: 1px solid var(--qs-border-subtle); }
+
+@media (min-width: 900px) {
+  .qd-pr-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ============================================================
+   The simulated first job — the first-day journey. Scoped to
+   .qd-pr (the bento pass above already restyles its cards,
+   pills, and the stark primary pill).
+   ============================================================ */
+
+.qd-pr .qm-dim { color: var(--qs-text-2); font-size: 12.5px; line-height: 1.55; margin: 0; }
+.qd-pr .qm-dim b { color: var(--qd-text); }
+
+/* The wizard shell: header + rail + one centered stage — the screen does
+   not scroll; each step completes and the next slides in. */
+.qd-job-shell {
+  min-height: calc(100vh - 72px);
+  max-width: 860px;
+  gap: 12px;
+  padding-bottom: 20px;
+  justify-content: flex-start;
+}
+
+.qd-job-top { text-align: center; max-width: 60ch; align-self: center; }
+.qd-job-top .qd-h2 { margin: 2px 0 5px; }
+.qd-job-top .qm-dim { max-width: 52ch; margin: 0 auto; font-size: 12px; line-height: 1.45; }
+
+.qd-job-rail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.qd-job-railitem { display: flex; align-items: center; }
+.qd-job-railline { width: 44px; height: 1px; background: var(--qs-border-subtle); margin: 0 10px; }
+
+.qd-job-raildot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--qs-elevated);
+  color: var(--qs-text-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.qd-job-raildot.is-current { background: var(--qs-accent); color: #ffffff; }
+.qd-job-raildot.is-done { background: var(--color-success); color: #050507; font-weight: 700; }
+
+.qd-job-raillabel { margin-left: 7px; font-size: 11px; color: var(--qs-text-2); }
+.qd-job-raillabel.is-current { color: var(--qd-text); font-weight: 600; }
+
+.qd-job-center { display: grid; place-items: start center; flex: 1; width: 100%; }
+
+.qd-job-stage { width: min(640px, 100%); padding: 18px 22px; }
+
+.qd-job-cardstep { text-align: center; }
+.qd-job-cardstep .qd-job-go { align-self: center; }
+.qd-job-cardstep .qm-dim { max-width: 46ch; margin: 0 auto 4px; }
+
+.qd-job-honest {
+  margin: 4px 0 10px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--qs-text-2);
+}
+
+.qd-job-form { display: flex; flex-direction: column; gap: 9px; max-width: 520px; }
+.qd-job-field { display: grid; gap: 3px; }
+.qd-job-q { font-size: 12.5px; font-weight: 600; }
+.qd-job-input {
+  background: var(--qs-elevated);
+  border: 1px solid var(--qs-elevated-border);
+  border-radius: 10px;
+  color: var(--qd-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 8px 13px;
+  outline: none;
+}
+.qd-job-input:focus { border-color: var(--qs-accent-hi); }
+
+/* Command blocks — elevated, mono, copy button per block. */
+.qd-job-cmd { background: var(--qs-elevated); border: none; border-radius: 12px; overflow: hidden; margin-top: 10px; }
+.qd-job-cmdhead { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 0; }
+.qd-job-cmdhead span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--qs-text-2); }
+.qd-job-copy { border: none; background: transparent; color: var(--qs-accent-hi); font-family: var(--font-mono); font-size: 11px; font-weight: 600; cursor: pointer; padding: 2px 4px; }
+.qd-job-copy:hover { color: var(--qd-text); }
+.qd-job-cmd pre { margin: 6px 0 0; padding: 0 14px 12px; font-family: var(--font-mono); font-size: 12px; line-height: 1.7; color: var(--qd-text); white-space: pre-wrap; }
+
+.qd-job-note { margin: 8px 0 0; font-size: 11.5px; color: var(--qs-text-2); max-width: 56ch; }
+.qd-job-go { margin-top: 12px; align-self: flex-start; }
+
+.qd-job-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--qs-accent-hi);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.qd-job-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The three AI rules. */
+.qd-job-rules { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; max-width: 560px; }
+.qd-job-rules li { display: flex; gap: 12px; align-items: flex-start; }
+.qd-job-rulenum {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--qs-elevated);
+  color: var(--qs-text-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+}
+.qd-job-rules li > span:last-child { display: grid; gap: 2px; }
+.qd-job-rules b { font-size: 13px; }
+
+/* The ID card — the one stark white object on the page. */
+.qd-job-idcard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--qs-stark);
+  color: var(--qs-on-stark);
+  border-radius: 14px;
+  padding: 13px 18px;
+  margin-top: 0;
+  max-width: 420px;
+}
+.qd-job-idleft img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block; }
+.qd-job-idbody { display: grid; gap: 1px; }
+.qd-job-idcompany {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--qs-on-stark) 60%, transparent);
+}
+.qd-job-idname { margin: 1px 0 0; font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+.qd-job-idrole { margin: 0; font-size: 11.5px; font-weight: 600; }
+.qd-job-idmeta {
+  margin: 1px 0 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: color-mix(in srgb, var(--qs-on-stark) 60%, transparent);
+}
+
+/* The done state — the ID card is the whole screen: the hero card,
+   centered, with one Continue below. No tickets here. */
+.qd-job-idcard--hero {
+  margin: 14px auto 0;
+  padding: 22px 26px;
+  gap: 20px;
+}
+.qd-job-idcard--hero .qd-job-idleft img { width: 76px; height: 76px; }
+.qd-job-idcard--hero .qd-job-idname { font-size: 21px; }
+.qd-job-idcard--hero .qd-job-idrole { font-size: 13px; }
+.qd-job-idcard--hero .qd-job-idcompany { font-size: 10px; }
+.qd-job-idcard--hero .qd-job-idmeta { font-size: 10.5px; }
+
+.qd-job-continue { margin-top: 18px; align-self: center; }
+
+@media (max-width: 640px) {
+  .qd-job-idcard--hero { padding: 14px 16px; gap: 12px; }
+  .qd-job-idcard--hero .qd-job-idleft img { width: 56px; height: 56px; }
+  .qd-job-idcard--hero .qd-job-idname { font-size: 16px; }
+  .qd-job-continue { margin-top: 12px; }
+}
+
+/* Today's work — the manager's tickets. */
+.qd-job-tickets { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.qd-job-ticket {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--qs-elevated);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.qd-job-ticketbody { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.qd-job-ticketbody b { font-size: 13px; }
+.qd-job-raised { flex: none; font-size: 12px; font-weight: 600; color: var(--color-success); }
+.qd-job-ticket .qd-job-go { margin-top: 0; }
+.qd-job-ticket .qd-job-go { font-size: 12.5px; padding: 8px 16px; }
+
+@media (max-width: 640px) {
+  .qd-job-shell { gap: 8px; padding-bottom: 12px; }
+  .qd-job-top .qd-h2 { font-size: 18px; }
+  .qd-job-top .qm-dim { font-size: 11px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .qd-job-railline { width: 18px; margin: 0 5px; }
+  .qd-job-raillabel { display: none; }
+  .qd-job-raildot { width: 20px; height: 20px; font-size: 10px; }
+  .qd-job-stage { padding: 12px 14px; }
+  .qd-job-idcard { padding: 10px 12px; gap: 10px; }
+  .qd-job-idleft img { width: 40px; height: 40px; }
+  .qd-job-idname { font-size: 13px; }
+  .qd-job-idrole { font-size: 10.5px; }
+  .qd-job-cardhead .qd-pr-cardtitle { font-size: 13px; }
+  .qd-job-ticket { padding: 7px 10px; gap: 8px; }
+  .qd-job-ticketbody b { font-size: 11.5px; }
+  .qd-job-ticket .qm-dim { display: none; }
+  .qd-job-ticket .qd-job-go { font-size: 11px; padding: 6px 10px; }
+  .qd-job-raised { font-size: 10.5px; }
+  .qd-job-note { display: none; }
+  .qd-job-rules { gap: 8px; }
+  .qd-job-form { gap: 8px; }
+  .qd-job-q { font-size: 12px; }
+  .qd-job-input { font-size: 12.5px; padding: 7px 11px; }
+}
+
+/* ---- the first morning: the manager's message + the first ticket ---- */
+
+.qd-job-morning {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+  background: var(--qs-elevated, #1c1c21);
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.qd-job-morning__from {
+  margin: 0 0 6px;
+  font-family: var(--qd-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qs-text-2, #8a8a93);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qd-job-morning__ai {
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.qd-job-morning__msg {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--qd-text, #fff);
+  overflow-wrap: anywhere;
+}
+
+.qd-job-ticket {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  padding: 16px 18px;
+  transition: border-color 0.3s ease;
+}
+
+.qd-job-ticket.is-raised {
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.qd-job-ticket__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.qd-job-ticket__tag {
+  font-family: var(--qd-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qs-accent-hi, #7c79f2);
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.qd-job-ticket__mins {
+  font-family: var(--qd-mono);
+  font-size: 11px;
+  color: var(--qs-text-2, #8a8a93);
+}
+
+.qd-job-ticket__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--qd-text, #fff);
+}
+
+.qd-job-ticket__detail {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--qs-text-2, #8a8a93);
+}
+
+.qd-job-ticket__raised {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-success, #22c55e);
+}
+
+/* ---- the first morning: the manager's message + the first ticket ---- */
+
+.qd-job-morning {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+  background: var(--qs-elevated, #1c1c21);
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.qd-job-morning__from {
+  margin: 0 0 6px;
+  font-family: var(--qd-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qs-text-2, #8a8a93);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qd-job-morning__ai {
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.qd-job-morning__msg {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--qd-text, #fff);
+  overflow-wrap: anywhere;
+}
+
+.qd-job-ticket {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  padding: 16px 18px;
+  transition: border-color 0.3s ease;
+}
+
+.qd-job-ticket.is-raised {
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.qd-job-ticket__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.qd-job-ticket__tag {
+  font-family: var(--qd-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qs-accent-hi, #7c79f2);
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.qd-job-ticket__mins {
+  font-family: var(--qd-mono);
+  font-size: 11px;
+  color: var(--qs-text-2, #8a8a93);
+}
+
+.qd-job-ticket__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--qd-text, #fff);
+}
+
+.qd-job-ticket__detail {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--qs-text-2, #8a8a93);
+}
+
+.qd-job-ticket__raised {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-success, #22c55e);
+}
+
+/* ---- the post-hire workspace: progress + the manager (rate-limited) ---- */
+
+.qd-job-desk {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.qd-job-desk__progress {
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.qd-job-desk__day {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--qd-text, #fff);
+}
+
+.qd-job-desk__raised {
+  margin: 0;
+  font-size: 13px;
+  color: var(--qs-text-2, #8a8a93);
+}
+
+.qd-job-desk__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qd-job-desk__task {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--qd-text, #fff);
+}
+
+.qd-job-desk__task.is-done {
+  color: var(--qs-text-2, #8a8a93);
+  text-decoration: line-through;
+  text-decoration-color: rgba(34, 197, 94, 0.5);
+}
+
+.qd-job-desk__tick {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.14));
+  color: #0b0b0c;
+}
+
+.qd-job-desk__task.is-done .qd-job-desk__tick {
+  background: var(--color-success, #22c55e);
+  border-color: transparent;
+}
+
+.qd-job-manager {
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.qd-job-manager__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qd-job-manager__avatar {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b0b0c;
+  background: linear-gradient(180deg, var(--chip-blue-a, #6ea8ff), var(--chip-blue-b, #2825c2));
+}
+
+.qd-job-manager__who {
+  display: grid;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.qd-job-manager__who b {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--qd-text, #fff);
+}
+
+.qd-job-manager__who span {
+  font-size: 11.5px;
+  color: var(--qs-text-2, #8a8a93);
+}
+
+.qd-job-manager__left {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--qd-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--qs-text-2, #8a8a93);
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.qd-job-manager__chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 60px;
+}
+
+.qd-job-bubble {
+  margin: 0;
+  max-width: 92%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.qd-job-bubble__who {
+  display: block;
+  font-family: var(--qd-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--qs-text-2, #8a8a93);
+  margin-bottom: 3px;
+}
+
+.qd-job-bubble.is-manager {
+  align-self: flex-start;
+  background: var(--qs-elevated, #1c1c21);
+  color: var(--qd-text, #fff);
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+}
+
+.qd-job-bubble.is-student {
+  align-self: flex-end;
+  background: rgba(40, 37, 194, 0.22);
+  border: 1px solid rgba(124, 121, 249, 0.35);
+  color: var(--qd-text, #fff);
+}
+
+.qd-job-manager__inputrow {
+  display: flex;
+  gap: 8px;
+}
+
+.qd-job-manager__input {
+  flex: 1;
+  min-width: 0;
+  background: var(--qs-elevated, #1c1c21);
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--qd-text, #fff);
+  font: inherit;
+  font-size: 13px;
+}
+
+.qd-job-manager__input:focus {
+  outline: none;
+  border-color: var(--qs-accent-hi, #7c79f2);
+}
+
+/* ---- proof input on the first-day commit ticket ---- */
+
+.qd-job-proof {
+  width: 100%;
+  max-width: 480px;
+  background: var(--qs-elevated, #1c1c21);
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 10px;
+  padding: 11px 13px;
+  color: var(--qd-text, #fff);
+  font-family: var(--qd-mono);
+  font-size: 12px;
+}
+
+.qd-job-proof:focus {
+  outline: none;
+  border-color: var(--qs-accent-hi, #7c79f2);
 }

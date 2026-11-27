@@ -1,0 +1,30 @@
+/* CloudShader layout — the component's own positioning only. Colors come
+   from the shader; the sky gradient behind the canvas is a fallback for
+   browsers with no WebGL, set by the consumer (.amb-sky). */
+
+.cs {
+  position: relative;
+  height: 100%;
+  min-height: 320px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.cs__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.cs__content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,123 +1,151 @@
 import './workflow-section.css';
-import { FeatureCard, SectionHead } from '../ui.jsx';
 
-/* Card 1 art — daily-plan topic tiles (token gradients) */
-const PLAN_TILES = [
-  ['DSA', 'var(--chip-purple-a)', 'var(--chip-purple-b)'],
-  ['Aptitude', 'var(--chip-amber-a)', 'var(--chip-amber-b)'],
-  ['DBMS', 'var(--chip-green-a)', 'var(--chip-green-b)'],
-  ['ML', 'var(--chip-lime-a)', 'var(--chip-lime-b)'],
+/* Workflow section — the block-portfolio-9 design rebuilt for Quadly's stack
+   (JS + plain CSS + tokens; the template's shadcn/Tailwind chrome is
+   reproduced as classes pf9-* — "pf" alone belongs to the Profile page). The header carries the big statement —
+   the template's "View Portfolio" button is removed by request; the hero
+   keeps the waitlist CTA. Each card expands the feature with a small
+   mono list, per the request. Art stays the product's own: the ID badge,
+   the daily tickets, the AI terminal, the proof record. */
+
+const CARDS = [
+  {
+    tone: 'c1',
+    wide: true,
+    title: 'You join a real company',
+    description:
+      'Day one, you\u2019re hired at Setu Freight \u2014 an ID card, a company repo, and a manager who hands you real work, not reading.',
+    feats: ['ID card', 'company repo', 'your manager'],
+    art: 'hire',
+  },
+  {
+    tone: 'c2',
+    wide: false,
+    title: '15 minutes of daily work',
+    description:
+      'One ticket in the morning message. Finish it, raise it, keep the streak \u2014 and freeze it when life happens.',
+    feats: ['daily ticket', 'streak', 'weekly freeze'],
+    art: 'daily',
+  },
+  {
+    tone: 'c3',
+    wide: false,
+    title: 'Work with AI, taught properly',
+    description:
+      'Give context, ask for a plan, never ship unchecked \u2014 the three rules, practiced inside technical and HR rounds.',
+    feats: ['3 AI rules', 'technical round', 'HR round'],
+    art: 'ai',
+  },
+  {
+    tone: 'c4',
+    wide: true,
+    title: 'Leave with proof, not promises',
+    description:
+      'STAR stories, a machine-verified work record, and a skills passport \u2014 labelled honestly as a simulation.',
+    feats: ['STAR stories', 'work record', 'skills passport'],
+    art: 'proof',
+  },
 ];
 
-/* Card 3 art — squad timeline clip blocks (green gradient shades) */
-const SQUAD_CLIPS = [
-  'linear-gradient(180deg, var(--chip-green-a), var(--chip-green-b))',
-  'linear-gradient(180deg, var(--chip-mint-a), var(--chip-mint-b))',
-  'linear-gradient(180deg, var(--chip-lime-a), var(--chip-lime-b))',
-  'linear-gradient(180deg, var(--chip-green-b), var(--chip-mint-b))',
-  'linear-gradient(180deg, var(--chip-mint-a), var(--chip-green-b))',
-  'linear-gradient(180deg, var(--chip-lime-b), var(--chip-mint-a))',
-];
+function CardArt({ kind }) {
+  if (kind === 'hire') {
+    return (
+      <div className="wf-hire" aria-hidden="true">
+        <span className="wf-hire__badge">
+          <span className="wf-hire__photo">D1</span>
+          <span className="wf-hire__id">
+            <span className="wf-hire__company">SETU FREIGHT</span>
+            <span className="wf-hire__name">You — SDE Intern</span>
+          </span>
+          <span className="wf-hire__serial">ID-0417</span>
+        </span>
+        <span className="wf-hire__cmd">
+          $ git clone https://github.com/setu-freight/ops-console.git
+        </span>
+        <span className="wf-hire__msg">
+          <span className="wf-hire__dot" /> Your manager messaged you
+        </span>
+      </div>
+    );
+  }
+  if (kind === 'daily') {
+    return (
+      <div className="wf-daily" aria-hidden="true">
+        <div className="wf-daily__row"><span className="wf-daily__check" /> Ship the tracking fix</div>
+        <div className="wf-daily__row"><span className="wf-daily__check" /> Raise the ticket</div>
+        <div className="wf-daily__row"><span className="wf-daily__check wf-daily__check--open" /> Ship the offset fix — today</div>
+        <span className="wf-daily__flame">🔥 12</span>
+      </div>
+    );
+  }
+  if (kind === 'ai') {
+    return (
+      <div className="wf-ai" aria-hidden="true">
+        <span className="wf-ai__line"><b>you → ai</b> here's the log. plan first.</span>
+        <span className="wf-ai__line"><b>ai → you</b> root cause found. plan: 3 steps.</span>
+        <span className="wf-ai__line"><b>you → ai</b> walking it, one step at a time.</span>
+        <span className="wf-ai__line wf-ai__line--ok"><b>checks</b> 3/3 passing ✓</span>
+      </div>
+    );
+  }
+  return (
+    <div className="wf-proof" aria-hidden="true">
+      <span className="wf-proof__story">"Tell me about a time you disagreed…"</span>
+      <span className="wf-proof__row"><span className="wf-proof__check" /> 6 STAR stories</span>
+      <span className="wf-proof__row"><span className="wf-proof__check" /> Verified work record</span>
+      <span className="wf-proof__row"><span className="wf-proof__check" /> Skills passport</span>
+      <span className="wf-proof__row"><span className="wf-proof__check" /> Labelled honestly: a simulation</span>
+    </div>
+  );
+}
 
 export default function WorkflowSection() {
   return (
-    <section className="wf-section">
+    <section className="pf9-section">
       <div className="container">
-        <SectionHead
-          title="Enjoy a smarter workflow"
-          sub="Quadly builds the habit with a daily plan, then delivers value with your Readiness Score, mock interviews, and a squad that keeps you coming back."
-        />
-
-        <div className="wf-grid">
-          <FeatureCard
-            className="wf-card"
-            art={
-              <div className="wf-plan" aria-hidden="true">
-                {PLAN_TILES.map(([label, from, to]) => (
-                  <span
-                    key={label}
-                    className="wf-plan__tile"
-                    style={{ background: `linear-gradient(180deg, ${from}, ${to})` }}
-                  >
-                    {label}
-                  </span>
-                ))}
-              </div>
-            }
-          >
-            <h3>Placement Plan and Readiness Score</h3>
-            <p>
-              Takes a 20-minute skill check, maps your strong and weak topics,
-              and builds a 30-45 minute daily plan that rebuilds itself when
-              life happens.
+        <header className="pf9-head">
+          <div className="pf9-head__text">
+            <h2 className="pf9-head__title">
+              A simulated first job, <br className="pf9-head__br" />
+              start to finish.
+            </h2>
+            <p className="pf9-head__sub">
+              Quadly puts you inside a fictional company — a manager, real
+              tickets, honest reviews — so you leave with proof, not just
+              practice.
             </p>
-          </FeatureCard>
+          </div>
+        </header>
 
-          <FeatureCard
-            className="wf-card"
-            art={
-              <div className="wf-score" aria-hidden="true">
-                <span className="wf-score__glow" />
-                <span className="wf-score__num">90</span>
+        <div className="pf9-grid">
+          {CARDS.map((card) => (
+            <article
+              key={card.title}
+              className={`pf9-card pf9-card--${card.tone}${card.wide ? ' pf9-card--wide' : ''}`}
+            >
+              <div className="pf9-card__text">
+                <h3 className="pf9-card__title">{card.title}</h3>
+                <p className="pf9-card__desc">{card.description}</p>
+                <ul className="pf9-card__feats">
+                  {card.feats.map((f) => <li key={f}>{f}</li>)}
+                </ul>
               </div>
-            }
-          >
-            <h3>Catch the AI</h3>
-            <p>
-              One 5-minute daily task: AI-written code with a planted mistake.
-              Find it, explain it, and share your score.
-            </p>
-          </FeatureCard>
+              <div className="pf9-card__art">
+                <CardArt kind={card.art} />
+              </div>
+            </article>
+          ))}
+        </div>
 
-          <FeatureCard
-            className="wf-card wf-card--squads"
-            art={
-              <div className="wf-timeline" aria-hidden="true">
-                <div className="wf-timeline__tags">
-                  <span className="wf-tag wf-tag--purple">Squad A</span>
-                  <span className="wf-tag wf-tag--mint">Squad B</span>
-                </div>
-                <div className="wf-timeline__clips">
-                  {SQUAD_CLIPS.map((bg, i) => (
-                    <span key={i} className="wf-clip" style={{ background: bg }} />
-                  ))}
-                </div>
-                <div className="wf-timeline__wave" />
-              </div>
-            }
-          >
-            <h3>Squads</h3>
-            <p>
-              Join a squad of 3 to 5 with a shared streak, weekly
-              squad-vs-squad ranking, and a nudge the moment someone slips.
-            </p>
-          </FeatureCard>
-
-          <FeatureCard
-            className="wf-card"
-            art={
-              <div className="wf-twin">
-                <div className="wf-twin__pills">
-                  <span className="wf-pill wf-pill--active">DSA</span>
-                  <span className="wf-pill">Projects</span>
-                  <span className="wf-pill">HR</span>
-                </div>
-                <div className="wf-twin__photo">
-                  <img
-                    src="/art/caption-photo.png"
-                    alt="Mock interview practice with a caption prompt"
-                  />
-                  <span className="wf-twin__caption">Why should we hire you?</span>
-                </div>
-              </div>
-            }
-          >
-            <h3>Interview Twin</h3>
-            <p>
-              Upload your resume, pick a target company, and practice DSA,
-              projects, and HR rounds with follow-ups on your weak spots.
-            </p>
-          </FeatureCard>
+        <div className="wf-about" aria-label="About the team">
+          <p className="wf-about__label">About</p>
+          <p className="wf-about__text">
+            Quadly is built in the open with students from tier-2 and tier-3
+            colleges — tested with them before anyone pays, and changed by
+            what they say. The team is small, the build notes are public, and
+            nothing ships with fake numbers.
+          </p>
+          <a className="wf-about__link" href="/contact">Say hello →</a>
         </div>
       </div>
     </section>

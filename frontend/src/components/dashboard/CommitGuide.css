@@ -1,0 +1,105 @@
+/* CommitGuide — the "I don't know Git" helper on commit tickets. */
+
+.cg { display: grid; gap: 8px; margin-top: 10px; }
+
+.cg__toggle {
+  justify-self: start;
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  background: transparent;
+  color: var(--qs-accent-hi, #7c79f2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.cg__toggle:hover {
+  border-color: var(--qs-accent-hi, #7c79f2);
+  background: rgba(124, 121, 249, 0.08);
+}
+
+.cg__body {
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 12px;
+  background: var(--qs-elevated, #1c1c21);
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.cg__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.cg__step {
+  display: grid;
+  grid-template-columns: 22px auto;
+  grid-template-areas: 'num cmd' '. why';
+  column-gap: 10px;
+  row-gap: 2px;
+  align-items: center;
+}
+
+.cg__num {
+  grid-area: num;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--qd-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #0b0b0c;
+  background: var(--qs-stark, #fff);
+}
+
+.cg__cmd {
+  grid-area: cmd;
+  font-family: var(--qd-mono);
+  font-size: 12.5px;
+  color: var(--qd-text, #fff);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--qs-elevated-border, rgba(255, 255, 255, 0.08));
+  border-radius: 8px;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}
+
+.cg__why {
+  grid-area: why;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--qs-text-2, #8a8a93);
+}
+
+.cg__foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cg__copy {
+  border: 0;
+  background: var(--qs-stark, #fff);
+  color: #0b0b0c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.cg__copy:hover { opacity: 0.9; }
+
+.cg__hint { font-size: 11.5px; color: var(--qs-text-2, #8a8a93); }

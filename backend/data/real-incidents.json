@@ -1,0 +1,137 @@
+{
+  "note": "Real, publicly documented incidents — written in plain language, as a guessing game: the student reads the story, picks what they think happened, then sees the real cause and what changed. Facts come from official postmortems; entries are added when a major public outage happens.",
+  "incidents": [
+    {
+      "id": "crowdstrike-2024-07",
+      "company": "CrowdStrike",
+      "date": "2024-07-19",
+      "headline": "Millions of computers crashed at the same time",
+      "story": "Airports, banks, hospitals and TV channels around the world suddenly found their computers restarting — and not coming back up.",
+      "options": [
+        {
+          "text": "Hackers broke in and shut the computers down",
+          "correct": false
+        },
+        {
+          "text": "A software update carried bad instructions",
+          "correct": true
+        },
+        {
+          "text": "A global power failure",
+          "correct": false
+        },
+        {
+          "text": "The internet itself broke",
+          "correct": false
+        }
+      ],
+      "answer": "A security company pushed an update with badly written instructions. Computers that installed it read the instructions, hit a wall, and crashed — 8.5 million of them, all at once.",
+      "whatChanged": "Updates now go out in small waves instead of to everyone at once, and the checker that let the bad file through got much stricter.",
+      "sourceUrl": "https://www.crowdstrike.com/en-us/blog/technical-details-on-today's-outage/",
+      "tags": [
+        "config",
+        "windows",
+        "rollout"
+      ]
+    },
+    {
+      "id": "meta-2021-10",
+      "company": "Meta",
+      "date": "2021-10-04",
+      "headline": "Facebook, Instagram and WhatsApp vanished for six hours",
+      "story": "Billions of people could not reach three of the world's biggest apps. Even the company's own internal tools went down — while everyone argued about whether the internet was fine.",
+      "options": [
+        {
+          "text": "Someone deleted the apps by mistake",
+          "correct": false
+        },
+        {
+          "text": "The company's address disappeared from the internet's phone book",
+          "correct": true
+        },
+        {
+          "text": "Too many people logged in at once",
+          "correct": false
+        },
+        {
+          "text": "A fire in one data center",
+          "correct": false
+        }
+      ],
+      "answer": "During routine maintenance, the routers stopped announcing Facebook's addresses to the internet. The servers were healthy — but nobody on Earth could find them, and the tools to fix it were inside the building that needed them.",
+      "whatChanged": "Fix tooling can now reach the network even during a total blackout, and one maintenance command can no longer hide every server at once.",
+      "sourceUrl": "https://engineering.fb.com/2021/10/05/network-traffic/outage-details-what-happened-and-what-were-doing/",
+      "tags": [
+        "dns",
+        "network",
+        "maintenance"
+      ]
+    },
+    {
+      "id": "fastly-2021-06",
+      "company": "Fastly",
+      "date": "2021-06-08",
+      "headline": "Reddit, Twitch and half the web went blank for an hour",
+      "story": "News sites, shops and games around the world showed error pages. Not one of their servers was broken — they were all just unreachable.",
+      "options": [
+        {
+          "text": "All those companies broke at the same time",
+          "correct": false
+        },
+        {
+          "text": "A shared delivery service everyone uses had a bug",
+          "correct": true
+        },
+        {
+          "text": "A cyber attack on the news sites",
+          "correct": false
+        },
+        {
+          "text": "The websites ran out of money",
+          "correct": false
+        }
+      ],
+      "answer": "Most big sites share one kind of service that delivers pages fast. One customer's harmless settings change woke up an old bug in that shared service, and it started refusing to deliver pages — for everyone.",
+      "whatChanged": "The old bug was removed, and settings changes now get tested against canary machines before they can touch the whole network.",
+      "sourceUrl": "https://www.fastly.com/blog/summary-of-june-8-outage",
+      "tags": [
+        "cdn",
+        "cache",
+        "settings"
+      ]
+    },
+    {
+      "id": "aws-2021-12",
+      "company": "AWS",
+      "date": "2021-12-07",
+      "headline": "Netflix and dozens of apps went dark for hours",
+      "story": "Movie night broke across the US: streaming apps, chat tools and smart devices all stopped, because one corner of one company's cloud had a bad afternoon.",
+      "options": [
+        {
+          "text": "Netflix's own computers crashed",
+          "correct": false
+        },
+        {
+          "text": "Panicking apps kept retrying and made it much worse",
+          "correct": true
+        },
+        {
+          "text": "A national internet shutdown",
+          "correct": false
+        },
+        {
+          "text": "A software update broke all the apps",
+          "correct": false
+        }
+      ],
+      "answer": "A routine change triggered errors, and every app did the natural thing: retry, retry, retry. Millions of apps retrying together became its own flood — the recovery attempts themselves kept the servers underwater.",
+      "whatChanged": "Apps now use exponential backoff (wait longer between retries) and the servers can shed load instead of drowning in it.",
+      "sourceUrl": "https://aws.amazon.com/message/12755/",
+      "tags": [
+        "cloud",
+        "retries",
+        "cascading"
+      ]
+    }
+  ]
+}

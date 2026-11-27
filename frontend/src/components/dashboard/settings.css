@@ -1,0 +1,80 @@
+/* Settings — bento cards on the qs tokens; the danger zone is the one
+   red-accented card on the page. */
+
+.st {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 0 40px;
+}
+
+.st-head { display: grid; gap: 4px; }
+.st-kicker { margin: 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--qs-text-2); }
+.st-title { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+
+.st-card { padding: 20px 22px; background: var(--qs-card); border: none; border-radius: 20px; }
+.st-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.st-card__title { font-family: var(--font-display); font-size: 15px; font-weight: 600; margin: 0; }
+.st-card__meta { font-family: var(--font-mono); font-size: 11px; color: var(--qs-text-2); }
+
+.st-sub { margin: 12px 0 8px; font-size: 13px; font-weight: 600; }
+.st-sub__opt { font-weight: 400; color: var(--qs-text-2); }
+
+.st-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.st-field { display: grid; gap: 4px; }
+.st-label { font-size: 12px; font-weight: 600; }
+.st-input {
+  background: var(--qs-elevated);
+  border: 1px solid var(--qs-elevated-border);
+  border-radius: 10px;
+  color: var(--qd-text);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  padding: 10px 14px;
+  outline: none;
+}
+.st-input:focus { border-color: var(--qs-accent-hi); }
+
+.st-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  background: var(--qs-elevated);
+  color: var(--qd-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.st-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.st-btn.is-on { background: color-mix(in srgb, var(--qs-accent) 26%, transparent); color: #ffffff; }
+
+.st-btn--primary { background: var(--qs-stark); color: var(--qs-on-stark); }
+.st-btn--primary:hover { opacity: 0.92; }
+
+.st-btn--danger { background: var(--color-danger); color: #fff; }
+.st-btn--danger:hover { opacity: 0.9; }
+
+.st-card--danger {
+  padding: 20px 22px;
+  background: var(--qs-card);
+  border: 1px solid color-mix(in srgb, var(--color-danger) 35%, transparent);
+  border-radius: 20px;
+}
+.st-card__title--danger { color: var(--color-danger); }
+
+.st-msg { font-size: 12px; color: var(--qs-text-2); }
+.st-msg.is-ok { color: var(--color-success); }
+.st-msg.is-err { color: var(--color-danger); }
+
+@media (max-width: 640px) {
+  .st-grid2 { grid-template-columns: 1fr; }
+}

@@ -675,3 +675,17 @@
   line-height: 1.5;
   color: var(--color-text-muted);
 }
+
+/* The plan-length chips (30/60/90) carry a small sub-note under the label. */
+.ob-chip__note {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.ob-chip.is-on .ob-chip__note {
+  color: var(--color-text);
+  opacity: 0.75;
+}

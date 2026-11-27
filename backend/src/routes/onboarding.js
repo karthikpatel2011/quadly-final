@@ -48,6 +48,11 @@ function profilePatch(b = {}) {
   // The WhatsApp nudge number is optional end to end; an invalid one simply
   // means "no number" — onboarding never blocks on it.
   if (b.phone !== undefined) patch.phone = cleanPhone(b.phone);
+  // Plan length: 30-day sprint, 60-day season, or the 90-day arc.
+  if (b.planDays !== undefined) {
+    const n = Number(b.planDays);
+    patch.planDays = [30, 60, 90].includes(n) ? n : 90;
+  }
   return patch;
 }
 
@@ -83,6 +88,13 @@ function planWhy(p = {}) {
   }
   if (p.practiceTime) {
     lines.push(`Your practice window is ${p.practiceTime.toLowerCase()} — the plan is built around it.`);
+  }
+  if (p.planDays === 30) {
+    lines.push('A 30-day sprint — short enough to finish, intense enough to matter.');
+  } else if (p.planDays === 60) {
+    lines.push('A 60-day season — two months of compounding reps.');
+  } else if (p.planDays === 90) {
+    lines.push('The 90-day arc — the full run from first ticket to interview-ready.');
   }
   const days = daysUntil(p.targetDate);
   if (days !== null && days > 0) {
@@ -146,6 +158,9 @@ router.post('/', async (req, res) => {
     practiceTime: patch.practiceTime ?? null,
     targetDate: patch.targetDate ?? null,
     selfRating: patch.selfRating ?? null,
+    // The plan length the student chose (30/60/90). The default covers every
+    // request that predates the choice — including API clients from before it.
+    planDays: patch.planDays ?? 90,
     // Only ride along when the request carried it — a final submit without a
     // phone must not wipe the number the draft already saved.
     ...(patch.phone !== undefined ? { phone: patch.phone } : {}),

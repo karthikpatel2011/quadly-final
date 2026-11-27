@@ -1,5 +1,11 @@
 @import './styles/tokens.css';
 
+/* Same containment at the html level — scrollWidth measures the html element,
+   so the clip must live here, not only on body. */
+html {
+  overflow-x: clip;
+}
+
 *,
 *::before,
 *::after {
@@ -14,6 +20,10 @@ body {
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  /* The landing's decorative art (streaks, arcs, drifting chips) is painted
+     wider than small viewports; clip the page sides so it never scrolls
+     horizontally. Vertical scrolling is untouched. */
+  overflow-x: clip;
 }
 
 img {
@@ -34,4 +44,10 @@ a {
 ::selection {
   background: var(--color-primary);
   color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

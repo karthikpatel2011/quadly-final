@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050505; }
+    #em-wrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #em-card {
+      position: absolute; left: 450px; top: 200px; width: 1020px;
+      background: var(--paper); border-radius: 12px;
+      box-shadow: 0 26px 64px rgba(0,0,0,0.6);
+      padding: 46px 52px 50px;
+    }
+    #em-row { font-family: var(--font-mono); font-size: 28px; color: #26272c; padding: 7px 0; }
+    #em-row .k { color: #8b877e; letter-spacing: 0.12em; }
+    #em-rule { height: 2px; background: #d8d3c9; margin: 22px 0 26px; }
+    #em-body { font-family: var(--font-body); font-size: 30px; line-height: 1.55; color: #26272c; }
+    #em-hot { position: relative; color: #17181c; font-weight: 600; white-space: nowrap; }
+    #em-underline { position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: var(--danger); }
+    #em-stamp {
+      position: absolute; right: 60px; top: 52px; padding: 10px 26px;
+      border: 5px solid var(--danger); border-radius: 8px; transform: rotate(-8deg);
+      font-family: var(--font-mono); font-weight: 500; font-size: 40px; letter-spacing: 0.3em;
+      color: var(--danger);
+    }
+  </style>
+  <div id="root" data-composition-id="email" data-width="1920" data-height="1080">
+    <div class="clip" id="em-world" data-start="0" data-duration="3.2">
+      <div id="em-wrap">
+        <div id="em-card">
+          <div id="em-row"><span class="k">FROM&nbsp;&nbsp;&nbsp;</span>Meera Kulkarni<br /><span class="k">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>&lt;ops@setufreight.example&gt;</div>
+          <div id="em-row"><span class="k">SUBJECT</span>&nbsp;&nbsp;live tracking — URGENT</div>
+          <div id="em-rule"></div>
+          <div id="em-body">Hi — the warehouse says their tracking dashboard has been stale for about 3 hours and the shipment shows no scan events since morning. They're escalating to their COO. I need to send them something in <span id="em-hot">the next 20 minutes<span id="em-underline"></span></span>.</div>
+          <div id="em-stamp">URGENT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // the printout lands on the desk, settles at a slight tilt
+      tl.fromTo("#em-card", { y: -160, rotation: 2.2 }, { y: 0, rotation: -2, duration: 0.45, ease: "power4.out" }, 0.1);
+      tl.fromTo("#em-card", { filter: "blur(6px)" }, { filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 0.2);
+      // URGENT stamp thuds on
+      tl.fromTo("#em-stamp", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.4)" }, 0.8);
+      // the deadline underlines itself
+      tl.fromTo("#em-underline", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.38, ease: "power3.out" }, 1.65);
+      // hold one beat, then whip up out of the shot
+      tl.fromTo("#em-world", { y: 0 }, { y: -640, duration: 0.4, ease: "power3.in" }, 2.8);
+      tl.fromTo("#em-world", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.4, ease: "power3.in" }, 2.8);
+      window.__timelines["email"] = tl;
+    })();
+  </script>
+</template>

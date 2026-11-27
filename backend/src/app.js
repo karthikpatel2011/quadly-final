@@ -11,9 +11,6 @@ import intelRoutes from './routes/intel.js';
 import practiceRoutes from './routes/practice.js';
 // Practice — the incident room, daily drill, and postmortem/defend engine
 // under /api/practice (state and scores live server-side).
-// Workplace — the simulated first job (Setu Freight) under /api/workplace:
-// Company Academy, seeded tickets, deterministic evaluator, voice defend.
-import workplaceRoutes from './routes/workplace.js';
 import skillsRoutes from './routes/skills.js';
 import driveRoutes from './routes/drive.js';
 import squadRoutes from './routes/squad.js';
@@ -24,11 +21,13 @@ import launchpadRoutes from './routes/launchpad.js';
 import notificationsRoutes from './routes/notifications.js';
 // Interview sessions — the stateful AI interview simulator under /api/interviews.
 import interviewSessionsRoutes from './routes/interview-sessions.js';
-// Home front page owns /home, /posts, /reports, /profile/avatar, /moderation
-// under the /api prefix (see src/routes/home.js).
+// Home front page owns /home, /profile/*, /avatars/:file under the /api
+// prefix (see src/routes/home.js).
 import homeRoutes from './routes/home.js';
 import personalizeRoutes from './routes/personalize.js';
 import opportunitiesRoutes from './routes/opportunities.js';
+// The simulated first job — onboarding state under /api/workspace.
+import workspaceRoutes from './routes/workspace.js';
 
 export function createApp() {
   const app = express();
@@ -45,7 +44,6 @@ export function createApp() {
   app.use('/api/dashboard', dashboardRoutes);
   app.use('/api/intel', intelRoutes);
   app.use('/api/practice', practiceRoutes);
-  app.use('/api/workplace', workplaceRoutes);
   app.use('/api/skills', skillsRoutes);
   app.use('/api/drive', driveRoutes);
   app.use('/api/squads', squadRoutes); // Squad v2 (shareable codes, shared streak)
@@ -58,6 +56,7 @@ export function createApp() {
   app.use('/api', homeRoutes);
   app.use('/api/personalize', personalizeRoutes);
   app.use('/api/opportunities', opportunitiesRoutes);
+  app.use('/api/workspace', workspaceRoutes);
 
   // Any /api path no route handled answers as JSON, never an HTML error page
   app.use('/api', (req, res) => {

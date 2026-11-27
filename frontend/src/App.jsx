@@ -14,6 +14,10 @@ import LegalPage from './components/legal/LegalPage.jsx';
 import AmbassadorProgram from './components/ambassador/AmbassadorProgram.jsx';
 import CareerPage from './components/careers/CareerPage.jsx';
 import SharedRecordPage from './components/sharedrecord/SharedRecordPage.jsx';
+import FeaturesPage from './components/marketing/FeaturesPage.jsx';
+import SquadsPage from './components/marketing/SquadsPage.jsx';
+import ContactPage from './components/marketing/ContactPage.jsx';
+import BlogPage from './components/marketing/BlogPage.jsx';
 
 const SECTIONS = [
   ['hero', HeroSection],
@@ -99,6 +103,25 @@ export default function App() {
 
   if (page === 'careers') {
     return <CareerPage />;
+  }
+
+  // Marketing pages behind the landing nav — every hero link has a real
+  // destination (AGENTS.md rule 8).
+  if (page === 'features') {
+    return <FeaturesPage />;
+  }
+
+  if (page === 'squads') {
+    return <SquadsPage />;
+  }
+
+  if (page === 'contact') {
+    return <ContactPage />;
+  }
+
+  // The top bar's Blog link.
+  if (page === 'blog') {
+    return <BlogPage />;
   }
 
   // Public read-only work record: /shared-record/<token> — no sign-in.

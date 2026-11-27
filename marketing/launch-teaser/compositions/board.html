@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0d0d0f; }
+    #br-grid { position: absolute; inset: 0; background-image: linear-gradient(#131418 1px, transparent 1px), linear-gradient(90deg, #131418 1px, transparent 1px); background-size: 120px 120px; opacity: 0.5; }
+    #br-push { position: absolute; inset: 0; }
+    .br-thumb {
+      position: absolute; width: 190px; height: 140px;
+      background: var(--surface); border: 1px solid #26272c; border-radius: 10px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.5);
+      padding: 14px;
+    }
+    .br-thumb img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+    .br-thumb .t { font-family: var(--font-mono); font-size: 21px; letter-spacing: 0.1em; color: #9a9ca2; margin-top: 10px; white-space: nowrap; }
+    .br-thumb .s { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.14em; color: #77797d; margin-top: 4px; white-space: nowrap; }
+    .br-pin { position: absolute; left: 50%; top: -8px; margin-left: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--danger); box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset -2px -3px 4px rgba(0,0,0,0.4), inset 2px 2px 3px rgba(255,255,255,0.35); }
+    #br-th-badge  { left: 360px;  top: 280px; }
+    #br-th-chat   { left: 1330px; top: 240px; }
+    #br-th-ticket { left: 330px;  top: 720px; }
+    #br-th-email  { left: 1300px; top: 690px; }
+    #br-strings { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #br-strings path { fill: none; stroke: var(--danger); stroke-width: 2.5; opacity: 0.75; }
+    #br-card {
+      position: absolute; left: 780px; top: 300px; width: 360px; height: 480px;
+      background: #101014; border: 1px solid #26272c; border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    #br-card .diamond { position: absolute; left: 50%; top: 120px; margin-left: -36px; width: 72px; height: 72px; border: 2px solid #2e3036; transform: rotate(45deg); }
+    #br-card .lbl { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.2em; color: #6a6c72; }
+    #br-card .q { position: absolute; left: 0; right: 0; top: 320px; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 96px; color: #33353b; }
+    #br-pin-card { position: absolute; left: 50%; top: -10px; margin-left: -10px; width: 20px; height: 20px; border-radius: 50%; background: var(--danger); box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset -2px -3px 4px rgba(0,0,0,0.4), inset 2px 2px 3px rgba(255,255,255,0.35); }
+    #br-caption { position: absolute; left: 0; right: 0; top: 950px; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 46px; color: var(--ink); }
+  </style>
+  <div id="root" data-composition-id="board" data-width="1920" data-height="1080">
+    <div class="clip" id="br-world" data-start="0" data-duration="4.2">
+      <div id="br-grid"></div>
+      <div id="br-push">
+        <svg id="br-strings" aria-hidden="true">
+          <path id="br-p1" d="M 560 350 C 700 380, 700 420, 800 470" />
+          <path id="br-p2" d="M 1320 310 C 1180 340, 1180 420, 1120 470" />
+          <path id="br-p3" d="M 530 760 C 660 740, 700 660, 800 610" />
+          <path id="br-p4" d="M 1290 730 C 1170 710, 1140 660, 1120 610" />
+        </svg>
+        <div class="br-thumb" id="br-th-badge" data-layout-ignore><span class="br-pin"></span><img src="assets/meera.webp" alt="" /><div class="t">SF-0231</div><div class="s">EMPLOYEE ID</div></div>
+        <div class="br-thumb" id="br-th-chat" data-layout-ignore><span class="br-pin"></span><img src="assets/priya.webp" alt="" /><div class="t">P. MENON</div><div class="s">MANAGER</div></div>
+        <div class="br-thumb" id="br-th-ticket" data-layout-ignore><span class="br-pin"></span><div class="t" style="font-size: 30px; margin-top: 24px;">SETU-114</div><div class="s">ENGINEERING TICKET</div></div>
+        <div class="br-thumb" id="br-th-email" data-layout-ignore><span class="br-pin"></span><div class="t" style="font-size: 30px; margin-top: 24px; color: #b4696f;">URGENT</div><div class="s">CUSTOMER EMAIL</div></div>
+        <div id="br-card">
+          <span id="br-pin-card"></span>
+          <div class="diamond"></div>
+          <div class="lbl">SETU FREIGHT</div>
+          <div class="q">?</div>
+        </div>
+        <div id="br-caption">Every case. One source.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // thumbnails pin themselves up, one after another
+      tl.fromTo("#br-th-badge",  { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(1.5)" }, 0.2);
+      tl.fromTo("#br-th-chat",   { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(1.5)" }, 0.38);
+      tl.fromTo("#br-th-ticket", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(1.5)" }, 0.56);
+      tl.fromTo("#br-th-email",  { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(1.5)" }, 0.74);
+      tl.fromTo("#br-card", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power4.out" }, 0.5);
+      // strings draw from each exhibit to the card
+      ["#br-p1", "#br-p2", "#br-p3", "#br-p4"].forEach(function (sel, i) {
+        const len = document.querySelector(sel).getTotalLength();
+        gsap.set(sel, { strokeDasharray: len, strokeDashoffset: len });
+        tl.to(sel, { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut" }, 0.9 + i * 0.28);
+      });
+      tl.fromTo("#br-caption", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 2.6);
+      // slow push toward the face-down card
+      tl.fromTo("#br-push", { scale: 1 }, { scale: 1.07, duration: 4.2, ease: "power1.inOut" }, 0);
+      window.__timelines["board"] = tl;
+    })();
+  </script>
+</template>

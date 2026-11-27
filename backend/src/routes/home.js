@@ -16,6 +16,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import { resolveSession, markOnboarded } from './auth.js';
 import { buildPayload } from './dashboard.js';
+import { bestRun } from '../lib/streaks.js';
 import { drillResultFor, drillCompletionsOnDay } from './practice.js';
 import { driveSummaryFor } from './drive.js';
 import { summaryFor as squadSummaryFor } from './squad.js';
@@ -164,6 +165,32 @@ router.get('/home', async (req, res) => {
       href: HREF_BY_CATEGORY[m.category] || 'plan',
     }));
     const minutesLeft = missions.filter((m) => !m.done).reduce((n, m) => n + (m.minutes || 15), 0);
+    // Hired state: the manager only hands out work after the student joins
+    // the company (the Workspace first-day flow, backend/data/
+    // job-onboarding.json). Until then Home says so — no missions shown.
+    const jobDoc = readJSON('job-onboarding.json', null);
+    const myJob = jobDoc?.[email] ?? null;
+    const companyJoined = Boolean(myJob?.steps?.card);
+    // Work-ready: the entire first-day flow is done (card taken AND the
+    // first ticket raised) — the Home screen switches to the work view.
+    const workReady = Boolean(myJob?.steps?.firstday);
+    // Manual streak freeze state (POST /api/dashboard/freeze writes dash.frozen).
+    const dash = session.account.dashboard || {};
+    const frozenDays = Array.isArray(dash.frozen) ? dash.frozen.map(String) : [];
+    const frozenToday = frozenDays.includes(istDayKey());
+    const countedToday = missions.some((m) => m.done);
+    const weekMs = 7 * 86_400_000;
+    const freezeCooldown = frozenDays.some(
+      (d) => Math.abs(Date.parse(istDayKey()) - Date.parse(d)) < weekMs
+    );
+    // Activity for the heatmap: verified tasks per day, last ~14 weeks only
+    // (counts, never task ids — the page draws squares, not history).
+    const activity = {};
+    const cutoff = Date.parse(payload.date) - 98 * 86_400_000;
+    for (const [day, ids] of Object.entries(payload.history || {})) {
+      if (!Array.isArray(ids) || ids.length === 0) continue;
+      if (Number.isFinite(Date.parse(day)) && Date.parse(day) >= cutoff) activity[day] = ids.length;
+    }
     today = {
       status: 'ok',
       data: {
@@ -172,6 +199,8 @@ router.get('/home', async (req, res) => {
         name: payload.name,
         college: payload.college,
         avatar: payload.avatar,
+        track: payload.track || null,
+        year: payload.year || null,
         onboarded: Boolean(session.account.onboarded),
         hasPlan: Boolean(payload.plan),
         plan: payload.plan,
@@ -183,6 +212,15 @@ router.get('/home', async (req, res) => {
         freezesLeft: payload.freezesLeft ?? 1,
         missedDays: payload.missedDays ?? 0,
         streakFresh: Boolean(payload.streakFresh),
+        // The personal best: the longest verified-day run ever, or the live
+        // streak when a frozen day has bridged it higher.
+        bestStreak: Math.max(payload.streak || 0, bestRun(payload.history || {})),
+        frozenToday,
+        canFreeze: !frozenToday && !countedToday && !freezeCooldown,
+        activity,
+        companyJoined,
+        workReady,
+        company: companyJoined ? String(myJob.company || '') : null,
       },
     };
   } catch {
@@ -298,6 +336,89 @@ router.get('/home', async (req, res) => {
     caughtUp = { status: 'error', data: { next: null } };
   }
 
+  // Section 6 — Skills: completed sub-skills from the syllabus tree. Real
+  // ticks only — the list is exactly what the student has toggled, in order.
+  let skills;
+  try {
+    const doc = readJSON('syllabus.json', null);
+    const tree = Array.isArray(doc?.tree) ? doc.tree : [];
+    const flat = [];
+    for (const domain of tree) {
+      for (const s of domain.skills || []) {
+        flat.push({ id: String(s.id), name: String(s.name), domain: String(domain.name) });
+      }
+    }
+    const myDone = Array.isArray(doc?.students?.[email]?.done)
+      ? doc.students[email].done.map(String)
+      : [];
+    const completed = myDone.map((id) => flat.find((s) => s.id === id)).filter(Boolean);
+    skills = {
+      status: 'ok',
+      data: { completed, doneCount: completed.length, total: flat.length },
+    };
+  } catch {
+    skills = { status: 'error', data: null };
+  }
+
+  // Section 7 — Real-world puzzle: a publicly documented incident as a
+  // plain-language guessing game (backend/data/real-incidents.json). The
+  // card is always visible; a FRESH puzzle drops automatically every
+  // Saturday, and the current one stays up all week until the next drop.
+  // Each completion is stored per student, so a solved puzzle reads as
+  // solved until the Saturday rotation replaces it.
+  let pulse;
+  try {
+    const key = istDayKey();
+    const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
+    const doc = readJSON('real-incidents.json', null);
+    const list = Array.isArray(doc?.incidents) ? doc.incidents : [];
+    const pool = [...list]
+      .filter((i) => i && i.date && str(i.headline) && str(i.story) && Array.isArray(i.options) && str(i.answer))
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      .filter((i) => i.options.some((o) => o && str(o.text) && o.correct === true));
+
+    if (pool.length === 0) {
+      pulse = { status: 'empty', data: null };
+    } else {
+      // One puzzle per week, rotated by the count of full weeks since the
+      // first Saturday drop (2026-11-21). Deterministic: the same puzzle
+      // for every student all week, no clock drift, restarts safe.
+      const anchorSat = Date.parse('2026-11-21T00:00:00Z');
+      const nowMs = Date.parse(`${key}T00:00:00Z`);
+      const weeksIn = Math.max(0, Math.floor((nowMs - anchorSat) / (7 * 86_400_000)));
+      const pick = pool[weeksIn % pool.length];
+      const puzzleNo = weeksIn + 1;
+      const droppedAt = anchorSat + weeksIn * 7 * 86_400_000;
+      const instanceId = `${pick.id}:${puzzleNo}`;
+      const options = pick.options
+        .filter((o) => o && str(o.text))
+        .slice(0, 4)
+        .map((o) => ({ text: str(o.text), correct: o.correct === true }));
+      const puzzleDone = session.account.dashboard?.puzzleDone;
+      pulse = {
+        status: 'ok',
+        data: {
+          id: String(pick.id || ''),
+          instanceId,
+          date: String(pick.date),
+          puzzleNo,
+          done: puzzleDone?.instanceId === instanceId,
+          fresh: Date.now() - droppedAt < 48 * 3_600_000,
+          nextDrop: new Date(droppedAt + 7 * 86_400_000).toISOString(),
+          headline: str(pick.headline),
+          story: str(pick.story),
+          clues: Array.isArray(pick.tags) ? pick.tags.map(String).slice(0, 3) : [],
+          options,
+          answer: str(pick.answer),
+          whatChanged: str(pick.whatChanged) || null,
+          sourceUrl: pick.sourceUrl || null,
+        },
+      };
+    }
+  } catch {
+    pulse = { status: 'error', data: null };
+  }
+
   res.json({
     ok: true,
     date,
@@ -308,6 +429,8 @@ router.get('/home', async (req, res) => {
     wins,
     squad,
     caughtUp,
+    skills,
+    pulse,
   });
 });
 

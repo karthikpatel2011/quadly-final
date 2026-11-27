@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050505; }
+    #tk-wrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #tk-card {
+      position: absolute; left: 460px; top: 190px; width: 1000px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+      padding: 42px 48px;
+    }
+    #tk-pin { position: absolute; left: 50%; top: -26px; margin-left: -16px; width: 32px; height: 32px; border-radius: 50%; background: var(--danger); box-shadow: 0 8px 16px rgba(0,0,0,0.5), inset -4px -6px 8px rgba(0,0,0,0.35), inset 3px 4px 6px rgba(255,255,255,0.35); }
+    #tk-headrow { display: flex; align-items: center; gap: 18px; }
+    #tk-id { font-family: var(--font-mono); font-size: 30px; font-weight: 500; letter-spacing: 0.1em; color: var(--muted); }
+    #tk-chip { font-family: var(--font-mono); font-size: 26px; letter-spacing: 0.12em; padding: 8px 18px; border-radius: 999px; background: #1a1b1f; color: #8a8c92; position: relative; }
+    #tk-chip-b { position: absolute; left: 0; top: 0; padding: 8px 18px; border-radius: 999px; font-family: var(--font-mono); font-size: 26px; letter-spacing: 0.12em; background: rgba(248,113,113,0.14); color: var(--danger); border: 1px solid rgba(248,113,113,0.5); opacity: 0; }
+    #tk-spacer { flex: 1; }
+    #tk-status { font-family: var(--font-mono); font-size: 24px; letter-spacing: 0.12em; padding: 8px 18px; border-radius: 999px; background: #0049b8; color: #dbeaff; }
+    #tk-title { margin-top: 30px; font-family: var(--font-display); font-weight: 600; font-size: 52px; line-height: 1.18; color: var(--ink); }
+    #tk-meta { margin-top: 26px; font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.06em; color: #7c7e84; }
+    #tk-due-wrap { position: relative; color: var(--ink); }
+    #tk-due-underline { position: absolute; left: 0; right: 0; bottom: -8px; height: 4px; background: var(--danger); }
+    #tk-list { margin-top: 34px; border-top: 1px solid var(--border); padding-top: 30px; }
+    #tk-item { display: flex; align-items: baseline; gap: 18px; font-family: var(--font-mono); font-size: 28px; color: #c9cbd1; padding: 10px 0; }
+    #tk-box { width: 20px; height: 20px; border: 2px solid #4a4c52; border-radius: 4px; flex: none; position: relative; top: 2px; }
+  </style>
+  <div id="root" data-composition-id="ticket" data-width="1920" data-height="1080">
+    <div class="clip" id="tk-world" data-start="0" data-duration="4.2">
+      <div id="tk-wrap">
+        <div id="tk-card">
+          <div id="tk-pin"></div>
+          <div id="tk-headrow">
+            <span id="tk-id">SETU-114</span>
+            <span id="tk-chip" data-layout-ignore>P2 · QUEUED<span id="tk-chip-b">P1 · TODAY</span></span>
+            <span id="tk-spacer"></span>
+            <span id="tk-status" data-layout-ignore>IN PROGRESS</span>
+          </div>
+          <div id="tk-title">The clock that is five and a half hours off</div>
+          <div id="tk-meta">PLATFORM TEAM · ASSIGNED: YOU · <span id="tk-due-wrap">DUE TODAY 17:00<span id="tk-due-underline"></span></span></div>
+          <div id="tk-list">
+            <div id="tk-item"><span id="tk-box"></span><span>Reproduce on the staging dashboard</span></div>
+            <div id="tk-item"><span id="tk-box"></span><span>Read the bug report before the code</span></div>
+            <div id="tk-item"><span id="tk-box"></span><span>Fix behind a feature flag</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // the ticket drops onto the board, pin first
+      tl.fromTo("#tk-card", { y: -520, rotation: 1.2 }, { y: 0, rotation: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+      tl.fromTo("#tk-card", { filter: "blur(8px)" }, { filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0.35);
+      tl.fromTo("#tk-pin", { scale: 0.4 }, { scale: 1, duration: 0.25, ease: "back.out(1.6)" }, 0.55);
+      // the priority chip snaps from queued to P1
+      tl.fromTo("#tk-chip-b", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.5)" }, 1.3);
+      // the deadline underlines itself in red
+      tl.fromTo("#tk-due-underline", { scaleX: 0, transformOrigin: "left center", opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power3.out" }, 2.45);
+      // slow push while it holds
+      tl.fromTo("#tk-wrap", { scale: 1 }, { scale: 1.05, duration: 4.2, ease: "power1.inOut" }, 0);
+      window.__timelines["ticket"] = tl;
+    })();
+  </script>
+</template>

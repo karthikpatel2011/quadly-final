@@ -1,4 +1,4 @@
-# Research Notes — Video 23
+**# Research Notes — Video 23
 
 ## Identity (verified via yt-dlp metadata + viewed content)
 
@@ -69,7 +69,7 @@ each with a mobile variant. Every pattern is "swipeable" in the sense of one-exa
 - Decision [transcript 2:26–3:16]: bold color among neutrals creates "instant focus"; best practice shown is
   using colored icons INSIDE a long headline to keep skimmers going — "this is a lot of text. People are
   probably going to skim it, so let's give them something that's going to help them finish the story in their
-  mind" — each icon completes the sentence it punctuates.
+  mind" — each icon completes the sentence it punct**uates.
 - Evidence: `t00m2m42` — slide "color": giant black type "Your favorite (music icon) songs. That (clapper) 
   must-see movie. Your top (ghost) interests and all your shopping (bag/shirt) habits.", micro-copy "Here's a
   fun fact: Today, you are the product", icons circled by annotation.

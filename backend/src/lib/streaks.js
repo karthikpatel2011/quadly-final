@@ -8,6 +8,25 @@
 
 const DAY_MS = 86_400_000;
 
+/** The longest run of consecutive verified days ever recorded — the
+ *  student's personal best. Pure consecutive days (no freeze bridging);
+ *  callers take max(current streak, this) since the live streak can bridge
+ *  a frozen day and legitimately exceed a strict run. */
+export function bestRun(done) {
+  const keys = Object.keys(done || {})
+    .filter((k) => Array.isArray(done[k]) && done[k].length > 0)
+    .sort();
+  if (keys.length === 0) return 0;
+  let best = 1;
+  let run = 1;
+  for (let i = 1; i < keys.length; i += 1) {
+    const gap = Math.round((Date.parse(keys[i]) - Date.parse(keys[i - 1])) / DAY_MS);
+    run = gap === 1 ? run + 1 : 1;
+    if (run > best) best = run;
+  }
+  return best;
+}
+
 /** The IST quiz-day that owns this moment (day flips at 4 am IST). */
 export function istDayKey(ms = Date.now()) {
   return new Date(ms + 90 * 60_000).toISOString().slice(0, 10);
@@ -20,10 +39,15 @@ function shiftKey(key, days) {
 
 /**
  * done: { 'YYYY-MM-DD': [taskIds] } — verified days have ≥1 entry.
+ * frozen: ['YYYY-MM-DD'] — days the student declared a freeze for. A frozen
+ * day bridges the run like the automatic weekly freeze does, but it is a
+ * declared rest day, so it never spends the weekly one and never counts as a
+ * real miss for the rescue line.
  * Returns { streak, freezesLeft, missedDays, fresh }.
  */
-export function streakSummary(done, todayKey = istDayKey()) {
+export function streakSummary(done, todayKey = istDayKey(), frozen = []) {
   const counts = (k) => Array.isArray(done?.[k]) && done[k].length > 0;
+  const frozenSet = new Set((frozen || []).map(String));
 
   // Anchor on a counted day when possible; a live, still-empty today never
   // breaks anything, so the walk starts at yesterday.
@@ -55,7 +79,9 @@ export function streakSummary(done, todayKey = istDayKey()) {
       streak += 1;
     } else {
       const nextOlder = shiftKey(day, -1);
-      if (freezesLeft === 1 && counts(nextOlder)) {
+      if (frozenSet.has(day)) {
+        // declared rest day — bridges the run without spending the weekly freeze
+      } else if (freezesLeft === 1 && counts(nextOlder)) {
         freezesLeft = 0; // the freeze bridges exactly this one day
       } else {
         break; // the run ends here — a real gap starts
@@ -65,11 +91,11 @@ export function streakSummary(done, todayKey = istDayKey()) {
   }
 
   // Real misses only exist when the live today is uncounted and the run has
-  // already ended before yesterday (the freeze could not bridge the gap).
+  // already ended before yesterday (declared freeze days are not misses).
   let missedDays = 0;
   if (!counts(todayKey)) {
     let probe = shiftKey(todayKey, -1);
-    while (!counts(probe) && missedDays < 60) {
+    while (!counts(probe) && !frozenSet.has(probe) && missedDays < 60) {
       missedDays += 1;
       probe = shiftKey(probe, -1);
     }

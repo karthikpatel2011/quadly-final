@@ -1,0 +1,832 @@
+{
+  "saikarthikaptel2011@gmail.com": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-5381",
+    "joinedAt": "2026-11-24T09:40:44.648Z",
+    "interview": {
+      "language": "none",
+      "skills": "sddd",
+      "built": "dd",
+      "time": "dd",
+      "goal": "A AI/ML Engineer role",
+      "at": "2026-11-24T11:42:23.369Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true
+    }
+  },
+  "qa.homev2.1795495654632@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-4357",
+    "joinedAt": "2026-11-24T22:13:47.089Z",
+    "interview": {
+      "language": "Python",
+      "skills": "Can build small things",
+      "built": "A timetable scraper",
+      "time": "45 minutes a day",
+      "goal": "A Backend developer role",
+      "at": "2026-11-24T22:13:55.524Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true
+    }
+  },
+  "sssaw962@dreameg.com": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-9347",
+    "joinedAt": "2026-11-24T22:18:08.926Z",
+    "interview": {
+      "language": "python",
+      "skills": "Know the basics",
+      "built": "nothing",
+      "time": "15 minutes a day",
+      "goal": "A DevOps engineer role",
+      "at": "2026-11-24T22:18:32.062Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, sxa — day one. Your first ticket is on your desk: “Solve 2 easy string problems”. About 25 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T14:39:25.218Z"
+    }
+  },
+  "karthiktest@quadly.in": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-2056",
+    "joinedAt": "2026-11-24T22:56:11.320Z",
+    "interview": null,
+    "steps": {
+      "interview": false,
+      "repo": false,
+      "vscode": false,
+      "card": false
+    }
+  },
+  "nojoin.1795561132074@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-5634",
+    "joinedAt": "2026-11-24T22:58:56.089Z",
+    "interview": null,
+    "steps": {
+      "interview": false,
+      "repo": false,
+      "vscode": false,
+      "card": false
+    }
+  },
+  "joinflow.1795561149850@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-4527",
+    "joinedAt": "2026-11-24T22:59:13.496Z",
+    "interview": {
+      "language": "Python",
+      "skills": "Just starting",
+      "built": "A college fest website page",
+      "time": "30 minutes a day",
+      "goal": "A Backend developer role",
+      "at": "2026-11-24T22:59:15.366Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true
+    }
+  },
+  "qa.firstday.1795654912613@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-3663",
+    "joinedAt": "2026-11-26T01:01:52.882Z",
+    "interview": {
+      "language": "JavaScript",
+      "skills": "basics of HTML/CSS",
+      "built": "a static portfolio page",
+      "time": "30 minutes a day",
+      "goal": "interview confidence",
+      "at": "2026-11-26T01:01:52.882Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Niki — day one. Your first ticket is on your desk: “Say who you are, out loud”. About 10 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:01:53.912Z"
+    }
+  },
+  "qa.fd2.1795654912613@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-1657",
+    "joinedAt": "2026-11-26T01:01:54.018Z",
+    "interview": null,
+    "steps": {
+      "interview": false,
+      "repo": false,
+      "vscode": false,
+      "card": false,
+      "morning": false,
+      "firstday": false
+    }
+  },
+  "qa.walk.1795655045198@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-9546",
+    "joinedAt": "2026-11-26T01:04:06.335Z",
+    "interview": {
+      "language": "JavaScript",
+      "skills": "basics of HTML/CSS",
+      "built": "a static portfolio page",
+      "time": "30 minutes a day",
+      "goal": "interview confidence",
+      "at": "2026-11-26T01:04:07.533Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Niki — day one. Your first ticket is on your desk: “Say who you are, out loud”. About 10 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:04:12.608Z"
+    }
+  },
+  "saikarthikaptel2012@gmail.com": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-3788",
+    "joinedAt": "2026-11-26T01:05:49.453Z",
+    "interview": {
+      "language": "python",
+      "skills": "Just starting",
+      "built": "nothing",
+      "time": "30 minutes a day",
+      "goal": "A Frontend developer role",
+      "at": "2026-11-26T01:06:25.656Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Karthik — day one. Your first ticket is on your desk: “Say who you are, out loud”. About 10 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:06:58.434Z"
+    }
+  },
+  "qa.ramp.1795655970241@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-4759",
+    "joinedAt": "2026-11-26T01:19:30.470Z",
+    "interview": {
+      "language": "JavaScript",
+      "skills": "basics",
+      "built": "portfolio",
+      "time": "30 minutes a day",
+      "goal": "confidence",
+      "at": "2026-11-26T01:19:30.471Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Ravi — day one. Your first ticket is on your desk: “Open the company repo in VS Code and find the README”. About 10 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:19:31.713Z"
+    },
+    "managerChat": [
+      {
+        "role": "student",
+        "text": "What is git status? 2",
+        "at": "2026-11-26T01:19:34.315Z"
+      },
+      {
+        "role": "manager",
+        "text": "Inside ops-console: git status shows what changed, git add picks the files, git commit -m \"what you did\" seals it. git log is the history. Raise the ticket once the commit lands.",
+        "at": "2026-11-26T01:19:34.315Z"
+      },
+      {
+        "role": "student",
+        "text": "What is git status? 3",
+        "at": "2026-11-26T01:19:34.792Z"
+      },
+      {
+        "role": "manager",
+        "text": "Inside ops-console: git status shows what changed, git add picks the files, git commit -m \"what you did\" seals it. git log is the history. Raise the ticket once the commit lands.",
+        "at": "2026-11-26T01:19:34.792Z"
+      },
+      {
+        "role": "student",
+        "text": "What is git status? 4",
+        "at": "2026-11-26T01:19:35.327Z"
+      },
+      {
+        "role": "manager",
+        "text": "Inside ops-console: git status shows what changed, git add picks the files, git commit -m \"what you did\" seals it. git log is the history. Raise the ticket once the commit lands.",
+        "at": "2026-11-26T01:19:35.327Z"
+      },
+      {
+        "role": "student",
+        "text": "What is git status? 5",
+        "at": "2026-11-26T01:19:35.839Z"
+      },
+      {
+        "role": "manager",
+        "text": "Inside ops-console: git status shows what changed, git add picks the files, git commit -m \"what you did\" seals it. git log is the history. Raise the ticket once the commit lands.",
+        "at": "2026-11-26T01:19:35.839Z"
+      },
+      {
+        "role": "student",
+        "text": "What is git status? 6",
+        "at": "2026-11-26T01:19:36.304Z"
+      },
+      {
+        "role": "manager",
+        "text": "Inside ops-console: git status shows what changed, git add picks the files, git commit -m \"what you did\" seals it. git log is the history. Raise the ticket once the commit lands.",
+        "at": "2026-11-26T01:19:36.304Z"
+      },
+      {
+        "role": "student",
+        "text": "What is git status? 7",
+        "at": "2026-11-26T01:19:36.864Z"
+      },
+      {
+        "role": "manager",
+        "text": "Inside ops-console: git status shows what changed, git add picks the files, git commit -m \"what you did\" seals it. git log is the history. Raise the ticket once the commit lands.",
+        "at": "2026-11-26T01:19:36.864Z"
+      }
+    ],
+    "managerAsk": {
+      "date": "2026-11-26",
+      "n": 10
+    }
+  },
+  "qa.ui.1795655993744@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-3454",
+    "joinedAt": "2026-11-26T01:19:53.917Z",
+    "interview": {
+      "language": "JS",
+      "skills": "basics",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:19:53.918Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Meera — day one. Your first ticket is on your desk: “Open the company repo in VS Code and find the README”. About 10 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:19:54.917Z"
+    },
+    "managerChat": [
+      {
+        "role": "student",
+        "text": "How do I make my first commit?",
+        "at": "2026-11-26T01:19:55.345Z"
+      },
+      {
+        "role": "manager",
+        "text": "Inside ops-console: git status shows what changed, git add picks the files, git commit -m \"what you did\" seals it. git log is the history. Raise the ticket once the commit lands.",
+        "at": "2026-11-26T01:19:55.345Z"
+      },
+      {
+        "role": "student",
+        "text": "What should I do in VS Code today?",
+        "at": "2026-11-26T01:19:58.825Z"
+      },
+      {
+        "role": "manager",
+        "text": "Open the ops-console folder in VS Code — File, Open Folder. The README is the map; start there and read one file today.",
+        "at": "2026-11-26T01:19:58.825Z"
+      }
+    ],
+    "managerAsk": {
+      "date": "2026-11-26",
+      "n": 2
+    }
+  },
+  "qa.wh.1795656517514@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-1911",
+    "joinedAt": "2026-11-26T01:28:37.677Z",
+    "interview": {
+      "language": "JS",
+      "skills": "basics",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:28:37.678Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Devi — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:28:39.932Z"
+    },
+    "managerChat": [
+      {
+        "role": "student",
+        "text": "I don't know Git — where do I type the commands?",
+        "at": "2026-11-26T01:28:46.989Z"
+      },
+      {
+        "role": "manager",
+        "text": "Inside ops-console: git status shows what changed, git add picks the files, git commit -m \"what you did\" seals it. git log is the history. Raise the ticket once the commit lands.",
+        "at": "2026-11-26T01:28:46.989Z"
+      }
+    ],
+    "managerAsk": {
+      "date": "2026-11-26",
+      "n": 1
+    }
+  },
+  "qa.old.1795656731559@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-7160",
+    "joinedAt": "2026-11-26T01:32:11.730Z",
+    "interview": {
+      "language": "JS",
+      "skills": "basics",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:32:11.730Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Devi — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:32:12.676Z"
+    }
+  },
+  "qa.dbg.1795656459982@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-2841",
+    "joinedAt": "2026-11-26T01:32:40.120Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:32:40.121Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Dbg — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:32:41.051Z"
+    }
+  },
+  "qa.dbg.1795656492399@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-8362",
+    "joinedAt": "2026-11-26T01:33:12.536Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:33:12.537Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Dbg — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:33:13.378Z"
+    }
+  },
+  "qa.old.1795656824153@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-6113",
+    "joinedAt": "2026-11-26T01:33:44.287Z",
+    "interview": {
+      "language": "JS",
+      "skills": "basics",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:33:44.287Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Devi — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:33:45.160Z"
+    }
+  },
+  "qa.ui.proof.1795657137758@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-9429",
+    "joinedAt": "2026-11-26T01:38:57.918Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:38:57.919Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Proof — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:39:00.219Z"
+    }
+  },
+  "qa.whgate.1795657164023@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-1866",
+    "joinedAt": "2026-11-26T01:39:24.184Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:39:24.185Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Gate — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:39:25.161Z"
+    }
+  },
+  "qa.gd.1795657211738@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-9769",
+    "joinedAt": "2026-11-26T01:40:11.895Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:40:11.895Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Gate — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:40:12.878Z"
+    }
+  },
+  "qa.gd.1795657248308@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-7178",
+    "joinedAt": "2026-11-26T01:40:48.473Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:40:48.473Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Gate — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:40:49.598Z"
+    }
+  },
+  "qa.fin.1795657263810@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-7181",
+    "joinedAt": "2026-11-26T01:41:03.971Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T01:41:03.971Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Final — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T01:41:05.016Z"
+    }
+  },
+  "qa.tight.1795701528351@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-5420",
+    "joinedAt": "2026-11-26T13:58:48.619Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T13:58:48.623Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Tight — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T13:58:50.624Z"
+    }
+  },
+  "qa.wt.1795701556977@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-6044",
+    "joinedAt": "2026-11-26T13:59:17.161Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T13:59:17.162Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, W — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T13:59:18.397Z"
+    }
+  },
+  "qa.k.1795701568725@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-7766",
+    "joinedAt": "2026-11-26T13:59:29.006Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T13:59:29.006Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, K — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T13:59:30.094Z"
+    }
+  },
+  "qa.wk2.1795701599277@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-7905",
+    "joinedAt": "2026-11-26T13:59:59.705Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T13:59:59.707Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, W — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T14:00:02.981Z"
+    }
+  },
+  "qa.tight.1795701611424@quadly.dev": {
+    "company": "Setu Freight",
+    "repo": "https://github.com/setu-freight/ops-console.git",
+    "repoName": "ops-console",
+    "role": "Intern — Ops Tooling",
+    "empId": "EMP-7298",
+    "joinedAt": "2026-11-26T14:00:11.607Z",
+    "interview": {
+      "language": "JS",
+      "skills": "b",
+      "built": "x",
+      "time": "30 minutes a day",
+      "goal": "g",
+      "at": "2026-11-26T14:00:11.608Z"
+    },
+    "steps": {
+      "interview": true,
+      "repo": true,
+      "vscode": true,
+      "card": true,
+      "morning": true,
+      "firstday": true
+    },
+    "firstday": {
+      "message": "Morning, Tight — day one. Your first ticket is on your desk: “Make your first commit: fix one line in the README”. About 15 minutes of honest work. Finish it, raise it, and you’re officially started. Welcome aboard.",
+      "ai": false,
+      "at": "2026-11-26T14:00:15.724Z"
+    }
+  }
+}

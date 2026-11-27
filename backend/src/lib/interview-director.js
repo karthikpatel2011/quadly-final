@@ -1,8 +1,10 @@
 // Interview director — conducts the conversation when no AI provider is
-// configured, and structures the LLM prompt when one is. Deterministic mode
-// is stage-driven and resume-aware (it quotes real resume skills), with
-// follow-ups on thin answers. It never invents company facts: company
-// questions come only from words found in the uploaded documents / resume.
+// configured, and structures the LLM prompt when one is. The interview runs
+// as a named process the candidate can see: Starting interview → Selection →
+// Technical round → HR round → candidate questions → closing. The technical
+// round asks CLEAR questions — fundamentals by level, then hands-on resume
+// questions — never system design. Company questions quote only what the
+// uploaded documents actually say. Thin answers earn one follow-up.
 
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +15,7 @@ export const PERSONAS = {
   friendly: { name: 'Priya', role: 'Friendly HR Recruiter', tone: 'warm, encouraging, plain English' },
   manager: { name: 'Alex', role: 'Professional Hiring Manager', tone: 'structured, outcome-focused' },
   strict: { name: 'Rao', role: 'Strict Technical Interviewer', tone: 'precise, probes depth, no small talk' },
-  senior: { name: 'Meera', role: 'Senior Software Engineer', tone: 'practical, architecture-first' },
+  senior: { name: 'Meera', role: 'Senior Software Engineer', tone: 'practical, hands-on first' },
   analytical: { name: 'Vikram', role: 'Analytical Interviewer', tone: 'asks why twice, quantifies everything' },
 };
 
@@ -24,63 +26,88 @@ export const SKILLS = ['React', 'Node.js', 'Express', 'MongoDB', 'MySQL', 'Postg
 
 export const FILLERS = /\b(um+|uh+|erm|basically|actually|literally|you know|i mean|sort of|kind of)\b/gi;
 
-const STAGES = [
-  { id: 'introduction', label: 'Introduction' },
-  { id: 'resume', label: 'Resume deep-dive' },
-  { id: 'technical', label: 'Technical assessment' },
-  { id: 'problem', label: 'Problem solving' },
-  { id: 'behavioral', label: 'Behavioral (STAR)' },
-  { id: 'company', label: 'Company & role fit' },
-  { id: 'candidate', label: 'Candidate questions' },
-  { id: 'closing', label: 'Closing' },
+// The interview process, in order. Quota = interviewer questions per stage;
+// the technical and HR stages run only when the candidate selected them.
+export const FLOW = [
+  { id: 'greeting', label: 'Starting interview', quota: 1, always: true },
+  { id: 'intro-check', label: 'Starting interview', quota: 1, always: true },
+  { id: 'selection', label: 'Selection', quota: 3, always: true },
+  { id: 'technical', label: 'Technical round', quota: 4, types: ['Technical'] },
+  { id: 'hr', label: 'HR round', quota: 3, types: ['HR'] },
+  { id: 'candidate', label: 'Your questions', quota: 1, always: true },
+  { id: 'closing', label: 'Closing', quota: 1, always: true },
+];
+
+export function flowFor(session) {
+  const types = session.interviewTypes || [];
+  return FLOW.filter((s) => !s.types || s.types.some((t) => types.includes(t)));
+}
+
+// ---------- question banks ----------
+
+const SELECTION_BANK = (company) => {
+  const co = company || 'this company';
+  return [
+    'Let’s begin. Introduce yourself — your background, what you have built, and what you are aiming for.',
+    `Why do you want to join ${co}, specifically — not just any company?`,
+    'Why should we select you over another candidate with the same degree?',
+  ];
+};
+
+// The technical round, clear and level-aware: fundamentals first, then
+// hands-on resume questions. Never system design.
+const TECHNICAL_BY_LEVEL = {
+  fresher: [
+    'Explain OOP in your own words — then point to one real place you used it.',
+    'What is the difference between an array and a linked list? When would you pick each?',
+    'What does a SQL JOIN do? Give an example where you needed one.',
+    'Pick any function you wrote recently. How would you test it — what cases?',
+  ],
+  intern: [
+    'Explain OOP in your own words — then point to one real place you used it.',
+    'What is the difference between an array and a linked list? When would you pick each?',
+    'What does a SQL JOIN do? Give an example where you needed one.',
+    'Your app breaks only sometimes. How do you start finding out why?',
+  ],
+  junior: [
+    'What is a database index, and when does it hurt you?',
+    'Walk me through what happens between typing a URL and seeing the page.',
+    'How do you design the API for one feature before writing any code?',
+    'Your endpoint is slow in production. What do you check first, second, third?',
+  ],
+  'mid-level': [
+    'How do transactions keep data correct? Tell me about isolation levels like I am new.',
+    'What would you cache first in a read-heavy app, and what would you never cache?',
+    'How do you decide between fixing a bug and shipping a feature tonight?',
+    'A service you own fails at midnight every day. Walk me through your debugging.',
+  ],
+  senior: [
+    'How do you make a team’s code review actually improve quality — not just gate merges?',
+    'When is denormalizing the database the right call? Give a real example.',
+    'How do you take a legacy feature apart without breaking it in production?',
+    'What is the last technical decision you reversed? What did it cost?',
+  ],
+};
+
+const DEBUG_BANK = [
+  'Tell me about the last bug that took you hours. How did you find it in the end?',
+  'How do you debug something that only breaks in production?',
+  'Something you wrote works on your machine and fails on a friend’s. What do you check?',
 ];
 
 const RESUME_BANK = (skill) => ([
-  `I noticed your resume mentions ${skill}. Walk me through exactly how you used it.`,
-  `For the ${skill} work on your resume — what was your individual contribution?`,
-  `What was the hardest problem you solved with ${skill}, and how did you measure the result?`,
+  `Your resume mentions ${skill}. What did you build with it, exactly?`,
+  `In your ${skill} work — what broke, and how did you fix it?`,
+  `Teach me one genuinely hard thing about ${skill} in under two minutes.`,
 ]);
 
-const TYPE_QUESTIONS = {
-  technical: [
-    'Walk me through the architecture of a system you built end to end.',
-    'How do you design the API for a feature before writing any code?',
-    'Tell me how you debug something that only breaks in production.',
-    'How do you decide what to test, and what do you skip?',
-    'Where do you look first when an app is slow?',
-  ],
-  behavioral: [
-    'Tell me about a disagreement in a team and how you handled it.',
-    'Describe a failure that cost you something. What changed afterwards?',
-    'Give an example of taking ownership without being asked.',
-    'Tell me about a deadline you almost missed. What did you do?',
-    'When did you last change your mind based on data?',
-  ],
-  hr: [
-    'Why do you want to work here, specifically?',
-    'What are your strengths — with proof, not adjectives?',
-    'What is a real weakness, and what are you doing about it?',
-    'Where do you see yourself in three years?',
-    'What are your salary expectations, and on what basis?',
-  ],
-  managerial: [
-    'How do you split work in a small team under time pressure?',
-    'Tell me about delivering bad news to a teammate.',
-    'How do you keep stakeholders updated without meetings?',
-    'A teammate is blocked and silent. What do you do?',
-  ],
-  system: [
-    'Design a URL shortener for 10 million links. Start with the data model.',
-    'How would you make a slow dashboard load under one second?',
-    'How do you design notifications for a million users without spam?',
-  ],
-};
-
-const STAGE_TO_TYPE = {
-  resume: 'resume', technical: 'technical', problem: 'system', behavioral: 'behavioral', company: 'hr', managerial: ' managerial',
-};
-
-export function stageList() { return STAGES; }
+const HR_BANK = [
+  'What is your biggest strength — with one real example of it in action?',
+  'Tell me about a time you failed. What did you do next?',
+  'Tell me about a disagreement in a team — and how it ended.',
+  'Where do you want to be in three years, and what are you doing about it this year?',
+  'What are your salary expectations, and how did you arrive at that number?',
+];
 
 export function extractSkills(text) {
   const t = String(text || '');
@@ -104,10 +131,10 @@ export function greetingTurn(session) {
   const p = PERSONAS[session.persona] ?? PERSONAS.manager;
   const lang = session.language || 'en';
   const hello = {
-    en: `Hello, and welcome. I'm ${p.name}, ${p.role.toLowerCase()} — I'll be running your interview today for the ${session.role} position${session.company ? ` at ${session.company}` : ''}. Can you hear me clearly? Reply yes and we'll begin.`,
-    'hi-en': `Hello, welcome. Main ${p.name} hoon — aaj ka ${session.role} interview main conduct karungi. Aapko meri awaaz clearly sunai de rahi hai? Reply kijiye aur hum shuru karte hain.`,
-    hi: `नमस्ते और स्वागत है। मैं ${p.name} हूँ, और आज मैं आपका ${session.role} इंटरव्यू लूँगी। क्या आप मुझे साफ़ सुन पा रहे हैं? हाँ कहिए, फिर हम शुरू करते हैं।`,
-    te: 'నమస్కారం, స్వాగతం. నేను ఈ రోజు మీ ఇంటర్వ్యూ నిర్వహిస్తాను. నన్ను స్పష్టంగా వినగలిగారా? అవును అని చెప్పండి, మనం ప్రారంభిద్దాం.',
+    en: `Hello, and welcome. I'm ${p.name}, ${p.role.toLowerCase()} — I'll be running your interview today for the ${session.role} position${session.company ? ` at ${session.company}` : ''}. We'll go through a selection round, then${(session.interviewTypes || []).includes('Technical') ? ' the technical round' : ''}${(session.interviewTypes || []).includes('HR') ? `${(session.interviewTypes || []).includes('Technical') ? ', then' : ''} the HR round` : ''}. Can you hear me clearly? Reply yes and we'll begin.`,
+    'hi-en': `Hello, welcome. Main ${p.name} hoon — aaj ka ${session.role} interview main conduct karungi. Pehle selection round, phir technical aur HR rounds. Aapko meri awaaz clearly sunai de rahi hai? Reply kijiye aur hum shuru karte hain.`,
+    hi: `नमस्ते और स्वागत है। मैं ${p.name} हूँ, और आज मैं आपका ${session.role} इंटरव्यू लूँगी — पहले सिलेक्शन राउंड, फिर टेक्निकल और एचआर राउंड। क्या आप मुझे साफ़ सुन पा रहे हैं? हाँ कहिए, फिर शुरू करते हैं।`,
+    te: 'నమస్కారం, స్వాగతం. నేను ఈ రోజు మీ ఇంటర్వ్యూ నిర్వహిస్తాను — ముందు సెలెక్షన్ రౌండ్, తర్వాత టెక్నికల్, HR రౌండ్లు. నన్ను స్పష్టంగా వినగలిగారా? అవును అని చెప్పండి, మనం ప్రారంభిద్దాం.',
   }[lang] ?? 'Hello, and welcome. Can you hear me clearly? Reply yes and we will begin.';
   return {
     role: 'interviewer',
@@ -117,19 +144,32 @@ export function greetingTurn(session) {
   };
 }
 
+// The next interviewer turn in the process. Deterministic, quota-driven:
+// each stage asks its questions, then the flow moves on.
 export function directorTurn(session) {
   const transcript = session.transcript || [];
-  const stages = [...STAGES];
-  const covered = new Set(transcript.filter((t) => t.role === 'interviewer').map((t) => t.stage));
-  const askedIds = new Set((session.askedIds || []));
+  const flow = flowFor(session);
+  // Follow-ups probe the same answer — they never consume a stage's
+  // question quota, so every round gets its full set of real questions.
+  const stageCount = (id) => transcript.filter((t) => t.role === 'interviewer' && t.stage === id && t.kind !== 'follow-up').length;
+  const stage = flow.find((st) => stageCount(st.id) < st.quota);
   const lastCandidate = [...transcript].reverse().find((t) => t.role === 'candidate');
-  const stage = stages.find((st) => !covered.has(st.id));
+
   if (!stage || !lastCandidate) {
-    return { role: 'interviewer', text: 'Thank you for your time — that concludes today’s interview. Your performance report is being prepared.', stage: 'closing', at: new Date().toISOString(), done: true };
+    return {
+      role: 'interviewer',
+      text: 'That concludes the interview. Thank you for your time — your performance report is being prepared now.',
+      stage: 'closing',
+      at: new Date().toISOString(),
+      done: true,
+    };
   }
 
-  // Stage 0: language confirmation right after the greeting.
-  if (covered.has('greeting') && !covered.has('intro-check')) {
+  const now = () => new Date().toISOString();
+  const asked = new Set(session.askedIds || []);
+
+  // Stage: language confirmation right after the greeting.
+  if (stage.id === 'intro-check') {
     const lang = session.language || 'en';
     const ask = {
       en: 'Great. Are you comfortable continuing in English, or would you prefer Hindi or Telugu? Just say the word — we can switch anytime.',
@@ -137,74 +177,111 @@ export function directorTurn(session) {
       hi: 'ठीक है। क्या हम अंग्रेज़ी में चलें, या हिंदी/तेलुगु में? आप कभी भी भाषा बदल सकते हैं।',
       te: 'బాగుంది. English-లో కొనసాగిద్దామా, లేదా హిందీ/తెలుగు? మీకు ఇష్టమైనది చెప్పండి.',
     }[lang] ?? 'Great. English, Hindi or Telugu — your choice, switchable anytime.';
-    return { role: 'interviewer', text: ask, stage: 'intro-check', at: new Date().toISOString() };
+    return { role: 'interviewer', text: ask, stage: 'intro-check', at: now() };
   }
 
-  // Thin answers earn ONE follow-up before we move on.
+  // Thin answers earn ONE follow-up inside the current stage.
   const words = (lastCandidate.text || '').trim().split(/\s+/).filter(Boolean).length;
-  const followsUsed = transcript.filter((t) => t.stage === 'introduction' && t.kind === 'follow-up').length;
-  if (words < 14 && followsUsed < 2 && transcript.length > 2 && covered.size <= 3) {
-    return { role: 'interviewer', text: 'Could you expand on that with a specific example?', stage: stage.id, kind: 'follow-up', at: new Date().toISOString() };
+  const followUps = transcript.filter((t) => t.kind === 'follow-up').length;
+  if (words < 14 && followUps < 2 && transcript.length > 2 && stage.id !== 'candidate') {
+    return {
+      role: 'interviewer',
+      text: 'Could you expand on that with a specific example — what exactly did you do?',
+      stage: stage.id,
+      kind: 'follow-up',
+      at: now(),
+    };
   }
 
-  const askedNow = { askedIds: [...askedIds] };
-  if (stage.id === 'introduction') {
-    const q = askedIds.has('q-intro')
-      ? 'What are you most proud of in the last year, and why?'
-      : 'Let’s begin. Could you introduce yourself — background, what you build, and what you’re aiming for?';
-    askedNow.askedIds.push('q-intro');
-    return { role: 'interviewer', text: q, stage: stage.id, at: new Date().toISOString(), meta: askedNow };
-  }
-  if (stage.id === 'resume') {
-    const skills = session.context?.skills || [];
-    const skill = skills.find((x) => !askedIds.has(`sk-${x}`));
-    if (skill) {
-      askedNow.askedIds.push(`sk-${skill}`);
-      const bank = RESUME_BANK(skill);
-      const idx = askedIds.size % bank.length;
-      return { role: 'interviewer', text: bank[idx], stage: stage.id, at: new Date().toISOString(), meta: askedNow };
+  const pick = (bank, idPrefix = '') => {
+    const fresh = bank.filter((q) => !asked.has(idPrefix + q));
+    if (fresh.length) {
+      asked.add(idPrefix + fresh[0]);
+      return fresh[0];
     }
-    return { role: 'interviewer', text: 'Take me through the project you are proudest of — your exact role and the outcome.', stage: stage.id, at: new Date().toISOString(), meta: askedNow };
+    return bank[bank.length - 1];
+  };
+
+  if (stage.id === 'selection') {
+    const q = pick(SELECTION_BANK(session.company), 'sel-');
+    return { role: 'interviewer', text: q, stage: 'selection', at: now(), meta: { askedIds: [...asked] } };
   }
+
+  if (stage.id === 'technical') {
+    // Order: one resume-skill question per unasked skill, then level
+    // fundamentals, then a debugging question.
+    const skills = session.context?.skills || [];
+    const skill = skills.find((x) => !asked.has(`sk-${x}`));
+    if (skill && stageCount('technical') < 2) {
+      asked.add(`sk-${skill}`);
+      const bank = RESUME_BANK(skill);
+      const q = bank[stageCount('technical') % bank.length];
+      return { role: 'interviewer', text: q, stage: 'technical', at: now(), meta: { askedIds: [...asked] } };
+    }
+    const levelKey = String(session.level || 'fresher').toLowerCase();
+    const levelBank = TECHNICAL_BY_LEVEL[levelKey] ?? TECHNICAL_BY_LEVEL.fresher;
+    if (stageCount('technical') < stage.quota - 1) {
+      const q = pick(levelBank, 'lvl-');
+      return { role: 'interviewer', text: q, stage: 'technical', at: now(), meta: { askedIds: [...asked] } };
+    }
+    const q = pick(DEBUG_BANK, 'dbg-');
+    return { role: 'interviewer', text: q, stage: 'technical', at: now(), meta: { askedIds: [...asked] } };
+  }
+
+  if (stage.id === 'hr') {
+    const q = pick(HR_BANK, 'hr-');
+    return { role: 'interviewer', text: q, stage: 'hr', at: now(), meta: { askedIds: [...asked] } };
+  }
+
   if (stage.id === 'candidate') {
-    return { role: 'interviewer', text: 'Do you have any questions for me about the role, the team, or the process? Ask anything.', stage: stage.id, at: new Date().toISOString() };
+    return { role: 'interviewer', text: 'Do you have any questions for me about the role, the team, or the process? Ask anything.', stage: 'candidate', at: now() };
   }
-  const type = stage.id === 'company' ? 'hr' : (STAGE_TO_TYPE[stage.id] || 'technical').trim();
-  const bank = (TYPE_QUESTIONS[type] || TYPE_QUESTIONS.technical).filter((q) => !askedIds.has(q));
-  const q = bank[0] || 'What else should I know about you as an engineer?';
-  askedNow.askedIds.push(q);
-  const companyLine = stage.id === 'company' && session.company
-    ? ` Let’s talk about the ${session.company} fit — `
-    : '';
-  return { role: 'interviewer', text: companyLine + q, stage: stage.id, at: new Date().toISOString(), meta: askedNow };
+
+  return { role: 'interviewer', text: 'Thank you for your time — that concludes today’s interview. Your report is being prepared.', stage: 'closing', at: now(), done: true };
 }
+
+// ---------- AI mode ----------
 
 export function llmInterviewerPrompt(session, candidateText) {
   const p = PERSONAS[session.persona] ?? PERSONAS.manager;
+  const flow = flowFor(session).map((s) => s.label);
   const companyLines = (session.context?.companyLines || []).slice(0, 6);
-  return 'You are ' + p.name + ', a ' + p.role + ' conducting a REAL spoken interview. '
+  const transcript = (session.transcript || []);
+  const stageCounts = {};
+  for (const t of transcript) if (t.role === 'interviewer') stageCounts[t.stage] = (stageCounts[t.stage] || 0) + 1;
+  const current = flowFor(session).find((st) => (stageCounts[st.id] || 0) < st.quota);
+  const label = current ? current.label : 'Closing';
+  const nextLabel = current
+    ? (flowFor(session).find((st) => (stageCounts[st.id] || 0) < st.quota && st.id !== current.id)?.label ?? 'Closing')
+    : 'Closing';
+  return 'You are ' + p.name + ', a ' + p.role + ' conducting a REAL spoken mock interview. '
     + 'Persona tone: ' + p.tone + '. Role: ' + session.role + (session.company ? ' at ' + session.company : '') + '. '
-    + 'Level: ' + (session.level || 'fresher') + '. Interview type: ' + (session.interviewTypes || []).join(', ') + '. '
+    + 'Level: ' + (session.level || 'fresher') + '. Rounds selected: ' + (session.interviewTypes || []).join(', ') + '. '
+    + 'The interview runs as a visible process: ' + flow.join(' → ') + '. '
+    + 'You are currently in the "' + label + '" stage; when it is clearly covered, move to "' + nextLabel + '". '
+    + 'In the Technical round ask CLEAR hands-on questions: fundamentals, debugging, and the candidate’s actual projects. Never ask system-design questions. '
+    + 'In the HR round ask real behavioral questions and expect STAR answers. '
     + 'Conversation language: ' + (session.language || 'en') + ' — mirror the candidate mixing languages if they do. '
     + 'Candidate resume context (only facts from this may be referenced): '
     + JSON.stringify((session.context?.skills || []).slice(0, 8)) + ' '
     + (session.context?.resumeText || '').slice(0, 2500) + ' '
     + (companyLines.length ? 'Uploaded company documents say (never invent beyond this): ' + JSON.stringify(companyLines) : 'No company documents were uploaded; do not invent company facts. ')
-    + 'Transcript so far: ' + JSON.stringify(session.transcript.slice(-10).map((t) => ({ r: t.role, t: t.text }))) + ' '
+    + 'Transcript so far: ' + JSON.stringify(transcript.slice(-10).map((t) => ({ r: t.role, t: t.text }))) + ' '
     + 'The candidate just said: "' + String(candidateText || '').slice(0, 1200) + '". '
-    + 'Respond as the interviewer: acknowledge briefly, then ask EXACTLY ONE next question (or one natural follow-up if the answer was vague or shallow). '
+    + 'Respond as the interviewer: acknowledge in one short line, then ask EXACTLY ONE question. '
     + 'Adapt difficulty to their level: dig deeper when strong, simplify when stuck, never humiliate, never reveal ideal answers. '
-    + 'Maximum 60 words. Plain speech (it will be spoken aloud). If the interview has covered most stages, you may close.';
+    + 'Maximum 60 words. Plain speech (it will be spoken aloud). If all stages are covered, close the interview warmly.';
 }
 
 export function llmReportPrompt(session) {
   return 'You are an interview coach. Evaluate this mock interview transcript honestly. '
+    + 'The interview ran in stages: Starting interview → Selection → Technical round → HR round → candidate questions. '
     + 'Return ONLY minified JSON: {"overall": 0-100, "verdict": string, "skills": [{"name": string, "score": 0-100}], '
     + '"answers": [{"question": string, "answer": string(≤240 chars), "score": 0-100, "good": string, "missing": string, "improve": string}], '
     + '"strengths": [string], "gaps": [string], "nextSteps": [string]}. '
     + 'Scores are transparent coaching estimates, not hiring predictions. '
     + 'Role: ' + session.role + '. Level: ' + session.level + '. Language: ' + session.language + '. '
-    + 'Transcript: ' + JSON.stringify(session.transcript.map((t) => ({ r: t.role, t: t.text }))).slice(0, 6000);
+    + 'Transcript: ' + JSON.stringify((session.transcript || []).map((t) => ({ r: t.role, t: t.text }))).slice(0, 6000);
 }
 
 export async function readQuestions() {

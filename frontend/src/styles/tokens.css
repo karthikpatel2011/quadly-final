@@ -128,3 +128,129 @@
   --qd-heat-2: var(--qd-ramp-100);
   --qd-heat-3: var(--qd-ramp-baseline);
 }
+
+/*
+ * Landing 2.0 — the "paper & ink" contrast system: black and paper section
+ * inversion, one blue accent for interactive emphasis only, IBM Plex Mono for
+ * work artifacts (tickets, badges, ticker). The dashboard's --qd-* set above
+ * is untouched; poster headlines use Archivo Black via --font-poster.
+ */
+:root {
+  --landing-paper: #fafaf9;
+  --landing-paper-2: #efefec;
+  --landing-line-paper: #e0e0db;
+  --landing-ink: #0b0b0c;
+  --landing-muted: #5a5a64;
+
+  --font-poster: 'Archivo Black', 'Poppins', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --radius-tight: 4px;
+}
+
+/*
+ * Home accent system — extracted from the reference screen: violet carries
+ * interaction and progress, lime highlights, and every mission category
+ * gets its own hue tint (never one color used one way). Dark theme is the
+ * default; [data-qd-theme='light'] re-maps the tints below.
+ */
+:root {
+  --hm-violet: #7c49eb;
+  --hm-violet-hover: #6d3ad9;
+  --hm-violet-soft: #241b3d;        /* violet-tinted panel, dark theme */
+  --hm-violet-soft-border: #3a2a63;
+  --hm-violet-ink: #c9b4f5;         /* violet-tinted text on dark */
+  --hm-violet-pale: #d9c9fa;        /* journey dots already walked */
+  --hm-violet-grad-a: #8b5eee;      /* the end band, reference's violet block */
+  --hm-violet-grad-b: #5f35c9;
+  --hm-lime: #c7e56e;
+  --hm-lime-ink: #17181c;
+
+  /* Category tints — one hue per kind of work. */
+  --hm-tag-learn-bg: #241b3d;     --hm-tag-learn-ink: #c9b4f5;
+  --hm-tag-interview-bg: #c7e56e; --hm-tag-interview-ink: #17181c;
+  --hm-tag-network-bg: #3a1f33;   --hm-tag-network-ink: #f0a7d8;
+  --hm-tag-ship-bg: #16283d;      --hm-tag-ship-ink: #9ec5ec;
+  --hm-tag-apply-bg: #3a2a14;     --hm-tag-apply-ink: #e8b95f;
+
+  /* Frost — the manual streak freeze: declared rest, ice-blue family. */
+  --hm-frost: #7cc7f2;
+  --hm-frost-deep: #4a9ed6;
+  --hm-frost-tint: #12283a;
+  --hm-frost-border: #1f4257;
+  --hm-frost-ink: #a8d8f5;
+
+  /* Heatmap scale — violet ramp by verified-work intensity. */
+  --hm-heat-1: #3d2a6b;
+  --hm-heat-2: #6d3ad9;
+  --hm-heat-3: #7c49eb;
+
+  /* Card system (from the reference): black page → #141414 cards with
+     visible borders → slightly tinted inner blocks. The pro-layered look. */
+  --hm-card: #141414;
+  --hm-card-border: #333336;
+  --hm-card-inner: #1d1d1f;
+  --hm-card-inner-border: #2b2b2f;
+}
+
+/*
+ * The bento system (provided spec, November 2026): pitch-black canvas,
+ * borderless charcoal cards separated by luminance alone, stark-white
+ * interactive anchors, and a cobalt-to-lavender gradient reserved for
+ * active data. The dashboard shell and Home consume the --qs-* set.
+ */
+:root {
+  --qs-canvas: #050507;
+  --qs-card: #121215;
+  --qs-elevated: #1c1c21;
+  --qs-elevated-border: rgba(255, 255, 255, 0.08);
+  --qs-glass: rgba(38, 38, 44, 0.72);
+  --qs-border-subtle: rgba(255, 255, 255, 0.06);
+  --qs-accent: #2825c2;
+  --qs-accent-hi: #7c79f2;
+  --qs-accent-end: #e8e7ff;
+  --qs-stark: #ffffff;
+  --qs-on-stark: #050507;
+  --qs-text-2: #8a8a93;
+}
+
+/* Light theme: the same architecture, inverted — stark becomes ink. */
+[data-qd-theme='light'] {
+  --qs-canvas: #f2f2f5;
+  --qs-card: #ffffff;
+  --qs-elevated: #ececf0;
+  --qs-elevated-border: rgba(0, 0, 0, 0.08);
+  --qs-glass: rgba(255, 255, 255, 0.86);
+  --qs-border-subtle: rgba(0, 0, 0, 0.06);
+  --qs-stark: #050507;
+  --qs-on-stark: #ffffff;
+  --qs-text-2: #6e6e78;
+}
+
+[data-qd-theme='light'] {
+  --hm-violet-soft: #f0eafd;
+  --hm-violet-soft-border: #e2d5f9;
+  --hm-violet-ink: #5b3fa8;
+  --hm-violet-pale: #d9c9fa;
+
+  --hm-tag-learn-bg: #eee7fd;     --hm-tag-learn-ink: #5b3fa8;
+  --hm-tag-interview-bg: #d3ea85; --hm-tag-interview-ink: #33400f;
+  --hm-tag-network-bg: #fbe4f2;   --hm-tag-network-ink: #b03480;
+  --hm-tag-ship-bg: #e3f0fb;     --hm-tag-ship-ink: #2f6ea8;
+  --hm-tag-apply-bg: #fdf1d9;     --hm-tag-apply-ink: #96661a;
+
+  --hm-frost: #4a9ed6;
+  --hm-frost-deep: #2f7fb4;
+  --hm-frost-tint: #e1f2fb;
+  --hm-frost-border: #bfe0f2;
+  --hm-frost-ink: #1f6b9e;
+
+  --hm-heat-1: #e5dbfa;
+  --hm-heat-2: #b79df0;
+  --hm-heat-3: #7c49eb;
+
+  --hm-card: #ffffff;
+  --hm-card-border: #e7e7ec;
+  --hm-card-inner: #f4f4f6;
+  --hm-card-inner-border: #e9e9ee;
+}

@@ -27,10 +27,10 @@ export default function HeroSection() {
         <a className="hero-nav__logo" href="#" aria-label="Quadly home"><Logo /></a>
 
         <ul className="hero-nav__links">
-          <li><a className="hero-nav__link" href="/features">Features <span className="hero-nav__caret">▾</span></a></li>
-          <li><a className="hero-nav__link" href="/pricing">Pricing</a></li>
-          <li><a className="hero-nav__link" href="/squads">Squads</a></li>
+          <li><a className="hero-nav__link" href="/privacy">Legal</a></li>
+          <li><a className="hero-nav__link" href="/blog">Blog</a></li>
           <li><a className="hero-nav__link" href="/contact">Contact</a></li>
+          <li><a className="hero-nav__link" href="/ambassadors">Ambassador Program</a></li>
         </ul>
 
         <div className="hero-nav__right">
@@ -54,12 +54,13 @@ export default function HeroSection() {
 
         <div className="hero-panel__inner">
           <div className="hero-badge">
-            <span className="hero-badge__mark">Q</span>
-            <span className="hero-badge__text">
-              <span className="hero-badge__eyebrow">Built around</span>
-              <span className="hero-badge__title">Your 90-Day Plan</span>
+            <span className="hero-badge__mark hero-badge__mark--river">
+              <img src="/art/river-ai-logo.png" alt="River AI" />
             </span>
-            <span className="hero-badge__stat">▲ 3/day</span>
+            <span className="hero-badge__text">
+              <span className="hero-badge__eyebrow">API backed by</span>
+              <span className="hero-badge__title">River AI</span>
+            </span>
           </div>
 
           <h1 className="hero-title">

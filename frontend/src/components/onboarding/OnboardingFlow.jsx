@@ -33,20 +33,20 @@ const TARGET_PRESETS = [
   { key: 'custom', label: 'Pick a date', custom: true },
 ];
 
-const STEPS = ['college', 'track', 'role', 'year', 'daily', 'window', 'target', 'level'];
+const STEPS = ['college', 'track', 'role', 'year', 'daily', 'length', 'window', 'target', 'level'];
 const PREV_STEP = {
   name: 'welcome', college: 'name', track: 'college', role: 'track',
-  year: 'role', daily: 'year', window: 'daily', target: 'window',
-  level: 'target', done: 'level',
+  year: 'role', daily: 'year', length: 'daily', window: 'length',
+  target: 'window', level: 'target', done: 'level',
 };
-const FILL = { welcome: 0, name: 0, college: 1, track: 2, role: 3, year: 4, daily: 5, window: 6, target: 7, level: 8, done: 8 };
+const FILL = { welcome: 0, name: 0, college: 1, track: 2, role: 3, year: 4, daily: 5, length: 6, window: 7, target: 8, level: 9, done: 9 };
 
 function countLabel(step) {
   if (step === 'welcome') return 'Welcome';
   if (step === 'name') return 'First, your name';
   if (step === 'done') return 'All done';
   const i = STEPS.indexOf(step);
-  return `Question ${i + 1} of 8`;
+  return `Question ${i + 1} of 9`;
 }
 
 function isoPlusMonths(months) {
@@ -70,7 +70,7 @@ function prettyDate(iso) {
 }
 
 const DRAFT_KEY = 'quadly:onboardingDraft';
-const DRAFT_FIELDS = ['name', 'college', 'track', 'role', 'year', 'dailyTime', 'practiceTime', 'targetDate', 'selfRating', 'phone'];
+const DRAFT_FIELDS = ['name', 'college', 'track', 'role', 'year', 'dailyTime', 'practiceTime', 'targetDate', 'selfRating', 'phone', 'planDays'];
 
 // The optional WhatsApp nudge number — same rule as the backend's cleanPhone:
 // optional leading +, then 8–15 digits. Empty is always valid.
@@ -100,6 +100,7 @@ export default function OnboardingFlow() {
   const [role, setRole] = useState('');
   const [year, setYear] = useState('');
   const [dailyTime, setDailyTime] = useState('');
+  const [planDays, setPlanDays] = useState('');
   const [practiceTime, setPracticeTime] = useState('');
   const [targetDate, setTargetDate] = useState('');
   const [targetMode, setTargetMode] = useState('');
@@ -139,6 +140,7 @@ export default function OnboardingFlow() {
       if (draft.role) setRole(draft.role);
       if (draft.year) setYear(draft.year);
       if (draft.dailyTime) setDailyTime(draft.dailyTime);
+      if (draft.planDays) setPlanDays(draft.planDays);
       if (draft.practiceTime) setPracticeTime(draft.practiceTime);
       if (draft.targetDate) {
         setTargetDate(draft.targetDate);
@@ -217,6 +219,7 @@ export default function OnboardingFlow() {
         role,
         year,
         dailyTime,
+        planDays: Number(planDays) || 90,
         practiceTime,
         targetDate,
         selfRating,
@@ -442,7 +445,7 @@ export default function OnboardingFlow() {
                   onClick={() => {
                     setDailyTime(d);
                     saveField('dailyTime', d);
-                    go('window');
+                    go('length');
                   }}
                 >
                   {d}
@@ -450,6 +453,38 @@ export default function OnboardingFlow() {
               ))}
             </div>
             <p className="ob-hint">Small and steady beats large and imaginary.</p>
+          </div>
+        );
+
+      case 'length':
+        return (
+          <div className="ob-step">
+            <h1 className="ob-question">How long is your run?</h1>
+            <div className="ob-chips" role="radiogroup" aria-label="Plan length">
+              {[
+                { days: 30, label: '30 days', note: 'the sprint' },
+                { days: 60, label: '60 days', note: 'the season' },
+                { days: 90, label: '90 days', note: 'the full arc' },
+              ].map((o) => (
+                <button
+                  key={o.days}
+                  type="button"
+                  role="radio"
+                  aria-checked={String(planDays) === String(o.days)}
+                  className={`ob-chip ob-chip--big${String(planDays) === String(o.days) ? ' is-on' : ''}`}
+                  onClick={() => {
+                    setPlanDays(o.days);
+                    saveField('planDays', o.days);
+                    go('window');
+                  }}
+                >
+                  {o.label} <span className="ob-chip__note">{o.note}</span>
+                </button>
+              ))}
+            </div>
+            <p className="ob-hint">
+              Your plan, its dates and your score all follow this — every finished mission moves it.
+            </p>
           </div>
         );
 
@@ -636,6 +671,11 @@ export default function OnboardingFlow() {
               {dailyTime && (
                 <p>
                   <span>Daily</span> {dailyTime}
+                </p>
+              )}
+              {planDays && (
+                <p>
+                  <span>Plan</span> {planDays} days
                 </p>
               )}
               {practiceTime && (

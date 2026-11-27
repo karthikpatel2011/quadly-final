@@ -21,6 +21,15 @@ const authHeaders = () => ({
 const SR_LOCALE = { en: 'en-IN', 'hi-en': 'en-IN', auto: 'en-IN', hi: 'hi-IN', te: 'te-IN' };
 const TTS_LOCALE = { en: 'en-IN', 'hi-en': 'en-IN', auto: 'en-IN', hi: 'hi-IN', te: 'te-IN' };
 
+// The visible interview process — the rail the candidate watches move.
+const FLOW_ITEMS = [
+  { ids: ['greeting', 'intro-check'], label: 'Starting' },
+  { ids: ['selection'], label: 'Selection' },
+  { ids: ['technical'], label: 'Technical round', types: ['Technical'] },
+  { ids: ['hr'], label: 'HR round', types: ['HR'] },
+  { ids: ['candidate', 'closing'], label: 'Wrap-up' },
+];
+
 export default function InterviewRoom() {
   const params = new URLSearchParams(window.location.search);
   const sessionId = params.get('session') ?? '';
@@ -251,6 +260,9 @@ export default function InterviewRoom() {
   const turns = session?.transcript ?? [];
   const lastInterviewer = [...turns].reverse().find((t) => t.role === 'interviewer');
   const personaName = session?.personaName ?? 'Interviewer';
+  const flowRail = FLOW_ITEMS.filter((f) => !f.types || (session.interviewTypes || []).some((t) => f.types.includes(t)));
+  const activeIdx = flowRail.findIndex((f) => f.ids.includes(lastInterviewer?.stage));
+  const stageLabel = activeIdx >= 0 ? flowRail[activeIdx].label : null;
   const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
   const sec = String(elapsed % 60).padStart(2, '0');
 
@@ -264,13 +276,27 @@ export default function InterviewRoom() {
         <button type="button" className="qd-btn qd-room-end" onClick={() => setEndOpen(true)}>End interview</button>
       </header>
 
+      {/* The process rail — Starting → Selection → Technical → HR → Wrap-up */}
+      <div className="qd-room-rail" aria-label="Interview process">
+        {flowRail.map((f, i) => (
+          <span key={f.label} className={`qd-room-railitem${i === activeIdx ? ' is-current' : ''}${i < activeIdx ? ' is-done' : ''}`}>
+            {i > 0 && <span className="qd-room-railline" aria-hidden="true" />}
+            <span className="qd-room-raildot">{i < activeIdx ? '✓' : i + 1}</span>
+            <span className="qd-room-raillabel">{f.label}</span>
+          </span>
+        ))}
+      </div>
+
       <div className="qd-room-stage">
         {!ai && <span className="qd-room-modechip" role="note">Scripted interviewer · set LLM_API_KEY for full AI conversation</span>}
         <div className={`qd-interviewer${speaking ? ' is-speaking' : ''}`}>
           <span className="qd-interviewer__avatar" aria-hidden="true">{personaName.charAt(0)}</span>
           <div>
             <b>{personaName}</b>
-            <span>{session.role} · {session.company || 'practice round'}</span>
+            <span>
+              {stageLabel && <span className="qd-room-stagechip">{stageLabel}</span>}
+              {session.role} · {session.company || 'practice round'}
+            </span>
           </div>
         </div>
 

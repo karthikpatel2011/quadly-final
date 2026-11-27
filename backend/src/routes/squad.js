@@ -3,8 +3,8 @@ import { randomInt, randomUUID, createHash } from 'node:crypto';
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import { resolveSession } from './auth.js';
-import { istDayKey } from '../lib/streaks.js';
+import { resolveSession, liveAccountsSnapshot } from './auth.js';
+import { avatarFor } from './dashboard.js';
 
 // Squad v2 (PRD §7) — private study groups of 3–5 (they can exist with 1–2
 // while waiting) with a SHARED streak built from verified tasks in the
@@ -77,8 +77,11 @@ const ATTEMPTS = () => readFile_(ATTEMPTS_FILE, {});
 const savePending = (d) => writeFile_(PENDING_FILE, d);
 
 // ---------- time (task-store day key + IST quiet hours) ----------
-const dayNow = () => istDayKey();
-const yesterdayKey = () => istDayKey(Date.now() - 24 * 3600 * 1000);
+// One day key everywhere: completions are recorded under the UTC date
+// (dashboard.js todayISO, same as the plan dates), so the squad must read
+// the same key or members' verified work goes missing in the evenings.
+const dayNow = () => new Date().toISOString().slice(0, 10);
+const yesterdayKey = () => new Date(Date.now() - 24 * 3600 * 1000).toISOString().slice(0, 10);
 const IST_OFFSET = 5.5 * 3600 * 1000;
 function istMinutes(now = new Date()) {
   const s = new Date(now.getTime() + IST_OFFSET);
@@ -108,7 +111,11 @@ function requireUser(req, res) {
 
 // ---------- accounts (verified task results; read-only) ----------
 async function readAccounts() {
-  return readFile_(ACCOUNTS_FILE, {});
+  // Live map wins: verified completions mutate the in-memory account (the
+  // file only catches up on the next persist). File covers anyone not seen
+  // since boot.
+  const file = await readFile_(ACCOUNTS_FILE, {});
+  return { ...file, ...liveAccountsSnapshot() };
 }
 function taskDayEntry(account, day) {
   const done = account?.dashboard?.done || {};
@@ -317,7 +324,17 @@ export async function summaryFor(email) {
   const day = dayNow();
   const members = (squad.members || []).map((m) => {
     const done = taskDayEntry(accounts[m.studentId?.toLowerCase()], day);
-    return { email: m.studentId, isMe: m.studentId === email, online: true, doneToday: done.length > 0, nudgesReceived: 0 };
+    const profile = accounts[m.studentId?.toLowerCase()]?.profile || {};
+    return {
+      email: m.studentId,
+      isMe: m.studentId === email,
+      online: true,
+      doneToday: done.length > 0,
+      nudgesReceived: 0,
+      // Name + picture ride along so Home can draw the squad as faces.
+      name: profile.name || String(m.studentId || '').split('@')[0] || 'Squadmate',
+      avatar: avatarFor(m.studentId, profile.avatar),
+    };
   });
   return { ok: true, me: email, squad: { name: squad.name, maxMembers: MAX_MEMBERS, members, nudgesLeft: NUDGES_PER_DAY, nudgeCap: NUDGES_PER_DAY } };
 }

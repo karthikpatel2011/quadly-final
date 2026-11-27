@@ -1,0 +1,474 @@
+[
+  {
+    "name": "National Institute of Technology, Warangal",
+    "city": "Warangal",
+    "type": "university",
+    "website": "https://www.nitw.ac.in/",
+    "email": "registrar@nitw.ac.in",
+    "phone": "0870-2462000"
+  },
+  {
+    "name": "Kakatiya University",
+    "city": "Warangal",
+    "type": "university",
+    "website": "https://kakatiya.ac.in/",
+    "email": "registrar@kakatiya.ac.in",
+    "phone": "0870-2438866"
+  },
+  {
+    "name": "Kakatiya Institute of Technology and Science (KITS)",
+    "city": "Warangal",
+    "type": "engineering",
+    "website": "https://www.kitsw.ac.in/",
+    "email": "principal@kitsw.ac.in",
+    "phone": "+91 870 2564 888"
+  },
+  {
+    "name": "SR University",
+    "city": "Warangal",
+    "type": "university",
+    "website": "https://sru.edu.in/",
+    "email": "info@sru.edu.in",
+    "phone": "+91 8331004040"
+  },
+  {
+    "name": "Vaagdevi College of Engineering",
+    "city": "Warangal",
+    "type": "engineering",
+    "website": "https://vaagdevi.edu.in/",
+    "email": "tpo@vaagdevi.edu.in",
+    "phone": "+91-8886536969"
+  },
+  {
+    "name": "Chaitanya (Deemed to be University)",
+    "city": "Warangal",
+    "type": "university",
+    "website": "http://www.chaitanya.edu.in/",
+    "email": "registrar@cdu.ac.in",
+    "phone": "+91 7286874444"
+  },
+  {
+    "name": "Sumathi Reddy Institute of Technology for Women",
+    "city": "Warangal",
+    "type": "engineering",
+    "website": "https://sritw.org/",
+    "email": "principal@sritw.org",
+    "phone": "+91 90526 36390"
+  },
+  {
+    "name": "Balaji Institute of Technology & Science (BITS)",
+    "city": "Narsampet",
+    "type": "engineering",
+    "website": "https://bitswgl.ac.in/",
+    "email": "principal@bitswgl.ac.in",
+    "phone": "+91 9866050044"
+  },
+  {
+    "name": "Jayamukhi Institute of Technological Sciences",
+    "city": "Narsampet",
+    "type": "engineering",
+    "website": "https://jits.in/",
+    "email": "principal@jits.in",
+    "phone": "08718-208586"
+  },
+  {
+    "name": "Talla Padmavathi College of Engineering",
+    "city": "Warangal",
+    "type": "engineering",
+    "website": "https://tpce.in/",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Christu Jyothi Institute of Technology & Science",
+    "city": "Jangaon",
+    "type": "engineering",
+    "website": "http://cjits.ac.in/",
+    "email": "principal@cjits.org",
+    "phone": "9346474916"
+  },
+  {
+    "name": "ABV Government Degree College",
+    "city": "Jangaon",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/jangaon.edu",
+    "email": "warangal.jgnjkc@gmail.com",
+    "phone": "8555937030"
+  },
+  {
+    "name": "Government Polytechnic, Warangal",
+    "city": "Warangal",
+    "type": "polytechnic",
+    "website": null,
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Satavahana University",
+    "city": "Karimnagar",
+    "type": "university",
+    "website": "https://satavahana.ac.in/",
+    "email": "registrarsatavahana@gmail.com",
+    "phone": null
+  },
+  {
+    "name": "Jyothishmathi Institute of Technology & Science",
+    "city": "Karimnagar",
+    "type": "engineering",
+    "website": "https://www.jits.ac.in/",
+    "email": "principal@jits.ac.in",
+    "phone": null
+  },
+  {
+    "name": "Sree Chaitanya College of Engineering",
+    "city": "Karimnagar",
+    "type": "engineering",
+    "website": "https://scce.ac.in/",
+    "email": "principal@scce.ac.in",
+    "phone": "9502355638"
+  },
+  {
+    "name": "Nigama Engineering College",
+    "city": "Karimnagar",
+    "type": "engineering",
+    "website": "https://nigamacollege.com/",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "S.R.R. Government Arts & Science College",
+    "city": "Karimnagar",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/karimnagar.edu",
+    "email": "karimnagar.jkc@gmail.com",
+    "phone": null
+  },
+  {
+    "name": "SKNR Government Arts & Science College",
+    "city": "Jagtial",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/jagtial.edu",
+    "email": "jagitial.jkc@gmail.com",
+    "phone": "08724-230048"
+  },
+  {
+    "name": "JNTUH University College of Engineering Jagtial",
+    "city": "Jagtial",
+    "type": "engineering",
+    "website": "https://www.jntuhcej.ac.in/",
+    "email": "cejtpo@jntuh.ac.in",
+    "phone": null
+  },
+  {
+    "name": "JNTUH College of Engineering Manthani",
+    "city": "Manthani (Peddapalli)",
+    "type": "engineering",
+    "website": "https://www.jntuhcem.ac.in/",
+    "email": "tpo@jntuhcem.ac.in",
+    "phone": "08728-258366"
+  },
+  {
+    "name": "Government Degree College, Godavarikhani",
+    "city": "Godavarikhani (Ramagundam)",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/godavarikhani.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Government Degree & PG College, Peddapalli",
+    "city": "Peddapalli",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/peddapalli.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Government Degree College, Sircilla",
+    "city": "Sircilla",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/sircilla.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Telangana University",
+    "city": "Nizamabad",
+    "type": "university",
+    "website": "https://telanganauniversity.ac.in/",
+    "email": "registrar@telanganauniversity.ac.in",
+    "phone": "+91-8461-293212"
+  },
+  {
+    "name": "Girraj Government Degree College (Autonomous)",
+    "city": "Nizamabad",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/nizamabad.edu",
+    "email": "prl-gdc-nzb-ce@telangana.gov.in",
+    "phone": "+91 9440019918"
+  },
+  {
+    "name": "Government Arts & Science College (Autonomous)",
+    "city": "Kamareddy",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/kamareddy.edu",
+    "email": "gdc.kmr@gmail.com",
+    "phone": "+91 9848661861"
+  },
+  {
+    "name": "Rajiv Gandhi University of Knowledge Technologies (RGUKT) Basar",
+    "city": "Basar (Nirmal)",
+    "type": "university",
+    "website": "http://www.rgukt.ac.in/",
+    "email": "enquiries@rgukt.ac.in",
+    "phone": null
+  },
+  {
+    "name": "Government Degree College, Nirmal",
+    "city": "Nirmal",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/nirmal.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Government Degree College, Adilabad",
+    "city": "Adilabad",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/adilabad.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Government Degree College, Mancherial",
+    "city": "Mancherial",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/mancherial.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Government Degree College, Kagaznagar",
+    "city": "Kagaznagar (Mancherial)",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/kagaznagar.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Government Degree College, Bellampally",
+    "city": "Bellampally (Mancherial)",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/bellampally.edu",
+    "email": "bellampally.jkc@gmail.com",
+    "phone": "9396806948"
+  },
+  {
+    "name": "SR & BGNR Government Arts & Science College (Autonomous)",
+    "city": "Khammam",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/khammam.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "SR Government Arts & Science College",
+    "city": "Kothagudem",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/kothagudem.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "University College of Engineering, Kakatiya University",
+    "city": "Kothagudem",
+    "type": "engineering",
+    "website": "https://kuce.ac.in/",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Kothagudem School of Mines",
+    "city": "Kothagudem",
+    "type": "polytechnic",
+    "website": null,
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Browns College of Pharmacy",
+    "city": "Khammam",
+    "type": "pharmacy",
+    "website": null,
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Khammam College of Pharmaceutical Sciences",
+    "city": "Khammam",
+    "type": "pharmacy",
+    "website": null,
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Vazir Sultan College of Engineering",
+    "city": "Khammam",
+    "type": "engineering",
+    "website": null,
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Khammam Institute of Technology and Sciences",
+    "city": "Khammam",
+    "type": "engineering",
+    "website": null,
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Swarna Bharathi Institute of Science and Technology",
+    "city": "Khammam",
+    "type": "engineering",
+    "website": null,
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Palamuru University",
+    "city": "Mahbubnagar",
+    "type": "university",
+    "website": "https://www.palamuruuniversity.ac.in/",
+    "email": "registrar@palamuruuniversity.ac.in",
+    "phone": "08542-277144"
+  },
+  {
+    "name": "Sree Vishvesvaraya Institute of Technology & Science (SVITS)",
+    "city": "Mahbubnagar",
+    "type": "engineering",
+    "website": "https://svitsmbnr.ac.in/",
+    "email": "svits1998@gmail.com",
+    "phone": "08542-249236"
+  },
+  {
+    "name": "Jayaprakash Narayana College of Engineering",
+    "city": "Mahbubnagar",
+    "type": "engineering",
+    "website": "https://jpnce.ac.in/",
+    "email": "info@jpnce.ac.in",
+    "phone": "+91-8886680002"
+  },
+  {
+    "name": "Sree Nagojirao Institute of Technology & Science for Women",
+    "city": "Mahbubnagar",
+    "type": "engineering",
+    "website": null,
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Government Degree College (Co-ed), Wanaparthy",
+    "city": "Wanaparthy",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/wanaparthy.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Mald Government Degree College",
+    "city": "Gadwal",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/gadwal.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Government Degree College (Sciences), Nagarkurnool",
+    "city": "Nagarkurnool",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/nagarkurnool.edu",
+    "email": "ngkl.gdc@gmail.com",
+    "phone": "8886189045"
+  },
+  {
+    "name": "Government Degree College (Co-Ed), Medak",
+    "city": "Medak",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/medak.edu",
+    "email": "gdcmedak6028@gmail.com",
+    "phone": "9885077541"
+  },
+  {
+    "name": "Government Degree College, Vikarabad",
+    "city": "Vikarabad",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/vikarabad.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Government Degree College, Huzurnagar",
+    "city": "Huzurnagar (Suryapet)",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/huzurnagar.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Nukala Ramachandra Reddy Government Degree College (Autonomous)",
+    "city": "Mahabubabad",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/mahabubabad.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Mahatma Gandhi University",
+    "city": "Nalgonda",
+    "type": "university",
+    "website": "https://www.mguniversity.ac.in/",
+    "email": "registrarmgu2007@gmail.com",
+    "phone": null
+  },
+  {
+    "name": "University College of Engineering & Technology, Mahatma Gandhi University",
+    "city": "Nalgonda",
+    "type": "engineering",
+    "website": "https://mguniversity.ac.in/UCET",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Nagarjuna Government College (Autonomous)",
+    "city": "Nalgonda",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/nalgonda.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "KNM Government Degree College",
+    "city": "Miryalaguda (Nalgonda)",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/miryalaguda.edu",
+    "email": null,
+    "phone": null
+  },
+  {
+    "name": "Sri Venkateswara Engineering College",
+    "city": "Suryapet",
+    "type": "engineering",
+    "website": "https://sves-srpt.ac.in/",
+    "email": "principal@sves-srpt.ac.in",
+    "phone": "08684-253947"
+  },
+  {
+    "name": "Government Degree College (Autonomous), Siddipet",
+    "city": "Siddipet",
+    "type": "degree",
+    "website": "https://gdctg.cgg.gov.in/siddipet.edu",
+    "email": "prl-gdc-sdpt-ce@telangana.gov.in",
+    "phone": null
+  }
+]

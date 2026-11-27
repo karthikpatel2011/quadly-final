@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050505; }
+    #ec-wrap { position: absolute; inset: 0; }
+    #ec-logobox {
+      position: absolute; left: 50%; top: 300px; margin-left: -288px; width: 576px; height: 220px;
+      -webkit-mask-image: url("assets/quadly-logo.png");
+      -webkit-mask-size: 100% 100%;
+      mask-image: url("assets/quadly-logo.png");
+      mask-size: 100% 100%;
+    }
+    #ec-logo { position: absolute; left: 0; top: 0; width: 576px; }
+    #ec-sweep {
+      position: absolute; top: -20px; left: -220px; width: 160px; height: 260px;
+      background: rgba(255,255,255,0.85); transform: skewX(-18deg);
+    }
+    #ec-claim { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-family: var(--font-display); font-weight: 500; font-size: 48px; color: var(--ink); }
+    #ec-claim .accent { color: #9cc2ff; }
+    #ec-cta {
+      position: absolute; left: 50%; top: 790px; transform: translateX(-50%);
+      background: var(--accent); color: #ffffff; font-family: var(--font-display); font-weight: 600;
+      font-size: 36px; border-radius: 999px; padding: 24px 54px;
+      box-shadow: 0 18px 44px rgba(32,120,255,0.4);
+      white-space: nowrap;
+    }
+    #ec-sub { position: absolute; left: 0; right: 0; top: 924px; text-align: center; font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.18em; color: #75777c; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div class="clip" id="ec-world" data-start="0" data-duration="8.4">
+      <div id="ec-wrap">
+        <div id="ec-logobox">
+          <img id="ec-logo" src="assets/quadly-logo.png" alt="Quadly" />
+          <div id="ec-sweep" data-layout-allow-overflow></div>
+        </div>
+        <div id="ec-claim">The <span class="accent">simulated</span> first job.</div>
+        <div id="ec-cta">Start at the Workplace</div>
+        <div id="ec-sub">NO COMPANY. NO OFFER LETTER. ALL THE WORK.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#ec-sweep", { x: 0, opacity: 0 });
+      // the mark is carried in, not faded in
+      tl.fromTo("#ec-logobox", { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.1)" }, 0.15);
+      tl.fromTo("#ec-logobox", { filter: "blur(8px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 0.3);
+      // one light sweep across the wordmark, masked to its ink
+      tl.fromTo("#ec-sweep", { x: 0 }, { x: 1000, duration: 0.75, ease: "power2.inOut" }, 1.4);
+      tl.fromTo("#ec-sweep", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out" }, 1.4);
+      tl.to("#ec-sweep", { opacity: 0, duration: 0.2, ease: "power1.in" }, 1.95);
+      // the claim lands word by word
+      tl.fromTo("#ec-claim", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 2.3);
+      // the call to action pops and holds
+      tl.fromTo("#ec-cta", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.5)" }, 3.6);
+      tl.fromTo("#ec-sub", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 4.1);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

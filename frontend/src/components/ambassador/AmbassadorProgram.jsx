@@ -2,71 +2,94 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../../lib/api.js';
 import './ambassador-page.css';
 import Logo from '../Logo.jsx';
+import { CloudShader } from '../CloudShader.jsx';
 
 const YEARS = ['1st year', '2nd year', '3rd year', '4th year', '5-year integrated'];
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const MESSAGE_MIN = 20;
 const MESSAGE_MAX = 800;
 
-const PERKS = [
+/* What you will get — clean cards, no icons, nothing but the words. */
+const GET = [
   {
-    title: 'Official title & certificate',
-    body: 'Campus Lead on your resume, a signed certificate and the official Quadly Ambassador title for your college.',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <circle cx="12" cy="9" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M9.5 13.5 8 21l4-2.2L16 21l-1.5-7.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-      </svg>
-    ),
+    index: '01',
+    title: 'Official title and certificate',
+    body: 'Your name on your college\u2019s record as its Lead Coordinator, and a signed certificate that names the quarter you led. It reads as real work because it is.',
   },
   {
+    index: '02',
     title: 'Early access',
-    body: 'New features land on your screen first, plus a direct line to the founding team for what your campus needs.',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <path d="M13 2.5 5 13.5h5.5L11 21.5l8-11h-5.5L13 2.5z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-      </svg>
-    ),
+    body: 'Everything new lands on your screen first, with a direct line to the founding team when your campus needs something built or fixed.',
   },
   {
-    title: 'Recommendation letter',
-    body: 'An official ambassador title and a signed certificate — and a letter that says exactly what you built on campus.',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <path d="M7 3.5h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M9 8.5h6M9 12h6M9 15.5h3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      </svg>
-    ),
+    index: '03',
+    title: 'Perks',
+    body: 'Quadly Pro free while you lead, a recommendation letter that says exactly what you built on campus, and a ladder as your campus grows — Captain at 25 active friends, Campus Lead at 100.',
   },
 ];
 
-const TIERS = [
+/* The entry test — three real checks, each with a concrete pass line. */
+const TEST = [
   {
     step: '01',
-    name: 'Scout',
-    threshold: '5 active friends',
-    reward: 'Sprite skin for your Quadly avatar.',
+    title: 'Apply in 2 minutes',
+    body: 'The form at the bottom of this page — name, college, why you. Read by a person, not a filter.',
+    pass: 'Every application gets a reply.',
   },
   {
     step: '02',
-    name: 'Captain',
-    threshold: '25 active friends',
-    reward: 'Free Pro for your account, a certificate and the official Captain title.',
+    title: 'The host test',
+    body: 'Run one 20-minute Catch-the-AI contest with at least ten friends before we confirm you. It\u2019s the actual job in miniature.',
+    pass: 'Pass mark: 10 players, one contest.',
   },
   {
     step: '03',
-    name: 'Campus Lead',
-    threshold: '100 active friends',
-    reward: 'Early access to new features and a recommendation letter.',
-    lead: true,
+    title: 'The call',
+    body: 'Fifteen minutes with the team. We answer everything, you get the invite kit, and your college locks to your name for the quarter.',
+    pass: 'Outcome: Lead Coordinator, confirmed.',
   },
 ];
 
+/* What you actually do — the whole job in four honest rows. */
 const DUTIES = [
-  'Share your invite link in your class groups.',
-  'Host one ~20-minute Catch-the-AI contest every month.',
-  'Spend roughly 2 hours a week on the program.',
+  ['Share your invite link', 'in the class groups your batch actually reads.'],
+  ['Host one contest a month', '~20 minutes, Catch-the-AI, open to every year.'],
+  ['Give it two hours a week', 'enough to matter, small enough to keep.'],
+  ['Carry the campus\u2019s voice', 'what\u2019s confusing, what\u2019s missing — straight to the team.'],
 ];
+
+/* One quarter, start to finish — the term runs in weeks, reviewed honestly. */
+const TERM = [
+  {
+    weeks: 'Weeks 1\u20132',
+    phase: 'Set up',
+    body: 'Onboarding call, your invite link, first share in your class groups.',
+  },
+  {
+    weeks: 'Weeks 3\u201310',
+    phase: 'Run it',
+    body: 'The monthly contest, the steady invites, feedback moving both ways.',
+  },
+  {
+    weeks: 'Weeks 11\u201312',
+    phase: 'The review',
+    body: 'Numbers read honestly — active classmates, not signups. Your title renews for the next quarter, steps up, or passes on.',
+  },
+];
+
+/* The program runs in quarters. Cohorts start Jan / Apr / Jul / Oct; an
+   application today joins the next quarter's cohort. Computed, not typed. */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function nextCohort(now = new Date()) {
+  const year = now.getUTCFullYear();
+  const q = Math.floor(now.getUTCMonth() / 3); // 0..3
+  const startMonth = q === 3 ? 0 : q * 3 + 3;
+  const startYear = q === 3 ? year + 1 : year;
+  const label = `${MONTHS[startMonth]}\u2013${MONTHS[startMonth + 2]} ${startYear}`;
+  const closes = `end of ${MONTHS[q * 3 + 2]} ${year}`;
+  return { label, closes };
+}
 
 function scrollToId(id) {
   const el = document.getElementById(id);
@@ -76,6 +99,8 @@ function scrollToId(id) {
 }
 
 export default function AmbassadorProgram() {
+  const cohort = nextCohort();
+
   const [year, setYear] = useState('');
   const [message, setMessage] = useState('');
   const [privacy, setPrivacy] = useState(false);
@@ -84,6 +109,10 @@ export default function AmbassadorProgram() {
   const [formError, setFormError] = useState('');
   const [status, setStatus] = useState('idle'); // idle | submitting | done
   const [appId, setAppId] = useState('');
+
+  // Freeze the cohort label after mount so it stays stable for the session.
+  const [cohortLabel] = useState(cohort.label);
+  const [cohortCloses] = useState(cohort.closes);
 
   const clearError = (key) =>
     setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
@@ -137,92 +166,122 @@ export default function AmbassadorProgram() {
 
   return (
     <main className="amb-page">
-      <span className="amb-glow" aria-hidden="true" />
-
-      <div className="amb-container">
-        <header className="amb-topbar">
-          <a className="amb-topbar__logo" href="/" aria-label="Quadly home"><Logo /></a>
-          <nav className="amb-topbar__nav" aria-label="Page sections">
-            <button type="button" className="amb-toplink" onClick={() => scrollToId('perks')}>Perks</button>
-            <button type="button" className="amb-toplink" onClick={() => scrollToId('tiers')}>Tiers</button>
-            <button type="button" className="amb-toplink" onClick={() => scrollToId('apply')}>Apply</button>
-          </nav>
-        </header>
-
-        {/* 1 — Hero */}
-        <section className="amb-hero">
-          <p className="amb-kicker amb-rise">Ambassador Program</p>
-          <h1 className="amb-hero__title amb-rise amb-rise--1">Lead Quadly at&nbsp;your college.</h1>
-          <p className="amb-hero__sub amb-rise amb-rise--2">
-            You bring Quadly to your campus — about two hours a week, one short contest a month —
-            and we back you with Pro access, an official title and a recommendation letter as your campus grows.
-          </p>
-          <div className="amb-hero__cta amb-rise amb-rise--3">
-            <button type="button" className="amb-hero__apply" onClick={() => scrollToId('apply')}>
-              Apply in 2 minutes ↓
+      {/* ---- Sky: the shader paints the first screen; the words sit in the
+           middle of it. Nothing else up here. ---- */}
+      <section className="amb-sky" aria-label="Quadly ambassador program">
+        <CloudShader className="amb-sky__shader">
+          <div className="amb-sky__center">
+            <h1 className="amb-sky__title amb-rise">Lead your college</h1>
+            <p className="amb-sky__role amb-rise amb-rise--2">Lead coordinator at your college</p>
+            <button
+              type="button"
+              className="amb-sky__apply amb-rise amb-rise--3"
+              onClick={() => scrollToId('apply')}
+            >
+              Apply in 2 minutes.
             </button>
           </div>
-        </section>
+        </CloudShader>
 
-        {/* 2 — Perks */}
-        <section className="amb-section" id="perks">
-          <p className="amb-kicker">Why do it</p>
-          <h2 className="amb-h2">What you get</h2>
-          <div className="amb-perks">
-            {PERKS.map((perk) => (
-              <article className="amb-card amb-perk" key={perk.title}>
-                <span className="amb-perk__icon">{perk.icon}</span>
-                <h3 className="amb-perk__title">{perk.title}</h3>
-                <p className="amb-perk__body">{perk.body}</p>
+        <header className="amb-sky__top">
+          <div className="amb-sky__bar">
+            <a className="amb-sky__logo" href="/" aria-label="Quadly home"><Logo /></a>
+            <nav className="amb-sky__nav" aria-label="Page sections">
+              <button type="button" className="amb-sky__link" onClick={() => scrollToId('get')}>What you get</button>
+              <button type="button" className="amb-sky__link" onClick={() => scrollToId('test')}>The test</button>
+              <button type="button" className="amb-sky__link" onClick={() => scrollToId('term')}>The quarter</button>
+              <button type="button" className="amb-sky__link" onClick={() => scrollToId('apply')}>Apply</button>
+            </nav>
+          </div>
+        </header>
+
+        <span className="amb-sky__scrim" aria-hidden="true" />
+      </section>
+
+      <div className="amb-body">
+        {/* 1 — What you will get */}
+        <section className="amb-section" id="get">
+          <p className="amb-kicker">The quarterly program</p>
+          <h2 className="amb-h2">What you will get</h2>
+          <div className="amb-get">
+            {GET.map((card) => (
+              <article className="amb-card amb-get__card" key={card.title}>
+                <span className="amb-get__index">{card.index}</span>
+                <h3 className="amb-get__title">{card.title}</h3>
+                <p className="amb-get__body">{card.body}</p>
               </article>
             ))}
           </div>
         </section>
 
-        {/* 3 — Tiers */}
-        <section className="amb-section" id="tiers">
-          <p className="amb-kicker">The ladder</p>
-          <h2 className="amb-h2">Grow through three tiers</h2>
+        {/* 2 — The entry test */}
+        <section className="amb-section" id="test">
+          <p className="amb-kicker">How you get in</p>
+          <h2 className="amb-h2">The entry test</h2>
           <p className="amb-section__sub">
-            Tiers count active friends — classmates who actually use Quadly, not just signed up.
+            Three checks, in order. No forms that go nowhere, no essays — the
+            test is the job itself, shrunk to fit an afternoon.
           </p>
-          <div className="amb-tiers">
-            {TIERS.map((tier) => (
-              <article className={`amb-card amb-tier ${tier.lead ? 'amb-tier--lead' : ''}`} key={tier.name}>
-                <div className="amb-tier__top">
-                  <span className="amb-tier__step">{tier.step}</span>
-                  <span className="amb-tier__threshold">{tier.threshold}</span>
-                </div>
-                <h3 className="amb-tier__name">{tier.name}</h3>
-                <p className="amb-tier__reward">{tier.reward}</p>
+          <div className="amb-test">
+            {TEST.map((step) => (
+              <article className="amb-card amb-test__step" key={step.step}>
+                <span className="amb-test__num">{step.step}</span>
+                <h3 className="amb-test__title">{step.title}</h3>
+                <p className="amb-test__body">{step.body}</p>
+                <p className="amb-test__pass">{step.pass}</p>
               </article>
             ))}
           </div>
         </section>
 
-        {/* 4 — Responsibilities */}
-        <section className="amb-section">
+        {/* 3 — What you actually do */}
+        <section className="amb-section" id="do">
           <p className="amb-kicker">The commitment</p>
           <h2 className="amb-h2">What you actually do</h2>
-          <div className="amb-card amb-duties">
-            <ul className="amb-duties__list">
-              {DUTIES.map((duty) => (
-                <li key={duty}>
-                  <svg className="amb-duty__check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                    <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  {duty}
-                </li>
-              ))}
-            </ul>
+          <div className="amb-card amb-do">
+            {DUTIES.map(([lead, rest]) => (
+              <div className="amb-do__row" key={lead}>
+                <p className="amb-do__lead">{lead}</p>
+                <p className="amb-do__rest">{rest}</p>
+              </div>
+            ))}
           </div>
         </section>
 
+        {/* 4 — One quarter, start to finish */}
+        <section className="amb-section" id="term">
+          <p className="amb-kicker">The term</p>
+          <h2 className="amb-h2">One quarter, start to finish</h2>
+          <p className="amb-section__sub">
+            The program runs in cohorts — Jan–Mar, Apr–Jun, Jul–Sep,
+            Oct–Dec. Lead for one term, or keep the seat as long as the
+            review says you earned it.
+          </p>
+          <div className="amb-term">
+            {TERM.map((phase) => (
+              <article className="amb-term__phase" key={phase.weeks}>
+                <span className="amb-term__weeks">{phase.weeks}</span>
+                <h3 className="amb-term__name">{phase.phase}</h3>
+                <p className="amb-term__body">{phase.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="amb-cohort">
+            <span className="amb-cohort__dot" aria-hidden="true" />
+            <p className="amb-cohort__text">
+              You’re applying for the <strong>{cohortLabel}</strong> cohort
+              — applications close {cohortCloses}.
+            </p>
+          </div>
+        </section>
 
-        {/* 6 — Apply form */}
+        {/* 5 — Apply */}
         <section className="amb-section amb-section--apply" id="apply">
           <p className="amb-kicker">Apply</p>
-          <h2 className="amb-h2">Tell us about you</h2>
+          <h2 className="amb-h2">Apply for the {cohortLabel} cohort</h2>
+          <p className="amb-section__sub">
+            One lead coordinator per college. About two minutes, really.
+          </p>
 
           <div className="amb-card amb-formcard">
             {status === 'done' ? (

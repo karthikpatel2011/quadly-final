@@ -126,7 +126,11 @@ router.post('/session', async (req, res) => {
   const language = ['en', 'hi', 'te', 'hi-en', 'te-en', 'auto'].includes(b.language) ? b.language : 'en';
   const persona = ['friendly', 'manager', 'strict', 'senior', 'analytical'].includes(b.persona) ? b.persona : 'manager';
   const level = String(b.level || 'Fresher').slice(0, 30);
-  const interviewTypes = Array.isArray(b.interviewTypes) ? b.interviewTypes.map((t) => String(t).slice(0, 30)).slice(0, 4) : ['Technical'];
+  // Only the two real rounds exist: Technical and HR (system design is gone —
+  // the technical round asks clear fundamentals and hands-on questions).
+  const interviewTypes = Array.isArray(b.interviewTypes)
+    ? b.interviewTypes.map((t) => String(t).slice(0, 30)).filter((t) => t === 'Technical' || t === 'HR').slice(0, 2)
+    : ['Technical', 'HR'];
   const resumeText = String(b.resumeText || '').slice(0, 14000);
   const companyDocs = (Array.isArray(b.companyDocs) ? b.companyDocs : []).slice(0, 5).map((d) => ({ name: String(d.name || '').slice(0, 80), text: String(d.text || '').slice(0, 8000) }));
 
@@ -138,7 +142,7 @@ router.post('/session', async (req, res) => {
     id,
     company,
     role,
-    interviewTypes: interviewTypes.length ? interviewTypes : ['Technical'],
+    interviewTypes: interviewTypes.length ? interviewTypes : ['Technical', 'HR'],
     level,
     language,
     persona,
@@ -267,7 +271,7 @@ router.post('/session/:id/end', async (req, res) => {
       { name: 'Clarity (few fillers)', score: Math.max(0, 100 - fillerTotal * 6) },
     ],
     answers: doc.transcript
-      .filter((t) => t.role === 'interviewer' && [ 'introduction', 'resume', 'technical', 'problem', 'behavioral', 'company', 'candidate' ].includes(t.stage))
+      .filter((t) => t.role === 'interviewer' && ['selection', 'technical', 'hr', 'candidate', 'introduction', 'resume', 'problem', 'behavioral', 'company'].includes(t.stage))
       .map((q) => {
         const idx = doc.transcript.indexOf(q);
         const cand = doc.transcript.slice(idx + 1).find((t) => t.role === 'candidate');

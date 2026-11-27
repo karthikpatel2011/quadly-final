@@ -1,83 +1,23 @@
-/* ---------- slim top bar (context + actions) ---------- */
-.qd-topbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 22px;
-  border-bottom: 1px solid var(--qd-border);
-  background: var(--qd-surface);
-  position: sticky;
-  top: 0;
-  z-index: 30;
-}
-.qd-topbar__title { font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
-.qd-topbar__spacer { flex: 1; }
-.qd-topbar__upgrade { padding: 7px 14px; }
-.qd-topbar .qd-avatar--btn { width: 32px; height: 32px; border-radius: 10px; flex: none; }
-
-/* ---------- full-field: Home fills the whole content field ---------- */
-.qd-h { max-width: 1600px; }
-.qd-h__cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr);
-  gap: 18px;
-  align-items: start;
-  width: 100%;
-}
-.qd-h__feedcol { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.qd-h { padding: 6px 22px 48px; }
-@media (max-width: 760px) { .qd-h { padding: 4px 12px 40px; } .qd-h__cols { grid-template-columns: minmax(0, 1fr); } }
-
-/* Student dashboard — one sticky top bar (LeetCode-style chrome), per-section
-   workspaces below. No rail, no sidebar, no bottom bar.
-   Consume ONLY the --qd-* theme mapping from styles/tokens.css; the light
-   option is the [data-qd-theme='light'] remap there. */
+/* Student dashboard — bento system shell: 200px transparent left rail on the
+   #050507 canvas, a 72px header, workspaces below. Consume ONLY the --qd-*
+   theme mapping and the --qs-* bento tokens from styles/tokens.css; the
+   light option is the [data-qd-theme='light'] remap there. */
 
 .qd-app {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: var(--qd-bg);
+  background: var(--qs-canvas);
   color: var(--qd-text);
   font-family: var(--font-body);
 }
 .qd-app *, .qd-app *::before, .qd-app *::after { box-sizing: border-box; margin: 0; padding: 0; }
 .qd-app :focus-visible { outline: 2px solid var(--qd-primary); outline-offset: 2px; border-radius: 6px; }
 
-/* ---------- slim top bar (context + actions) ---------- */
-.qd-topbar__title { font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
-.qd-topbar__spacer { flex: 1; }
-.qd-topbar__upgrade { padding: 7px 14px; }
-.qd-topbar .qd-avatar--btn { width: 32px; height: 32px; border-radius: 10px; flex: none; }
-
-/* ---------- full-field: Home fills the whole content field ---------- */
-.qd-h { max-width: 1600px; }
-.qd-h__cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr);
-  gap: 18px;
-  align-items: start;
-  width: 100%;
-}
-.qd-h__feedcol { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.qd-h { padding: 6px 22px 48px; }
-@media (max-width: 760px) { .qd-h { padding: 4px 12px 40px; } .qd-h__cols { grid-template-columns: minmax(0, 1fr); } }
-
-/* Student dashboard — one sticky top bar (LeetCode-style chrome), per-section
-   workspaces below. No rail, no sidebar, no bottom bar.
-   Consume ONLY the --qd-* theme mapping from styles/tokens.css; the light
-   option is the [data-qd-theme='light'] remap there. */
-
-.qd-app {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  background: var(--qd-bg);
-  color: var(--qd-text);
-  font-family: var(--font-body);
-}
-.qd-app *, .qd-app *::before, .qd-app *::after { box-sizing: border-box; margin: 0; padding: 0; }
-.qd-app :focus-visible { outline: 2px solid var(--qd-primary); outline-offset: 2px; border-radius: 6px; }
+/* Home fills the whole content field; the gutter must stay after the reset
+   above, which zeroes padding declared before it. */
+.qd-h { max-width: 1600px; padding: 6px 22px 48px; }
+@media (max-width: 760px) { .qd-h { padding: 4px 12px 40px; } }
 
 .qd-wordmark {
   display: inline-flex;
@@ -95,7 +35,7 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--qd-surface-2);
   border: 1px solid var(--qd-border);
   color: var(--qd-muted);
@@ -104,29 +44,150 @@
   overflow: hidden;
 }
 .qd-avatar--btn { border: 1px solid var(--qd-border); cursor: pointer; flex: none; }
-.qd-group {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--qd-muted);
-  padding: 16px 10px 6px;}
-
 .qd-chev { margin-left: auto; transition: transform 180ms ease; }
 .qd-chev.is-open { transform: rotate(180deg); }
 .qd-badge {
   margin-left: auto;
   font-size: 10.5px;
   font-weight: 600;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--qd-mono);
   color: var(--qd-text);
   background: var(--qd-surface-2);
   border-radius: var(--radius-pill);
   padding: 1px 8px;}
 
-.qd-badge--live { color: var(--qd-primary-on-soft); background: var(--qd-ramp-500); }
+/* ---------- bento shell: the sidebar IS the chrome — no top bar ---------- */
+.qd-rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 200px;
+  padding: 24px 20px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  background: var(--qs-canvas);
+  border-right: 1px solid var(--qs-border-subtle);
+}
 
-/* ---------- slim top bar: workspace context + actions ---------- */
+.qd-rail__logo { display: inline-flex; }
+.qd-rail__logo img { height: 26px; width: auto; display: block; }
+
+.qd-rail__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qd-rail__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--qs-text-2);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.qd-rail__item:hover { color: var(--qd-text); }
+
+.qd-rail__item.is-on {
+  background: var(--qs-stark);
+  color: var(--qs-on-stark);
+  font-weight: 600;
+}
+
+/* The rail footer — theme + account + sign-out (the old top bar's job). */
+.qd-rail__foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 6px 0;
+  border-top: 1px solid var(--qs-border-subtle);
+}
+
+.qd-rail__footbtn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--qs-elevated-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--qs-text-2);
+  cursor: pointer;
+}
+
+.qd-rail__footbtn:hover { color: var(--qd-text); }
+.qd-rail__avatar { margin: 0; }
+
+.qd-rail__acctwrap { position: relative; }
+.qd-rail__acctpop {
+  right: 0;
+  bottom: calc(100% + 8px);
+  position: absolute;
+}
+
+.qd-rail__outside {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  border: none;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: default;
+}
+
+/* The floating menu button — mobile only, opens the rail drawer. */
+.qd-rail__burger {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 70;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--qs-border-subtle);
+  border-radius: 999px;
+  background: var(--qs-card);
+  color: var(--qd-text);
+  cursor: pointer;
+}
+
+.qd-main {
+  margin-left: 200px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 920px) {
+  .qd-rail {
+    transform: translateX(-100%);
+    transition: transform 200ms ease;
+    box-shadow: 40px 0 80px rgba(0, 0, 0, 0.5);
+  }
+
+  .qd-rail.is-open { transform: none; }
+
+  .qd-main { margin-left: 0; }
+
+  .qd-rail__burger { display: inline-flex; }
+}
+
+@media (max-width: 920px) {
+  .qd-home, .qd-ws, .qd-ivrhome, .qd-prhome { padding-left: 16px; padding-right: 16px; }
+}
 
 .qd-top {
   position: sticky;
@@ -220,7 +281,7 @@
   width: 40px;
   height: 40px;
   border: none;
-  border-radius: 11px;
+  border-radius: 12px;
   background: transparent;
   color: var(--qd-muted);
   cursor: pointer;
@@ -228,52 +289,6 @@
 }
 .qd-iconbtn:hover { background: var(--qd-surface-2); color: var(--qd-text); }
 
-.qd-wordmark {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.qd-wordmark img {
-  height: 24px;
-  width: auto;
-  display: block;
-}
-.qd-avatar {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--chip-blue-a), var(--chip-blue-b));
-  color: #061019;
-  font-weight: 600;
-  font-size: 13px;
-}
-.qd-avatar--btn { border: 1px solid var(--qd-border); cursor: pointer; }
-.qd-avatar--lg { width: 44px; height: 44px; border-radius: 13px; font-size: 18px; }
-
-.qd-group {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--qd-muted);
-  padding: 16px 10px 6px;
-}
-.qd-chev { margin-left: auto; transition: transform 180ms ease; }
-.qd-chev.is-open { transform: rotate(180deg); }
-.qd-badge {
-  margin-left: auto;
-  font-size: 10.5px;
-  font-weight: 600;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  color: var(--qd-text);
-  background: var(--qd-surface-2);
-  border-radius: var(--radius-pill);
-  padding: 1px 8px;
-}
-.qd-badge--live { color: #0a2b12; background: linear-gradient(135deg, var(--chip-green-a), var(--chip-green-b)); }
 /* ---------- workspaces ---------- */
 .qd-ws { display: flex; flex-direction: column; gap: 10px; padding: 10px calc(var(--gutter) + 8px) 0; max-width: 1480px; width: 100%; margin: 0 auto; }
 @media (max-width: 720px) { .qd-ws { padding: 6px 14px 0; } }
@@ -340,13 +355,12 @@
   gap: 22px;
   flex-wrap: wrap;
 }
-.qd-greet .qd-avatar--lg { width: 64px; height: 64px; border-radius: 16px; flex: none; }
 .qd-greet__text { flex: 1; min-width: 220px; }
 .qd-greet__hello {
   font-family: var(--font-display);
   font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.12;
 }
-.qd-greet__clock { color: var(--qd-muted); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
+.qd-greet__clock { color: var(--qd-muted); font-size: 12px; font-family: var(--qd-mono); margin-bottom: 10px; }
 
 /* Readiness score — big ring, center-right of the greeting (video-24 senior rule: one motif) */
 .qd-greet__score { position: relative; width: 172px; height: 172px; justify-self: end; }
@@ -370,13 +384,12 @@
 }
 @media (max-width: 720px) {
   .qd-greet { grid-template-columns: 1fr; }
-  .qd-greet .qd-avatar--lg { display: none; }
   .qd-greet__score { justify-self: center; width: 150px; height: 150px; }
   .qd-greet__ring-center b { font-size: 48px; }
 }
 .qd-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 .qd-pill {
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--qd-mono);
   font-size: 12px;
   font-weight: 600;
   color: var(--qd-text);
@@ -422,26 +435,24 @@
 .qd-launchpad { grid-area: launchpad; }
 .qd-drive-mini { grid-area: drive; }
 .qd-statline { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 10px; }
-.qd-statline b { font-family: var(--font-mono, ui-monospace, monospace); font-size: 22px; color: var(--qd-text); }
+.qd-statline b { font-family: var(--qd-mono); font-size: 22px; color: var(--qd-text); }
 .qd-statline span { color: var(--qd-muted); font-size: 12.5px; }
 .qd-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .qd-card__title { font-family: var(--font-display); font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; }
 
 /* tasks */
 .qd-tasklist { list-style: none; display: flex; flex-direction: column; }
-.qd-task { padding: 13px 2px; border-bottom: 1px solid var(--qd-border); display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.qd-task { padding: 12px 2px; border-bottom: 1px solid var(--qd-border); display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .qd-task:last-child { border-bottom: none; }
 .qd-task__body { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 3px; }
 .qd-task__topic {
   align-self: flex-start;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--qd-primary-on-soft);
   background: var(--qd-primary-soft);
   border-radius: var(--radius-pill);
-  padding: 3px 10px;
+  padding: 4px 10px;
 }
 .qd-task__title { font-size: 14.5px; font-weight: 500; line-height: 1.35; }
 .qd-task__meta { color: var(--qd-muted); font-size: 12.5px; line-height: 1.45; }
@@ -495,7 +506,7 @@
   transition: border-color 150ms ease;
 }
 .qd-input:focus { border-color: var(--qd-primary); }
-.qd-ask__usage { margin-top: 8px; font-size: 11.5px; font-family: var(--font-mono, ui-monospace, monospace); }
+.qd-ask__usage { margin-top: 8px; font-size: 11.5px; font-family: var(--qd-mono); }
 .qd-error { color: var(--color-danger); font-size: 13px; margin-top: 8px; }
 
 /* buttons */
@@ -597,15 +608,15 @@
   text-align: center;
   color: var(--qd-muted);
 }
-.qd-plan-day b { display: block; font-family: var(--font-mono, ui-monospace, monospace); font-size: 16px; color: var(--qd-text); }
+.qd-plan-day b { display: block; font-family: var(--qd-mono); font-size: 16px; color: var(--qd-text); }
 .qd-plan-day small { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; }
 .qd-plan-day.is-log { border-color: var(--qd-primary); }
 
 /* 90-day plan meter */
 .qd-planmeter { margin-top: 14px; width: 100%; }
 .qd-planmeter__track { height: 8px; border-radius: 999px; background: var(--qd-surface-2); overflow: hidden; }
-.qd-planmeter__fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--color-streak-blue), var(--color-primary-deep)); }
-.qd-planmeter small { display: block; margin-top: 6px; color: var(--qd-muted); font-size: 11.5px; font-family: var(--font-mono, ui-monospace, monospace); }
+.qd-planmeter__fill { height: 100%; border-radius: 999px; background: var(--qd-primary); }
+.qd-planmeter small { display: block; margin-top: 6px; color: var(--qd-muted); font-size: 11.5px; font-family: var(--qd-mono); }
 
 /* Ask card fills its grid cell — the chat log grows into the leftover space */
 .qd-ask { display: flex; flex-direction: column; }
@@ -682,27 +693,7 @@
   cursor: pointer;
 }
 .qd-bbar__btn.is-on { color: var(--qd-primary); }
-@media (max-width: 960px) {
-}
-@media (prefers-reduced-motion: reduce) {
-  .qd-chev { transition: none; }
-}
 
-
-/* ---------- full-field grids (plan + dense pages) ---------- */
-.qd-fl {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 14px;
-  align-items: start;
-}
-.qd-fl > .qd-fl-a { grid-column: 1 / -1; }
-.qd-fl > .qd-fl-b { grid-column: span 7; }
-.qd-fl > .qd-fl-c { grid-column: span 5; }
-.qd-fl > .qd-fl-d { grid-column: 1 / -1; }
-@media (max-width: 960px) {
-  .qd-fl > .qd-fl-b, .qd-fl > .qd-fl-c { grid-column: 1 / -1; }
-}
 
 /* ---------- Home V1: the single-student feed of real cards ---------- */
 .qd-rail { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -746,3 +737,51 @@ button.qd-task__go:hover .qd-task__title { color: var(--qd-primary); }
 }
 .qd-wins li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.5; }
 .qd-wins__check { color: var(--color-success); flex: none; display: grid; place-items: center; margin-top: 2px; }
+
+/* Your college this week — official items from the admin + the Saturday drive. */
+.qd-college {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.qd-college li {
+  padding: 12px 14px;
+  border: 1px solid var(--qd-border);
+  border-radius: 12px;
+  background: var(--qd-surface-2);
+}
+.qd-college li.is-new { border-left: 2px solid var(--qd-primary); border-radius: 0 12px 12px 0; }
+.qd-college__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.qd-college__title .qd-badge { margin-left: auto; }
+.qd-college li .qd-muted { margin: 4px 0 0; }
+.qd-college__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--qd-primary);
+  text-decoration: none;
+}
+.qd-college__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.qd-college__drive {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--qd-text);
+}
+.qd-college__drive .qd-ic { flex: none; margin-top: 2px; color: var(--qd-muted); }
+

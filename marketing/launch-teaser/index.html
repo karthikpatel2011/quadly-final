@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Quadly — In This Town (launch teaser)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #050505;
+        --ink: #ffffff;
+        --muted: #a1a1aa;
+        --paper: #f2efe9;
+        --paper-ink: #17181c;
+        --accent: #2078ff;
+        --hero-blue: #4328f8;
+        --surface: #0a0a0b;
+        --border: #1f1f22;
+        --panel: #121315;
+        --editor-canvas: #010101;
+        --danger: #f87171;
+        --success: #22c55e;
+        --amber: #ffce3c;
+        --font-display: "Poppins", "Inter", system-ui, sans-serif;
+        --font-body: "Inter", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-body);
+      }
+      #main-grain {
+        position: absolute; inset: 0;
+        background-image: var(--grain);
+        mix-blend-mode: overlay;
+        opacity: 0.14;
+        pointer-events: none;
+      }
+      #end-grain {
+        position: absolute; inset: 0;
+        background-image: var(--grain);
+        mix-blend-mode: overlay;
+        opacity: 0.06;
+        pointer-events: none;
+      }
+      #main-vignette {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 82% 78% at 50% 46%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.34) 100%);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="56"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- ===== scenes (one host per shot) ===== -->
+      <div id="town-host"    data-composition-id="town"    data-composition-src="compositions/town.html"    data-start="0"     data-duration="5.4"  data-track-index="1"  data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="badge-host"   data-composition-id="badge"   data-composition-src="compositions/badge.html"   data-start="5.4"   data-duration="8"    data-track-index="2"  data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="chat-host"    data-composition-id="chat"    data-composition-src="compositions/chat.html"    data-start="13.4"  data-duration="4"    data-track-index="3"  data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <div id="ticket-host"  data-composition-id="ticket"  data-composition-src="compositions/ticket.html"  data-start="17.4"  data-duration="4.2"  data-track-index="4"  data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4"></div>
+      <div id="email-host"   data-composition-id="email"   data-composition-src="compositions/email.html"   data-start="21.6"  data-duration="3.2"  data-track-index="5"  data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="night-host"   data-composition-id="night"   data-composition-src="compositions/night.html"   data-start="24.8"  data-duration="2.8"  data-track-index="6"  data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
+      <div id="board-host"   data-composition-id="board"   data-composition-src="compositions/board.html"   data-start="27.6"  data-duration="4.2"  data-track-index="7"  data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:7"></div>
+      <div id="twist-host"   data-composition-id="twist"   data-composition-src="compositions/twist.html"   data-start="31.8"  data-duration="5.4"  data-track-index="8"  data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:8"></div>
+      <div id="product-host" data-composition-id="product" data-composition-src="compositions/product.html" data-start="37.2"  data-duration="10.4" data-track-index="9"  data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:9"></div>
+      <div id="endcard-host" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="47.6"  data-duration="8.4"  data-track-index="10" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:10"></div>
+
+      <!-- ===== global treatments ===== -->
+      <div id="main-vignette" class="clip" data-start="0"    data-duration="47.4" data-track-index="11" data-layout-ignore></div>
+      <div id="main-grain"    class="clip" data-start="0"    data-duration="47.4" data-track-index="12" data-layout-ignore></div>
+      <div id="end-grain"     class="clip" data-start="47.6" data-duration="8.4"  data-track-index="12" data-layout-ignore></div>
+
+      <!-- ===== narration (Kokoro bm_george; the clock of the film) ===== -->
+      <audio id="v01" src="assets/voice/L01.wav" class="clip" data-start="0.9"  data-duration="3.1"  data-volume="1" data-track-index="20"></audio>
+      <audio id="v02" src="assets/voice/L02.wav" class="clip" data-start="4.6"  data-duration="5.3"  data-volume="1" data-track-index="20"></audio>
+      <audio id="v03" src="assets/voice/L03.wav" class="clip" data-start="10.6" data-duration="2.2"  data-volume="1" data-track-index="20"></audio>
+      <audio id="v04" src="assets/voice/L04.wav" class="clip" data-start="13.9" data-duration="1.95" data-volume="1" data-track-index="20"></audio>
+      <audio id="v05" src="assets/voice/L05.wav" class="clip" data-start="17.9" data-duration="3.25" data-volume="1" data-track-index="20"></audio>
+      <audio id="v06" src="assets/voice/L06.wav" class="clip" data-start="22.2" data-duration="2.9"  data-volume="1" data-track-index="20"></audio>
+      <audio id="v07" src="assets/voice/L07.wav" class="clip" data-start="28.2" data-duration="2.85" data-volume="1" data-track-index="20"></audio>
+      <audio id="v08" src="assets/voice/L08.wav" class="clip" data-start="32.2" data-duration="1.55" data-volume="1" data-track-index="20"></audio>
+      <audio id="v09" src="assets/voice/L09.wav" class="clip" data-start="35"   data-duration="1.35" data-volume="1" data-track-index="20"></audio>
+      <audio id="v10" src="assets/voice/L10.wav" class="clip" data-start="37.2" data-duration="3.85" data-volume="1" data-track-index="20"></audio>
+      <audio id="v11" src="assets/voice/L11.wav" class="clip" data-start="41.6" data-duration="5.7"  data-volume="1" data-track-index="20"></audio>
+      <audio id="v12" src="assets/voice/L12.wav" class="clip" data-start="48.6" data-duration="4.45" data-volume="1" data-track-index="20"></audio>
+
+      <!-- ===== music bed (local MusicGen; tension dip at the twist, bloom after) ===== -->
+      <audio
+        id="bgm-a"
+        src="assets/bgm/track.wav"
+        class="clip" data-start="0" data-duration="30" data-media-start="0" data-track-index="21"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.02},{"t":1.4,"v":0.15},{"t":26.6,"v":0.15},{"t":28.8,"v":0.04},{"t":29.9,"v":0.03}]}]}'
+      ></audio>
+      <audio
+        id="bgm-b"
+        src="assets/bgm/track.wav"
+        class="clip" data-start="28.5" data-duration="27.5" data-media-start="1" data-track-index="23"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.03},{"t":5.6,"v":0.03},{"t":7.4,"v":0.17},{"t":10,"v":0.15},{"t":24,"v":0.14},{"t":26.2,"v":0},{"t":27.5,"v":0}]}]}'
+      ></audio>
+
+      <!-- ===== sound effects (every effect has a cause on screen) ===== -->
+      <audio id="s-typing1" src="assets/sfx/typing.mp3" class="clip" data-start="0.45"  data-duration="1.5" data-volume="0.4"  data-track-index="22"></audio>
+      <audio id="s-whoosh1" src="assets/sfx/whoosh.mp3" class="clip" data-start="5"     data-duration="0.58" data-volume="0.45" data-track-index="22"></audio>
+      <audio id="s-click1"  src="assets/sfx/click.mp3"  class="clip" data-start="6.55"  data-duration="0.37" data-volume="0.5"  data-track-index="22"></audio>
+      <audio id="s-pop1"    src="assets/sfx/pop.mp3"    class="clip" data-start="8.25"  data-duration="0.72" data-volume="0.5"  data-track-index="22"></audio>
+      <audio id="s-whoosh2" src="assets/sfx/whoosh.mp3" class="clip" data-start="12.9"  data-duration="0.58" data-volume="0.45" data-track-index="22"></audio>
+      <audio id="s-typing2" src="assets/sfx/typing.mp3" class="clip" data-start="13.95" data-duration="1.5" data-volume="0.35" data-track-index="22"></audio>
+      <audio id="s-pop2"    src="assets/sfx/pop.mp3"    class="clip" data-start="17.5"  data-duration="0.72" data-volume="0.5"  data-track-index="22"></audio>
+      <audio id="s-pop3"    src="assets/sfx/pop.mp3"    class="clip" data-start="22.35" data-duration="0.72" data-volume="0.55" data-track-index="22"></audio>
+      <audio id="s-whoosh3" src="assets/sfx/whoosh.mp3" class="clip" data-start="24.35" data-duration="0.58" data-volume="0.45" data-track-index="22"></audio>
+      <audio id="s-click2"  src="assets/sfx/click.mp3"  class="clip" data-start="25.55" data-duration="0.37" data-volume="0.5"  data-track-index="22"></audio>
+      <audio id="s-riser"   src="assets/sfx/riser.mp3"  class="clip" data-start="26"    data-duration="10.04" data-volume="0.38" data-track-index="24"></audio>
+      <audio id="s-pop4"    src="assets/sfx/pop.mp3"    class="clip" data-start="27.9"  data-duration="0.72" data-volume="0.4"  data-track-index="22"></audio>
+      <audio id="s-impact"  src="assets/sfx/impact.mp3" class="clip" data-start="35.88" data-duration="2.12" data-volume="0.6"  data-track-index="25"></audio>
+      <audio id="s-pop5"    src="assets/sfx/pop.mp3"    class="clip" data-start="44.65" data-duration="0.72" data-volume="0.45" data-track-index="22"></audio>
+      <audio id="s-pop6"    src="assets/sfx/pop.mp3"    class="clip" data-start="51.25" data-duration="0.72" data-volume="0.5"  data-track-index="22"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

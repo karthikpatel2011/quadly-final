@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050505; }
+    #ch-wrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #ch-card {
+      position: absolute; left: 470px; top: 210px; width: 980px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+      padding: 40px 44px 48px;
+    }
+    #ch-head { display: flex; align-items: center; gap: 22px; }
+    #ch-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: #16171a; }
+    #ch-who { flex: 1; }
+    #ch-name { font-family: var(--font-display); font-weight: 600; font-size: 34px; color: var(--ink); }
+    #ch-role { font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.12em; color: var(--muted); margin-top: 6px; }
+    #ch-time { font-family: var(--font-mono); font-size: 28px; color: #5b5d62; }
+    #ch-bubble {
+      margin-top: 34px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 4px 20px 20px 20px; padding: 30px 34px;
+      font-family: var(--font-body); font-size: 31px; line-height: 1.5; color: #e6e6e8;
+      min-height: 190px;
+    }
+    #ch-text { clip-path: inset(0 100% 0 0); white-space: pre-wrap; }
+    #ch-caret { display: inline-block; width: 15px; height: 30px; background: var(--accent); vertical-align: -4px; margin-left: 3px; }
+    #ch-tag { margin-top: 26px; font-family: var(--font-mono); font-size: 26px; letter-spacing: 0.16em; color: #5b5d62; }
+    #ch-caption { position: absolute; left: 470px; top: 830px; width: 980px; text-align: left; font-family: var(--font-display); font-weight: 600; font-size: 52px; color: var(--ink); }
+    #ch-dimmer { position: absolute; inset: 0; background: #050505; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="chat" data-width="1920" data-height="1080">
+    <div class="clip" id="ch-world" data-start="0" data-duration="4">
+      <div id="ch-wrap">
+        <div id="ch-card">
+          <div id="ch-head">
+            <img id="ch-avatar" src="assets/priya.webp" alt="" />
+            <div id="ch-who">
+              <div id="ch-name">Priya Menon</div>
+              <div id="ch-role">MANAGER · SETU FREIGHT</div>
+            </div>
+            <div id="ch-time">09:02</div>
+          </div>
+          <div id="ch-bubble"><span id="ch-text">Welcome to Setu Freight. I want to see how you work — not how much you know.</span><span id="ch-caret"></span></div>
+          <div id="ch-tag" data-layout-ignore>DIRECT REPORT: YOU</div>
+        </div>
+        <div id="ch-caption">Everyone reports to someone.</div>
+      </div>
+      <div id="ch-dimmer"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#ch-caret", { opacity: 0 });
+      // enter from the right, continuing the badge's whip
+      tl.fromTo("#ch-world", { x: 420, filter: "blur(12px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 0.05);
+      // the manager's real line types on
+      tl.fromTo("#ch-text", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.8, ease: "none" }, 0.5);
+      tl.fromTo("#ch-caret", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 0.5);
+      tl.to("#ch-caret", { opacity: 0, duration: 0.05, ease: "none" }, 2.35);
+      tl.fromTo("#ch-tag", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.35);
+      tl.fromTo("#ch-caption", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" }, 2.5);
+      // dip cut: darken before the hard cut to the ticket
+      tl.fromTo("#ch-dimmer", { opacity: 0 }, { opacity: 0.45, duration: 0.28, ease: "power2.in" }, 3.7);
+      window.__timelines["chat"] = tl;
+    })();
+  </script>
+</template>

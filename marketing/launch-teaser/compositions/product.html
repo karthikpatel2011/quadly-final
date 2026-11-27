@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--hero-blue); }
+    #pr-wrap { position: absolute; inset: 0; }
+    #pr-panel {
+      position: absolute; left: 335px; top: 110px; width: 1250px; height: 860px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 28px;
+      box-shadow: 0 40px 90px rgba(0,0,0,0.45);
+      padding: 48px 60px;
+    }
+    #pr-head { display: flex; align-items: center; }
+    #pr-title { font-family: var(--font-display); font-weight: 600; font-size: 42px; color: var(--ink); }
+    #pr-week { margin-left: auto; font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.18em; color: #8a8c92; border: 1px solid #2a2c31; border-radius: 999px; padding: 10px 20px; }
+    #pr-ticket {
+      margin-top: 34px; display: flex; align-items: center; gap: 26px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px 30px;
+    }
+    #pr-tid { font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.1em; color: var(--muted); }
+    #pr-tname { font-family: var(--font-body); font-weight: 500; font-size: 30px; color: #e8e8ea; }
+    #pr-tstatus { margin-left: auto; font-family: var(--font-mono); font-size: 21px; letter-spacing: 0.12em; color: #dbeaff; background: #0049b8; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+    #pr-lesson {
+      margin-top: 26px; display: flex; align-items: center; gap: 26px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px 30px;
+    }
+    #pr-lgem { width: 56px; height: 56px; background: var(--accent); border-radius: 12px; transform: rotate(45deg) scale(0.82); flex: none; }
+    #pr-lk { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.2em; color: var(--muted); }
+    #pr-ln { font-family: var(--font-body); font-weight: 500; font-size: 30px; color: #e8e8ea; margin-top: 4px; }
+    #pr-lmin { margin-left: auto; font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.16em; color: #7b7d81; white-space: nowrap; }
+    #pr-rubric { margin-top: 30px; }
+    .pr-axis { display: flex; align-items: center; gap: 22px; padding: 8px 0; }
+    .pr-axis .lbl { width: 300px; flex: none; font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.1em; color: var(--muted); white-space: nowrap; }
+    .pr-axis .track { flex: 1; height: 14px; background: #1a1b1f; border-radius: 7px; overflow: hidden; }
+    .pr-axis .fill { height: 100%; background: var(--accent); border-radius: 7px; transform: scaleX(0); transform-origin: left center; }
+    .pr-axis .val { width: 74px; text-align: right; font-family: var(--font-mono); font-size: 28px; color: #e8e8ea; }
+    #pr-foot { margin-top: 36px; display: flex; align-items: center; }
+    #pr-cta { background: var(--accent); color: #ffffff; font-family: var(--font-display); font-weight: 600; font-size: 32px; border-radius: 999px; padding: 20px 46px; box-shadow: 0 16px 40px rgba(32,120,255,0.35); }
+    #pr-verified { margin-left: 30px; font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.1em; color: #7b7d81; }
+    #pr-dimmer { position: absolute; inset: 0; background: #050505; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="product" data-width="1920" data-height="1080">
+    <div class="clip" id="pr-world" data-start="0" data-duration="10.4">
+      <div id="pr-wrap">
+        <div id="pr-panel">
+          <div id="pr-head">
+            <div id="pr-title">Today at work</div>
+            <div id="pr-week" data-layout-ignore>WEEK 1 · DAY 2</div>
+          </div>
+          <div id="pr-ticket">
+            <span id="pr-tid">SETU-114</span>
+            <span id="pr-tname">The clock that is five and a half hours off</span>
+            <span id="pr-tstatus" data-layout-ignore>IN PROGRESS</span>
+          </div>
+          <div id="pr-lesson">
+            <div id="pr-lgem"></div>
+            <div>
+              <div id="pr-lk" data-layout-ignore>COMPANY ACADEMY</div>
+              <div id="pr-ln">How we use AI here</div>
+            </div>
+            <div id="pr-lmin" data-layout-ignore>2 MIN · UNLOCKS THE TICKET</div>
+          </div>
+          <div id="pr-rubric">
+            <div class="pr-axis" id="pr-a1"><span class="lbl">IMPACT</span><span class="track"><span class="fill" style="width: 92%"></span></span><span class="val">92</span></div>
+            <div class="pr-axis" id="pr-a2"><span class="lbl">OWNERSHIP</span><span class="track"><span class="fill" style="width: 88%"></span></span><span class="val">88</span></div>
+            <div class="pr-axis" id="pr-a3"><span class="lbl">COMMUNICATION</span><span class="track"><span class="fill" style="width: 95%"></span></span><span class="val">95</span></div>
+            <div class="pr-axis" id="pr-a4"><span class="lbl">PRIORITIZATION</span><span class="track"><span class="fill" style="width: 76%"></span></span><span class="val">76</span></div>
+            <div class="pr-axis" id="pr-a5"><span class="lbl">AI COLLABORATION</span><span class="track"><span class="fill" style="width: 81%"></span></span><span class="val">81</span></div>
+            <div class="pr-axis" id="pr-a6"><span class="lbl">TEAMWORK</span><span class="track"><span class="fill" style="width: 68%"></span></span><span class="val">68</span></div>
+          </div>
+          <div id="pr-foot">
+            <div id="pr-cta">Start Day 1</div>
+            <div id="pr-verified">SCORED BY CODE, NOT SELF-GRADED</div>
+          </div>
+        </div>
+      </div>
+      <div id="pr-dimmer"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // the world settles out of the blue flood
+      tl.fromTo("#pr-panel", { scale: 0.94, y: 30 }, { scale: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.05);
+      tl.fromTo("#pr-head", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.45);
+      tl.fromTo("#pr-ticket", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.95);
+      tl.fromTo("#pr-lesson", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 1.85);
+      // the six-axis record fills in, axis by axis
+      ["#pr-a1", "#pr-a2", "#pr-a3", "#pr-a4", "#pr-a5", "#pr-a6"].forEach(function (sel, i) {
+        tl.fromTo(sel + " .fill", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 3.0 + i * 0.14);
+        tl.fromTo(sel + " .val", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 3.35 + i * 0.14);
+      });
+      tl.fromTo("#pr-cta", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.5)" }, 7.3);
+      tl.fromTo("#pr-verified", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 7.7);
+      // gentle push while the narrator explains
+      tl.fromTo("#pr-wrap", { scale: 1 }, { scale: 1.045, duration: 10.4, ease: "power1.inOut" }, 0);
+      // dip to black before the end card
+      tl.fromTo("#pr-dimmer", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.in" }, 10.0);
+      window.__timelines["product"] = tl;
+    })();
+  </script>
+</template>

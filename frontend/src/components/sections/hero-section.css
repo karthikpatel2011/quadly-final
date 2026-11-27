@@ -182,6 +182,24 @@
   justify-content: center;
 }
 
+/* River AI logo tile — replaces the Q mark: the full square logo, sitting
+   on the badge's white pill. */
+.hero-badge__mark--river {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: transparent;
+  flex: none;
+}
+
+.hero-badge__mark--river img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .hero-badge__text {
   display: flex;
   flex-direction: column;
@@ -606,3 +624,10 @@
    from the start with sound (handled in JSX). No overlay, no text. */
 .hero-app__canvas--video { position: absolute; inset: 0; cursor: pointer; }
 .hero-app__reel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Mobile containment — the decorative streaks/arcs are wider than the panel;
+   clip them so small screens never scroll horizontally. */
+@media (max-width: 768px) {
+  .hero, .hero-panel, .pf9-section { overflow-x: clip; }
+  .pf9-section { overflow-x: clip; padding-left: 0; padding-right: 0; }
+}

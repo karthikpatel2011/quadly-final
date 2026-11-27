@@ -507,3 +507,275 @@
 .qd-ivs-score { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.35); }
 .qd-ivs-resume { background: #f59e0b; border-color: #f59e0b; color: #000; font-weight: 600; }
 .qd-iv-session { background: linear-gradient(to-b, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)); border-color: rgba(255, 255, 255, 0.08); }
+
+/* ============================================================
+   Bento system pass — the Interview Studio's FIRST SCREEN only,
+   scoped under .qd-ivs (setup, room, and report keep their own
+   styles). The amber obsidian theme is retired here: pitch-black
+   canvas, borderless #121215 cards (luminance separates), #1C1C21
+   elevated inners, cobalt tints for the active mode, and the one
+   stark white pill on the custom launcher.
+   ============================================================ */
+
+.qd-ivs {
+  background: var(--qs-canvas);
+  padding: 26px 24px 48px;
+}
+
+.qd-ivs .qm-card {
+  background: var(--qs-card);
+  border: none;
+  border-radius: 20px;
+  color: var(--qd-text);
+}
+
+.qd-ivs .qm-title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--qd-text); }
+.qd-ivs .qm-dim { color: var(--qs-text-2); font-size: 13px; }
+
+.qd-ivs .qv2-kicker,
+.qd-ivs-eyebrow {
+  color: var(--qs-text-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.qd-ivs-title { font-size: 22px; }
+
+/* Engine pill — elevated capsule; the dot is a status (green when AI). */
+.qd-ivs-engpill { background: var(--qs-card); border: none; border-radius: 999px; }
+.qd-ivs-engdot { background: var(--qs-accent-hi); }
+.qd-ivs-engdot.is-ai { background: var(--color-success); }
+.qd-ivs-engpill b { color: var(--qd-text); }
+.qd-ivs-engnote { color: var(--qs-text-2); }
+
+/* Mode cards — borderless bento cards; the featured one carries the cobalt tint. */
+.qd-ivs-card {
+  background: var(--qs-card);
+  border: none;
+  border-radius: 20px;
+  box-shadow: none;
+  min-height: 150px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qd-ivs-card:hover {
+    background: color-mix(in srgb, var(--qs-stark) 3%, var(--qs-card));
+    transform: translateY(-2px);
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.qd-ivs-card--featured {
+  background: color-mix(in srgb, var(--qs-accent) 18%, var(--qs-card));
+  border-color: transparent;
+}
+
+.qd-ivs-arrow { color: var(--qs-text-2); }
+.qd-ivs-card:hover .qd-ivs-arrow { color: var(--qs-accent-hi); }
+
+.qd-ivs-badgetxt {
+  background: color-mix(in srgb, var(--qs-accent) 30%, transparent);
+  border: none;
+  border-radius: 999px;
+  color: #ffffff;
+}
+
+.qd-ivs-card:nth-child(n + 2) .qd-ivs-badgetxt {
+  background: var(--qs-elevated);
+  color: var(--qs-text-2);
+}
+
+.qd-ivs-dur { background: var(--qs-elevated); border: none; border-radius: 999px; color: var(--qs-text-2); }
+.qd-ivs-wave i { background: var(--qs-accent-hi); }
+.qd-ivs-cardtxt b { color: var(--qd-text); font-size: 14px; }
+.qd-ivs-cardtxt span { color: var(--qs-text-2); font-size: 12px; }
+
+/* The custom launcher — one banner card with the ONE stark white pill. */
+.qd-ivs-custom { background: var(--qs-card); border: none; border-radius: 20px; }
+.qd-ivs-custom p { color: var(--qs-text-2); font-size: 13px; }
+
+.qd-ivs-cta {
+  height: 40px;
+  border-radius: 999px;
+  background: var(--qs-stark);
+  color: var(--qs-on-stark);
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qd-ivs-cta:hover { background: var(--qs-stark); opacity: 0.92; }
+}
+
+.qd-ivs .qv2-cta {
+  background: var(--qs-stark);
+  color: var(--qs-on-stark);
+  border: none;
+  border-radius: 999px;
+}
+
+/* Recent sessions — borderless card rows, capsule values. */
+.qd-ivs-recenttitle { color: var(--qd-text); font-size: 13px; font-weight: 600; }
+.qd-ivs-telemetry { color: var(--qs-text-2); }
+
+.qd-ivs-empty {
+  border: none;
+  background: var(--qs-card);
+  color: var(--qs-text-2);
+  border-radius: 16px;
+}
+
+.qd-ivs-emptyarrow { color: var(--qs-text-2); }
+
+.qd-ivs .qd-iv-session {
+  background: var(--qs-card);
+  border: none;
+  border-radius: 16px;
+}
+
+.qd-ivs .qd-ivs-score {
+  background: var(--qs-elevated);
+  border-color: transparent;
+  color: var(--qd-text);
+}
+
+.qd-ivs .qd-btn { background: var(--qs-elevated); border: none; border-radius: 999px; color: var(--qd-text); }
+.qd-ivs .qd-ivs-resume {
+  background: color-mix(in srgb, var(--qs-accent) 26%, transparent);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+}
+.qd-ivs .qd-linkish { color: var(--qs-text-2); }
+
+/* ============================================================
+   Bento pass — the interview setup & report screens (scoped under
+   .qd-ivrhome) and the live room. Same system as Home: pitch-black
+   canvas, borderless #121215 cards, #1C1C21 elevated inners, cobalt
+   for active states, the one stark white pill.
+   ============================================================ */
+
+.qd-ivrhome .qd-iv-room,
+.qd-ivrhome .qd-room {
+  background: var(--qs-card);
+  border: none;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.qd-ivrhome .qd-iv-question { font-size: clamp(18px, 2.2vw, 22px); }
+
+.qd-ivrhome .qd-kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--qs-text-2); }
+.qd-ivrhome .qd-h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.qd-ivrhome .qd-muted,
+.qd-ivrhome .qd-iv-room .qd-muted,
+.qd-ivrhome .qd-room .qd-muted { color: var(--qs-text-2); font-size: 13px; line-height: 1.55; }
+
+.qd-ivrhome .qd-btn--primary { background: var(--qs-stark); color: var(--qs-on-stark); border: none; border-radius: 999px; font-weight: 600; }
+.qd-ivrhome .qd-btn--primary:hover { opacity: 0.92; }
+.qd-ivrhome .qd-btn--ghost { background: var(--qs-elevated); border: none; border-radius: 999px; color: var(--qd-text); }
+
+.qd-ivrhome .qd-iv-chip { background: var(--qs-elevated); color: var(--qd-text); border: 0; }
+.qd-ivrhome .qd-iv-chip.is-on { background: color-mix(in srgb, var(--qs-accent) 30%, transparent); color: #ffffff; }
+
+.qd-ivrhome .qd-iv-input { background: var(--qs-elevated); border: 1px solid var(--qs-elevated-border); border-radius: 999px; }
+.qd-ivrhome .qd-iv-input:focus { border-color: var(--qs-accent-hi); }
+
+.qd-ivrhome .qd-uploader { background: var(--qs-elevated); border: 1px dashed var(--qs-elevated-border); border-radius: 16px; }
+.qd-ivrhome .qd-iv-docrow { background: var(--qs-elevated); border: none; border-radius: 12px; }
+.qd-ivrhome .qd-sql { background: var(--qs-card); border: none; }
+.qd-ivrhome .qd-iv-summary { background: var(--qs-elevated); border: none; border-radius: 12px; }
+
+.qd-ivrhome .qd-setup-step { background: var(--qs-elevated); border: none; color: var(--qs-text-2); border-radius: 999px; }
+.qd-ivrhome .qd-setup-step.is-current { background: var(--qs-accent); color: #ffffff; }
+.qd-ivrhome .qd-setup-step.is-done { background: var(--color-success); color: #050507; }
+
+/* Starting-screen: the visible process list. */
+.qd-flowsteps { list-style: none; margin: 10px 0 14px; padding: 0; display: grid; gap: 10px; max-width: 520px; }
+.qd-flowsteps li { display: flex; gap: 14px; align-items: flex-start; }
+.qd-flowsteps-num {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--qs-accent); color: #ffffff;
+  font-family: var(--font-mono); font-size: 12px;
+}
+.qd-flowsteps li > span:last-child { display: grid; gap: 2px; }
+.qd-flowsteps b { font-size: 14px; }
+.qd-flowsteps li span span { font-size: 12px; color: var(--qs-text-2); }
+
+/* Selection: the two round cards — borderless, cobalt tint when on. */
+.qd-roundcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.qd-roundcard {
+  position: relative;
+  text-align: left;
+  background: var(--qs-card);
+  border: none;
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  display: grid;
+  gap: 4px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--qd-text);
+  transition: background 0.15s ease;
+}
+.qd-roundcard:hover { background: color-mix(in srgb, var(--qs-stark) 3%, var(--qs-card)); }
+.qd-roundcard.is-on { background: color-mix(in srgb, var(--qs-accent) 18%, var(--qs-card)); }
+.qd-roundcard b { font-size: 14.5px; }
+.qd-roundcard > span:last-child { font-size: 12px; color: var(--qs-text-2); line-height: 1.5; }
+.qd-roundcard-check {
+  position: absolute; top: 12px; right: 12px;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--color-success); color: #050507;
+}
+
+/* ---------- the live room: bento ---------- */
+.qd-room-root { background: var(--qs-canvas); }
+
+.qd-room-bar { background: var(--qs-card); border-bottom: 1px solid var(--qs-border-subtle); }
+.qd-room-mark { font-family: var(--font-display); font-weight: 600; font-size: 14px; }
+.qd-room-rec { font-size: 12px; color: var(--qs-text-2); }
+
+/* The process rail — Starting → Selection → Technical → HR → Wrap-up. */
+.qd-room-rail {
+  display: flex; align-items: center; justify-content: center; gap: 0;
+  padding: 12px 16px 4px; flex-wrap: wrap;
+}
+.qd-room-railitem { display: flex; align-items: center; }
+.qd-room-railline { width: 34px; height: 1px; background: var(--qs-border-subtle); margin: 0 8px; }
+.qd-room-raildot {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--qs-elevated); color: var(--qs-text-2);
+  font-family: var(--font-mono); font-size: 10px;
+}
+.qd-room-raildot.is-current-ancestor { background: var(--qs-accent); color: #ffffff; }
+.qd-room-railitem.is-current .qd-room-raildot { background: var(--qs-accent); color: #ffffff; }
+.qd-room-railitem.is-done .qd-room-raildot { background: var(--color-success); color: #050507; font-weight: 700; }
+.qd-room-raillabel { margin-left: 6px; font-size: 11px; color: var(--qs-text-2); }
+.qd-room-railitem.is-current .qd-room-raillabel { color: var(--qd-text); font-weight: 600; }
+@media (max-width: 640px) { .qd-room-raillabel { display: none; } .qd-room-railline { width: 16px; } }
+
+.qd-room-stagechip {
+  display: inline-block; margin-right: 6px;
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em;
+  background: color-mix(in srgb, var(--qs-accent) 30%, transparent);
+  color: #ffffff; border-radius: 999px; padding: 2px 8px;
+}
+
+.qd-interviewer__avatar { background: color-mix(in srgb, var(--qs-accent) 26%, transparent); color: #ffffff; }
+.qd-interviewer.is-speaking .qd-interviewer__avatar { box-shadow: 0 0 0 3px var(--qs-accent-hi); }
+
+.qd-room-cta { border: none; background: var(--qs-stark); color: var(--qs-on-stark); }
+.qd-room-cta:disabled { opacity: 0.4; }
+.qd-room-cta--stop { background: var(--color-danger); color: #ffffff; }
+
+.qd-room-input { background: var(--qs-elevated); border: 1px solid var(--qs-elevated-border); border-radius: 999px; color: var(--qd-text); }
+.qd-room-input:focus { border-color: var(--qs-accent-hi); }
+
+.qd-room-typed .qd-btn--primary,
+.qd-room-root .qd-btn--primary { background: var(--qs-stark); color: var(--qs-on-stark); border: none; border-radius: 999px; }
+.qd-room-root .qd-btn--ghost { background: var(--qs-elevated); border: none; border-radius: 999px; color: var(--qd-text); }

@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050505; }
+    #bd-pool { position: absolute; inset: 0; background: radial-gradient(ellipse 760px 640px at 52% 52%, #16171a 0%, rgba(5,5,5,0) 70%); }
+    #bd-wrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #bd-card {
+      position: absolute; left: 660px; top: 160px; width: 560px; height: 760px;
+      background: var(--paper); border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 2px 0 rgba(255,255,255,0.06) inset;
+    }
+    #bd-clip { position: absolute; left: 50%; top: -34px; margin-left: -70px; width: 140px; height: 44px; background: #b9bcc2; border-radius: 10px 10px 4px 4px; box-shadow: 0 6px 14px rgba(0,0,0,0.4); }
+    #bd-clip::after { content: ""; position: absolute; left: 50%; top: 14px; margin-left: -40px; width: 80px; height: 10px; background: #6f7378; border-radius: 5px; }
+    #bd-slot { position: absolute; left: 50%; top: 34px; margin-left: -60px; width: 120px; height: 16px; background: #dcd8d0; border-radius: 8px; }
+    #bd-head { position: absolute; left: 44px; top: 88px; right: 44px; font-family: var(--font-mono); font-size: 30px; font-weight: 500; letter-spacing: 0.14em; color: #17181c; border-bottom: 3px solid #17181c; padding-bottom: 14px; display: flex; justify-content: space-between; }
+    #bd-photo { position: absolute; left: 44px; top: 170px; width: 200px; height: 200px; object-fit: cover; filter: grayscale(0.35) contrast(1.05); background: #d8d4cc; }
+    #bd-fields { position: absolute; left: 280px; top: 178px; right: 40px; }
+    #bd-fields .lbl { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: #8b877e; margin-bottom: 6px; }
+    #bd-fields .val { font-family: var(--font-display); font-weight: 600; font-size: 32px; color: #17181c; margin-bottom: 26px; }
+    #bd-role-lbl { position: absolute; left: 44px; top: 410px; }
+    #bd-name { position: absolute; left: 44px; top: 446px; font-family: var(--font-display); font-weight: 600; font-size: 44px; color: #17181c; letter-spacing: 0.01em; }
+    #bd-role { position: absolute; left: 44px; top: 502px; font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.14em; color: #55534d; }
+    #bd-team { position: absolute; left: 44px; top: 548px; font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.12em; color: #8b877e; }
+    #bd-barcode { position: absolute; left: 0; top: 0; width: 300px; height: 74px; }
+    #bd-idrow { position: absolute; left: 44px; top: 636px; right: 44px; height: 74px; }
+    #bd-id { position: absolute; left: 330px; top: 12px; font-family: var(--font-mono); font-size: 44px; font-weight: 500; letter-spacing: 0.1em; color: #17181c; white-space: nowrap; }
+    #bd-scanline { position: absolute; left: 620px; top: 120px; width: 640px; height: 4px; background: var(--danger); opacity: 0.85; box-shadow: 0 0 0 1px rgba(248,113,113,0.4); }
+    #bd-stamp {
+      position: absolute; left: 1064px; top: 250px; padding: 14px 34px;
+      border: 6px solid var(--danger); border-radius: 10px;
+      font-family: var(--font-mono); font-weight: 500; font-size: 46px; letter-spacing: 0.24em;
+      color: var(--danger); transform: rotate(-9deg); background: rgba(5,5,5,0.08);
+    }
+    #bd-caption { position: absolute; left: 1290px; top: 330px; width: 460px; }
+    #bd-caption .cap1 { font-family: var(--font-display); font-weight: 600; font-size: 58px; line-height: 1.16; color: var(--ink); }
+    #bd-caption .cap2 { font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.14em; color: var(--muted); margin-top: 26px; }
+  </style>
+  <div id="root" data-composition-id="badge" data-width="1920" data-height="1080">
+    <div class="clip" id="bd-world" data-start="0" data-duration="8">
+      <div id="bd-pool"></div>
+      <div id="bd-wrap">
+        <div id="bd-card">
+          <div id="bd-clip"></div>
+          <div id="bd-slot"></div>
+          <div id="bd-head"><span>SETU FREIGHT</span></div>
+          <img id="bd-photo" src="assets/meera.webp" alt="" />
+          <div id="bd-fields" data-layout-ignore>
+            <div class="lbl">EMPLOYEE</div>
+            <div class="val">No. 0231</div>
+            <div class="lbl">ISSUED</div>
+            <div class="val">DAY ONE</div>
+          </div>
+          <div id="bd-role-lbl" data-layout-ignore style="font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: #8b877e;">NAME</div>
+          <div id="bd-name">MEERA KULKARNI</div>
+          <div id="bd-role">CUSTOMER OPERATIONS</div>
+          <div id="bd-team">PLATFORM TEAM</div>
+          <div id="bd-idrow">
+            <svg id="bd-barcode" viewBox="0 0 300 74" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="0"    width="6"  height="74" fill="#17181c"/><rect x="12"  width="3"  height="74" fill="#17181c"/>
+              <rect x="21"   width="9"  height="74" fill="#17181c"/><rect x="36"  width="4"  height="74" fill="#17181c"/>
+              <rect x="46"  width="12" height="74" fill="#17181c"/><rect x="64"  width="3"  height="74" fill="#17181c"/>
+              <rect x="73"  width="7"  height="74" fill="#17181c"/><rect x="86"  width="4"  height="74" fill="#17181c"/>
+              <rect x="96"  width="10" height="74" fill="#17181c"/><rect x="112" width="3"  height="74" fill="#17181c"/>
+              <rect x="121" width="6"  height="74" fill="#17181c"/><rect x="133" width="9"  height="74" fill="#17181c"/>
+              <rect x="148" width="4"  height="74" fill="#17181c"/><rect x="158" width="11" height="74" fill="#17181c"/>
+              <rect x="175" width="3"  height="74" fill="#17181c"/><rect x="184" width="8"  height="74" fill="#17181c"/>
+              <rect x="198" width="4"  height="74" fill="#17181c"/><rect x="208" width="12" height="74" fill="#17181c"/>
+              <rect x="226" width="3"  height="74" fill="#17181c"/><rect x="235" width="7"  height="74" fill="#17181c"/>
+              <rect x="248" width="9"  height="74" fill="#17181c"/><rect x="263" width="4"  height="74" fill="#17181c"/>
+              <rect x="273" width="6"  height="74" fill="#17181c"/><rect x="285" width="8"  height="74" fill="#17181c"/>
+            </svg>
+            <div id="bd-id">SF-0231</div>
+          </div>
+        </div>
+        <div id="bd-scanline"></div>
+        <div id="bd-stamp">EXHIBIT A</div>
+        <div id="bd-caption">
+          <div class="cap1">An employee.<br />Aged nineteen.</div>
+          <div class="cap2">VERIFY: PHOTO — MATCH</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#bd-scanline", { y: 0, opacity: 0 });
+      // badge drops in from under the top of frame, springs to rest
+      tl.fromTo("#bd-card", { y: -460, rotation: 1.5 }, { y: 0, rotation: -1.5, duration: 0.55, ease: "back.out(1.15)" }, 0.2);
+      tl.fromTo("#bd-card", { filter: "blur(6px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 0.45);
+      // red scan line sweeps down the badge once
+      tl.fromTo("#bd-scanline", { opacity: 0 }, { opacity: 0.85, duration: 0.12, ease: "power1.out" }, 1.05);
+      tl.to("#bd-scanline", { y: 700, duration: 0.55, ease: "power1.inOut" }, 1.15);
+      tl.to("#bd-scanline", { opacity: 0, duration: 0.15, ease: "power1.in" }, 1.7);
+      // caption arrives while the scan runs
+      tl.fromTo("#bd-caption .cap1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 1.3);
+      tl.fromTo("#bd-caption .cap2", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 1.75);
+      // EXHIBIT A stamp thuds on
+      tl.fromTo("#bd-stamp", { scale: 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.4)" }, 2.85);
+      // punch-in on the ID while the narrator says it
+      tl.fromTo("#bd-wrap", { scale: 1, x: 0, y: 0 }, { scale: 1.22, x: -210, y: -60, duration: 0.9, ease: "power2.inOut" }, 4.6);
+      // hold, then whip left out of the shot
+      tl.fromTo("#bd-world", { x: 0 }, { x: -760, duration: 0.4, ease: "power3.in" }, 7.6);
+      tl.fromTo("#bd-world", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.4, ease: "power3.in" }, 7.6);
+      window.__timelines["badge"] = tl;
+    })();
+  </script>
+</template>

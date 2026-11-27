@@ -5,7 +5,7 @@ import './dashboard.css';
 import './workspace.css';
 import Logo from '../Logo.jsx';
 import SquadPage from './SquadPage.jsx';
-import ContestssPage from './ContestsPage.jsx';
+import ContestsPage from './ContestsPage.jsx';
 import InterviewsDashboard from './interviews/InterviewsDashboard.jsx';
 import InterviewSetup from './interviews/InterviewSetup.jsx';
 import InterviewRoom from './interviews/InterviewRoom.jsx';
@@ -15,55 +15,56 @@ import DrillPage from './practice/DrillPage.jsx';
 import IncidentRoom from './practice/IncidentRoom.jsx';
 import PostmortemPage from './practice/PostmortemPage.jsx';
 import RecordPage from './practice/RecordPage.jsx';
-import WorkplaceHome from './workplace/WorkplaceHome.jsx';
+import LaunchpadPage from './LaunchpadPage.jsx';
+import ProfilePage from './ProfilePage.jsx';
+import SettingsPage from './SettingsPage.jsx';
 import Home from './Home.jsx';
 
-/* Signed-in dashboard shell: chrome plus the routes that have shipped, one
-   semantic group per workspace (student's call): Practice = the incident
-   + drill loop; Interviews = anything interview-shaped (the mock interview
-   room and the Saturday mock drive). Unknown routes fall back to Home. The
-   401 gate and the verified sign-out stay. */
+/* Signed-in dashboard shell, in the bento system: a fixed 200px left rail
+   (transparent on the #050507 canvas, active item wrapped in the stark
+   white pill), a 72px header, and the workspace below. Unknown routes fall
+   back to Home. The 401 gate and the verified sign-out stay. */
 
 const THEME_KEY = 'quadly:theme';
 
 const NAV_ITEMS = [
-  { id: 'app', label: 'Home' },
-  {
-    id: 'workplace',
-    label: 'Workplace',
-    children: [
-      { id: 'workplace/today', label: 'Today at work' },
-      { id: 'workplace/record', label: 'Work record' },
-    ],
-  },
-  { id: 'squad', label: 'Squad' },
+  { id: 'app', label: 'Home', icon: 'home' },
+  { id: 'practice', label: 'Workspace', icon: 'work' },
+  { id: 'squad', label: 'Squad', icon: 'squad' },
   {
     id: 'interviews',
     label: 'Interviews',
+    icon: 'mics',
     children: [
       { id: 'interviews/dash', label: 'Dashboard' },
       { id: 'interviews/mock', label: 'Mock interview' },
       { id: 'interviews/drive', label: 'Mock drive' },
     ],
   },
+  // Real internships, not college boards — curated starting points.
+  { id: 'launchpad', label: 'Launchpad', icon: 'launch' },
+  { id: 'profile', label: 'Profile', icon: 'record' },
+  { id: 'settings', label: 'Settings', icon: 'lock' },
 ];
 
-// Real routes that live under a group but don't need a dropdown entry. The
-// practice surface keeps its routes so Home's daily-drill card still lands —
-// Workplace owns the nav; the drill stays the 5-minute habit on tap.
+// Real routes that live under a group but don't need a rail entry. The
+// incident room, drill, postmortem, and record open from inside Workspace.
 const EXTRA_ROUTES = new Set([
   'interviews/setup', 'interviews/report',
-  'practice/incident', 'practice/postmortem', 'practice/record', 'practice/drill', 'practice/home',
+  'practice/incident', 'practice/postmortem', 'practice/record', 'practice/drill',
 ]);
 
-const NAV_LABELS = Object.fromEntries(NAV_ITEMS.flatMap((n) => [n, ...(n.children ?? [])]).map((n) => [n.id, n.label]));
+const NAV_LABELS = Object.fromEntries([
+  ...NAV_ITEMS.flatMap((n) => [n, ...(n.children ?? [])]),
+  ...[...EXTRA_ROUTES].map((id) => ({ id, label: id.split('/').pop().replace(/^\w/, (c) => c.toUpperCase()) })),
+].map((n) => [n.id, n.label]));
 
 function routeFromLocation() {
   const path = window.location.pathname.replace(/\/+$/, '');
   if (path === '' || path === '/app') return 'app';
   const sub = path.replace(/^\/app\/?/, '');
   if (sub === 'interviews') return 'interviews/dash';
-  if (sub === 'workplace') return 'workplace/today';
+  if (sub === 'practice' || sub === 'practice/home') return 'practice';
   for (const n of NAV_ITEMS) {
     if (n.id === sub || n.children?.some((c) => c.id === sub)) return sub;
   }
@@ -74,8 +75,6 @@ function routeFromLocation() {
 function navPath(id) {
   if (id === 'app') return '/app';
   if (id === 'interviews/mock') return '/app/interviews';
-  if (id === 'workplace/today') return '/app/workplace';
-  if (id === 'practice/home') return '/app/practice';
   return `/app/${id}`;
 }
 
@@ -110,9 +109,9 @@ export default function Dashboard() {
   const [phase, setPhase] = useState('loading'); // loading | ready | error
   const [payload, setPayload] = useState(null);
   const [theme, setTheme] = useState(() => lsGet(THEME_KEY, 'dark'));
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false); // mobile rail
+  const [acctOpen, setAcctOpen] = useState(false); // account menu
   const [route, setRoute] = useState(routeFromLocation);
-  const [openMenu, setOpenMenu] = useState(null); // nav dropdown open per group id — one at a time
 
   /* The dashboard request doubles as the auth gate: a 401 means the session
      is gone and the join flow takes over. No cached fallback render — a
@@ -156,16 +155,16 @@ export default function Dashboard() {
   }, []);
 
   useEffect(() => {
-    if (!menuOpen && !openMenu) return undefined;
+    if (!menuOpen && !acctOpen) return undefined;
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
-        setOpenMenu(null);
+        setAcctOpen(false);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [menuOpen, openMenu]);
+  }, [menuOpen, acctOpen]);
 
   const navigate = (id) => {
     const path = navPath(id);
@@ -174,26 +173,27 @@ export default function Dashboard() {
     }
     setRoute(id);
     setMenuOpen(false);
-    setOpenMenu(null);
+    setAcctOpen(false);
     window.scrollTo(0, 0);
   };
-
-  const toggleMenu = (id) => setOpenMenu((m) => (m === id ? null : id));
-
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [menuOpen]);
 
   const toggleTheme = () => {
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
     lsSet(THEME_KEY, next);
   };
+
+  // Settings changes the theme through this event so the whole shell applies
+  // it live (the toggle above stays for the top bar).
+  useEffect(() => {
+    const onTheme = (e) => {
+      const next = e.detail === 'light' ? 'light' : 'dark';
+      setTheme(next);
+      lsSet(THEME_KEY, next);
+    };
+    window.addEventListener('quadly:set-theme', onTheme);
+    return () => window.removeEventListener('quadly:set-theme', onTheme);
+  }, []);
 
   const logout = async () => {
     try {
@@ -216,16 +216,25 @@ export default function Dashboard() {
   if (phase === 'loading') {
     return (
       <div className="qd-app" data-qd-theme={theme}>
-        <header className="qd-top" aria-hidden="true">
-          <div className="qd-top__in">
-            <span className="skeleton" style={{ width: 90, height: 22 }} />
-            <span className="qd-top__spacer" />
-            <span className="skeleton" style={{ width: 30, height: 30 }} />
+        <aside className="qd-rail" aria-hidden="true">
+          <span className="skeleton" style={{ width: 96, height: 24 }} />
+          <div className="qd-rail__nav">
+            <span className="skeleton" style={{ height: 40 }} />
+            <span className="skeleton" style={{ height: 40 }} />
+            <span className="skeleton" style={{ height: 40 }} />
           </div>
-        </header>
-        <main className="qd-home">
-          <div className="qd-card skeleton" style={{ height: 140 }} />
-        </main>
+        </aside>
+        <div className="qd-main">
+          <header className="qd-head" aria-hidden="true">
+            <div className="qd-head__in">
+              <span className="qd-head__spacer" />
+              <span className="skeleton" style={{ width: 30, height: 30 }} />
+            </div>
+          </header>
+          <main className="qd-home">
+            <div className="skeleton qd-card" style={{ height: 160 }} />
+          </main>
+        </div>
       </div>
     );
   }
@@ -253,118 +262,104 @@ export default function Dashboard() {
     return <InterviewRoom />;
   }
 
+  const isOn = (n) => n.id === route || n.children?.some((c) => c.id === route);
+
   return (
     <div className="qd-app" data-qd-theme={theme}>
-      <header className="qd-top">
-        <div className="qd-top__in">
-          <a className="qd-wordmark qd-top__mark" href="/" aria-label="Quadly home site"><Logo /></a>
+      <aside className={`qd-rail${menuOpen ? ' is-open' : ''}`}>
+        <a className="qd-rail__logo" href="/" aria-label="Quadly home site"><Logo /></a>
+        <nav className="qd-rail__nav" aria-label="Primary">
+          {NAV_ITEMS.map((n) => (
+            <button
+              key={n.id}
+              type="button"
+              className={`qd-rail__item${isOn(n) ? ' is-on' : ''}`}
+              aria-current={isOn(n) ? 'page' : undefined}
+              onClick={() => navigate(n.children ? n.children[0].id : n.id)}
+            >
+              <Icon name={n.icon} size={18} />
+              <span>{n.label}</span>
+            </button>
+          ))}
+        </nav>
 
-          <nav className="qd-top__nav" aria-label="Primary">
-            {NAV_ITEMS.map((n) => {
-              if (n.children) {
-                const on = route === n.id || n.children.some((c) => c.id === route);
-                return (
-                  <div key={n.id} className="qd-topwrap">
-                    <button
-                      type="button"
-                      className={`qd-top__item${on ? ' is-on' : ''}`}
-                      aria-haspopup="menu"
-                      aria-expanded={openMenu === n.id}
-                      onClick={() => toggleMenu(n.id)}
-                    >
-                      {n.label}
-                      <span className={`qd-chev${openMenu === n.id ? ' is-open' : ''}`} aria-hidden="true">⌄</span>
-                    </button>
-                    {openMenu === n.id && (
-                      <div className="qd-pop qd-topwrap__pop" role="menu">
-                        {n.children.map((c) => (
-                          <button
-                            key={c.id}
-                            type="button"
-                            role="menuitem"
-                            className={`qd-pop__item${route === c.id ? ' is-on' : ''}`}
-                            onClick={() => navigate(c.id)}
-                          >
-                            {c.label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-              return (
-                <button
-                  key={n.id}
-                  type="button"
-                  className={`qd-top__item${route === n.id ? ' is-on' : ''}`}
-                  aria-current={route === n.id ? 'page' : undefined}
-                  onClick={() => navigate(n.id)}
-                >
-                  {n.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          <span className="qd-top__spacer" />
-
+        {/* The rail carries everything the old top bar did: theme, account,
+            sign-out — no top bar, the sidebar is the whole chrome. */}
+        <div className="qd-rail__foot">
           <button
             type="button"
-            className="qd-iconbtn"
+            className="qd-rail__footbtn"
             aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
             title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
             onClick={toggleTheme}
           >
             <Icon name={theme === 'light' ? 'moon' : 'sun'} size={18} />
           </button>
-          <button
-            type="button"
-            className="qd-avatar qd-avatar--btn"
-            aria-haspopup="menu"
-            aria-expanded={menuOpen}
-            aria-label="Account menu"
-            title="Account"
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            {avatarNum
-              ? <img src={`/avatars/${avatarNum.padStart(2, '0')}.webp`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }} />
-              : firstName.charAt(0).toUpperCase()}
-          </button>
-          {menuOpen && (
-            <div className="qd-pop qd-top__acctpop" role="menu">
-              <button type="button" role="menuitem" className="qd-pop__item" onClick={() => { toggleTheme(); setMenuOpen(false); }}>
-                {theme === 'light' ? 'Dark theme' : 'Light theme'}
-              </button>
-              <button type="button" role="menuitem" className="qd-pop__item qd-pop__item--danger" onClick={logout}>Sign out</button>
-            </div>
-          )}
+          <div className="qd-rail__acctwrap">
+            <button
+              type="button"
+              className="qd-avatar qd-avatar--btn qd-rail__avatar"
+              aria-haspopup="menu"
+              aria-expanded={acctOpen}
+              aria-label="Account menu"
+              title="Account"
+              onClick={() => setAcctOpen((o) => !o)}
+            >
+              {avatarNum
+                ? <img src={`/avatars/${avatarNum.padStart(2, '0')}.webp`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }} />
+                : firstName.charAt(0).toUpperCase()}
+            </button>
+            {acctOpen && (
+              <div className="qd-pop qd-rail__acctpop" role="menu">
+                <button type="button" role="menuitem" className="qd-pop__item" onClick={() => navigate('profile')}>
+                  Profile
+                </button>
+                <button type="button" role="menuitem" className="qd-pop__item" onClick={() => navigate('settings')}>
+                  Settings
+                </button>
+                <button type="button" role="menuitem" className="qd-pop__item" onClick={() => { toggleTheme(); setAcctOpen(false); }}>
+                  {theme === 'light' ? 'Dark theme' : 'Light theme'}
+                </button>
+                <button type="button" role="menuitem" className="qd-pop__item qd-pop__item--danger" onClick={logout}>Sign out</button>
+              </div>
+            )}
+          </div>
         </div>
-      </header>
-
-      {(menuOpen || openMenu) && (
+      </aside>
+      {menuOpen && (
         <button
           type="button"
-          className="qd-top__outside"
+          className="qd-rail__outside"
           aria-label="Close menu"
-          onClick={() => { setMenuOpen(false); setOpenMenu(null); }}
+          onClick={() => setMenuOpen(false)}
         />
       )}
 
-      {/* Home waits on the rebuilt feed; the two workspaces are live. */}
-      {route === 'squad' && <main className="qd-home"><SquadPage /></main>}
-      {route === 'interviews/dash' && <main className="qd-ivrhome"><InterviewsDashboard /></main>}
-      {route === 'interviews/setup' && <main className="qd-ivrhome"><InterviewSetup /></main>}
-      {route === 'interviews/report' && <main className="qd-ivrhome"><InterviewReport /></main>}
-      {route === 'interviews/drive' && <main className="qd-home"><ContestsPage /></main>}
-      {route === 'practice/home' && <main className="qd-prhome"><PracticeHome /></main>}
-      {route === 'practice/drill' && <main className="qd-prhome"><DrillPage /></main>}
-      {route === 'practice/incident' && <main className="qd-prhome"><IncidentRoom /></main>}
-      {route === 'practice/postmortem' && <main className="qd-prhome"><PostmortemPage /></main>}
-      {route === 'practice/record' && <main className="qd-prhome"><RecordPage /></main>}
-      {route === 'workplace/today' && <main className="qd-home"><WorkplaceHome tab="today" /></main>}
-      {route === 'workplace/record' && <main className="qd-home"><WorkplaceHome tab="record" /></main>}
-      {route === 'app' && <Home />}
+      <div className="qd-main">
+        {/* Home waits on the rebuilt feed; the two workspaces are live. */}
+        {route === 'squad' && <main className="qd-home"><SquadPage /></main>}
+        {route === 'interviews/dash' && <main className="qd-ivrhome"><InterviewsDashboard /></main>}
+        {route === 'interviews/setup' && <main className="qd-ivrhome"><InterviewSetup /></main>}
+        {route === 'interviews/report' && <main className="qd-ivrhome"><InterviewReport /></main>}
+        {route === 'interviews/drive' && <main className="qd-home"><ContestsPage /></main>}
+        {route === 'practice' && <main className="qd-prhome"><PracticeHome /></main>}
+        {route === 'practice/drill' && <main className="qd-prhome"><DrillPage /></main>}
+        {route === 'practice/incident' && <main className="qd-prhome"><IncidentRoom /></main>}
+        {route === 'practice/postmortem' && <main className="qd-prhome"><PostmortemPage /></main>}
+        {route === 'practice/record' && <main className="qd-prhome"><RecordPage /></main>}
+        {route === 'launchpad' && <main className="qd-home"><LaunchpadPage /></main>}
+        {route === 'profile' && <main className="qd-home"><ProfilePage /></main>}
+        {route === 'settings' && <main className="qd-home"><SettingsPage /></main>}
+        {route === 'app' && <Home />}
+      </div>
+      <button
+        type="button"
+        className="qd-rail__burger"
+        aria-label="Open navigation"
+        onClick={() => setMenuOpen(true)}
+      >
+        <Icon name="home" size={18} />
+      </button>
     </div>
   );
 }

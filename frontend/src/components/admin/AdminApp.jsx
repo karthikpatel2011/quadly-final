@@ -5,33 +5,37 @@ import './admin.css';
 /* Admin control surface — application queue, onboarding profiles, ambassador
    roster, careers management and the mail center. Reached at /admin; never
    linked from the public pages.
-   Sign-in: email + password from backend/.env (ADMIN_EMAIL / ADMIN_PASSWORD);
-   the issued session token travels as a Bearer header and lives in
-   sessionStorage. Delivery adapter for mail: SMTP envs (see lib/mailer.js). */
+   Sign-in: password-only (backend/.env ADMIN_PASSWORD; the .env email is
+   optional). The session token lives in localStorage and the backend
+   persists it to admin-sessions.json, so you stay signed in across reloads
+   and backend restarts — until you press Sign out. */
 
 const TABS = [
   ['applications', 'Applications'],
   ['profiles', 'Profiles'],
+  ['ideas', 'Ideas'],
   ['roster', 'Roster'],
   ['careers', 'Careers'],
   ['official-items', 'Official items'],
   ['mail', 'Mail'],
 ];
 
+const ADMIN_TOKEN_KEY = 'quadly:admintoken';
+
 const authHeaders = () => ({
   'Content-Type': 'application/json',
-  Authorization: `Bearer ${sessionStorage.getItem('quadly:admintoken') || ''}`,
+  Authorization: `Bearer ${localStorage.getItem(ADMIN_TOKEN_KEY) || ''}`,
 });
 
 export default function AdminApp() {
   const [token, setToken] = useState(() => {
     try {
-      return sessionStorage.getItem('quadly:admintoken');
+      return localStorage.getItem(ADMIN_TOKEN_KEY);
     } catch {
       return null;
     }
   });
-  const [login, setLogin] = useState({ email: '', password: '' });
+  const [password, setPassword] = useState('');
   const [loginErr, setLoginErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
@@ -42,11 +46,14 @@ export default function AdminApp() {
   const [roster, setRoster] = useState(null);
   const [careers, setCareers] = useState(null);
   const [mail, setMail] = useState(null);
+  const [ideas, setIdeas] = useState(null);
 
   // Careers create form
   const [job, setJob] = useState({ title: '', team: '', type: 'Full-time', location: '', description: '' });
   // Mail compose
   const [compose, setCompose] = useState({ to: '', subject: '', body: '' });
+  // Idea board compose (admin's own storage)
+  const [ideaForm, setIdeaForm] = useState({ title: '', body: '' });
   // Official college items (Home "Your college this week")
   const [official, setOfficial] = useState(null);
   const [noticeItem, setNoticeItem] = useState({ title: '', body: '', link: '', college: 'all', startsAt: '', endsAt: '' });
@@ -59,11 +66,12 @@ export default function AdminApp() {
       if (which === 'roster') setRoster(res);
       if (which === 'careers') setCareers(res);
       if (which === 'mail') setMail(res);
+      if (which === 'ideas') setIdeas(res);
       if (which === 'official-items') setOfficial(res);
       setNotice('');
     } catch (err) {
       if (err.message.includes('403')) {
-        sessionStorage.removeItem('quadly:admintoken');
+        localStorage.removeItem(ADMIN_TOKEN_KEY);
         setToken(null);
       }
       setNotice('Could not load ' + which + ' — ' + err.message);
@@ -79,9 +87,9 @@ export default function AdminApp() {
     setBusy(true);
     setLoginErr('');
     try {
-      const res = await apiFetch('/admin/login', { method: 'POST', body: JSON.stringify(login) });
+      const res = await apiFetch('/admin/login', { method: 'POST', body: JSON.stringify({ password }) });
       try {
-        sessionStorage.setItem('quadly:admintoken', res.token);
+        localStorage.setItem(ADMIN_TOKEN_KEY, res.token);
       } catch {
         /* storage unavailable */
       }
@@ -92,8 +100,17 @@ export default function AdminApp() {
     setBusy(false);
   }
 
-  function logout() {
-    sessionStorage.removeItem('quadly:admintoken');
+  async function logout() {
+    try {
+      await apiFetch('/admin/logout', { method: 'POST', headers: authHeaders() });
+    } catch {
+      /* session may already be gone */
+    }
+    try {
+      localStorage.removeItem(ADMIN_TOKEN_KEY);
+    } catch {
+      /* ignore */
+    }
     setToken(null);
     setNotice('');
   }
@@ -107,6 +124,20 @@ export default function AdminApp() {
       setNotice('Error: ' + err.message);
     }
     await load(after);
+    setBusy(false);
+  }
+
+  async function saveIdea(e) {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      await apiFetch('/admin/ideas', { method: 'POST', headers: authHeaders(), body: JSON.stringify(ideaForm) });
+      setIdeaForm({ title: '', body: '' });
+      setNotice('Idea saved ✓');
+    } catch (err) {
+      setNotice('Error: ' + err.message);
+    }
+    await load('ideas');
     setBusy(false);
   }
 
@@ -136,28 +167,21 @@ export default function AdminApp() {
           </p>
           <h1 className="adm-title">Admin panel</h1>
           <p className="adm-sub">
-            Enter the admin credentials to open the application queue, onboarding profiles, ambassador roster, careers and the mail center.
+            One password opens the panel. You stay signed in on this browser
+            until you press Sign out.
           </p>
-          <input
-            className="adm-input"
-            type="email"
-            aria-label="Admin email"
-            placeholder="Admin email"
-            value={login.email}
-            onChange={(e) => setLogin({ ...login, email: e.target.value })}
-            autoComplete="username"
-          />
           <input
             className="adm-input"
             type="password"
             aria-label="Admin password"
             placeholder="Admin password"
-            value={login.password}
-            onChange={(e) => setLogin({ ...login, password: e.target.value })}
+            value={password}
+            autoFocus
+            onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
           />
           {loginErr && <p className="adm-error">{loginErr}</p>}
-          <button className="adm-btn" type="submit" disabled={busy || !login.email || !login.password}>
+          <button className="adm-btn" type="submit" disabled={busy || !password}>
             {busy ? 'Checking…' : 'Unlock panel'}
           </button>
         </form>
@@ -246,10 +270,66 @@ export default function AdminApp() {
                 <p className="adm-line">Target: {[p.target?.company, p.target?.role].filter(Boolean).join(' · ')}</p>
               ) : null}
               {p.github && <p className="adm-line">GitHub: @{p.github}</p>}
+              <div className="adm-actions">
+                <button
+                  className="adm-btn adm-btn--mini adm-btn--danger"
+                  disabled={busy}
+                  onClick={() => {
+                    if (window.confirm(`Delete the profile for ${p.name} (${p.email})? This removes the saved onboarding record.`)) {
+                      act('/admin/profiles/delete', { email: p.email }, 'profiles');
+                    }
+                  }}
+                >
+                  Delete
+                </button>
+              </div>
             </article>
           ))}
           {profiles && profiles.length === 0 && <p className="adm-empty">No onboarding profiles yet.</p>}
         </div>
+      )}
+
+      {tab === 'ideas' && (
+        <>
+          <form className="adm-compose" onSubmit={saveIdea}>
+            <input
+              className="adm-input"
+              placeholder="Idea title — what is it?"
+              value={ideaForm.title}
+              maxLength={120}
+              onChange={(e) => setIdeaForm({ ...ideaForm, title: e.target.value })}
+            />
+            <textarea
+              className="adm-input"
+              placeholder="The plan, the details, why it matters…"
+              rows={3}
+              maxLength={2000}
+              value={ideaForm.body}
+              onChange={(e) => setIdeaForm({ ...ideaForm, body: e.target.value })}
+            />
+            <button className="adm-btn" type="submit" disabled={busy || (!ideaForm.title.trim() && !ideaForm.body.trim())}>
+              {busy ? 'Saving…' : 'Save idea'}
+            </button>
+          </form>
+          <div className="adm-cards">
+            {(ideas || []).map((it) => (
+              <article className="adm-card" key={it.id}>
+                <div className="adm-card-head">
+                  <strong>{it.title}</strong>
+                  <span className="adm-pill">{new Date(it.at).toLocaleDateString()}</span>
+                </div>
+                {it.author && <p className="adm-line">By {it.author}</p>}
+                {it.body && <p className="adm-quote">{it.body}</p>}
+                <div className="adm-actions">
+                  <button className="adm-btn adm-btn--mini adm-btn--danger" disabled={busy} onClick={() => act('/admin/ideas/' + it.id + '/delete', {}, 'ideas')}>
+                    Delete
+                  </button>
+                </div>
+              </article>
+            ))}
+            {ideas && ideas.length === 0 && <p className="adm-empty">No ideas stored yet — write the first one above.</p>}
+          </div>
+        </>
       )}
 
       {tab === 'roster' && (
@@ -337,10 +417,7 @@ export default function AdminApp() {
             <input className="adm-input" placeholder="Title" value={noticeItem.title} onChange={(e) => setNoticeItem({ ...noticeItem, title: e.target.value })} required />
             <textarea className="adm-input adm-textarea" placeholder="Short text (what happened / what to do)" value={noticeItem.body} onChange={(e) => setNoticeItem({ ...noticeItem, body: e.target.value })} required />
             <input className="adm-input" placeholder="Link (optional, https)" value={noticeItem.link} onChange={(e) => setNoticeItem({ ...noticeItem, link: e.target.value })} />
-            <div className="adm-grid2">
-              <input className="adm-input" placeholder="College (blank = all colleges)" value={noticeItem.college === 'all' ? '' : noticeItem.college} onChange={(e) => setNoticeItem({ ...noticeItem, college: e.target.value || 'all' })} />
-              <input className="adm-input" placeholder="Link again — ignore" hidden />
-            </div>
+            <input className="adm-input" placeholder="College (blank = all colleges)" value={noticeItem.college === 'all' ? '' : noticeItem.college} onChange={(e) => setNoticeItem({ ...noticeItem, college: e.target.value || 'all' })} />
             <div className="adm-grid2">
               <label className="adm-line">Starts
                 <input className="adm-input" type="datetime-local" value={noticeItem.startsAt} onChange={(e) => setNoticeItem({ ...noticeItem, startsAt: e.target.value })} required />

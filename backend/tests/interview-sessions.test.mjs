@@ -43,9 +43,13 @@ test('interview sessions: create is resume-aware, turns adapt, end produces a tr
   const t1 = await api(`/interviews/session/${id}/turn`, { method: 'POST', token: tok, body: { text: 'Yes I can hear you clearly, English please.' } });
   assert.equal(t1.status, 200);
   const t2 = await api(`/interviews/session/${id}/turn`, { method: 'POST', token: tok, body: { text: 'I built a placement tracker with Node.js and Express, scored by fifty students weekly.' } });
-  assert.ok(t2.json.turn.text.includes('introduce yourself'), 'the introduction question comes first');
+  assert.ok(t2.json.turn.text.toLowerCase().includes('introduce yourself'), 'the selection round opens with the introduction');
   const t3 = await api(`/interviews/session/${id}/turn`, { method: 'POST', token: tok, body: { text: 'I handled the Express API layer, the MongoDB schemas, and cut the dashboard load time by forty percent.' } });
-  assert.ok(t3.json.turn.text.includes('Node.js'), 'the resume deep-dive quotes the skill the candidate actually used');
+  assert.equal(t3.json.turn.stage, 'selection', 'the selection round continues with the company-fit question');
+  const t4 = await api(`/interviews/session/${id}/turn`, { method: 'POST', token: tok, body: { text: 'Because I will work harder than anyone you interview this week, and I can prove it.' } });
+  assert.equal(t4.json.turn.stage, 'selection', 'the selection round asks its third question');
+  const t5 = await api(`/interviews/session/${id}/turn`, { method: 'POST', token: tok, body: { text: 'I ship working things, I document them, and I already know your stack from the drive notice.' } });
+  assert.ok(t5.json.turn.text.includes('Node.js'), 'the technical round quotes the skill the candidate actually used');
 
   const ended = await api(`/interviews/session/${id}/end`, { method: 'POST', token: tok });
   assert.equal(ended.status, 200);

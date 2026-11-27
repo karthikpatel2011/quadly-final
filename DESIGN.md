@@ -41,17 +41,31 @@ colors:
   chip-sky-b: "#9ed2f9"
   chip-pink-a: "#ffa4e6"
   chip-pink-b: "#e873c8"
+  landing-paper: "#fafaf9"
+  landing-paper-2: "#efefec"
+  landing-line-paper: "#e0e0db"
+  landing-ink: "#0b0b0c"
+  landing-muted: "#5a5a64"
+  hm-violet: "#7c49eb"
+  hm-violet-ink: "#c9b4f5"
+  hm-lime: "#c7e56e"
+  hm-lime-ink: "#17181c"
 typography:
   display:
     fontFamily: "Poppins, Inter, system-ui, sans-serif"
+  poster:
+    fontFamily: "Archivo Black, Poppins, system-ui, sans-serif"
   body:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: 16px
     lineHeight: 24px
+  mono:
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
 rounded:
   panel: 28px
   card: 20px
   pill: 999px
+  tight: 4px
 spacing:
   xs: 4px
   sm: 8px
@@ -64,7 +78,11 @@ spacing:
 
 ## Overview
 
-Quadly is a web app with a React front end and a Node/Express API; the landing page is a dark, high-contrast composition — black canvas, one vivid blue hero panel, colorful gradient "chips", white display type. Every normative value lives as a CSS custom property in `frontend/src/styles/tokens.css` (extracted from the reference design); this document records the intent behind those tokens and how they may be used.
+Quadly is a web app with a React front end and a Node/Express API; the landing page is a "paper & ink" composition — true-black and paper-white sections alternating down the page (that inversion is the contrast device), one blue accent (`primary`) reserved for interactive elements, and IBM Plex Mono for work artifacts: the employee badge, tickets, the ticker, the terminal. Poster headlines use Archivo Black (`--font-poster`); body stays Inter. Every normative value lives as a CSS custom property in `frontend/src/styles/tokens.css`; this document records the intent behind those tokens and how they may be used.
+
+The landing's inverted sections carry the `landing-*` tokens: `landing-paper`/`landing-paper-2` are the white grounds, `landing-ink` the type on them, `landing-line-paper` the hairlines, `landing-muted` the secondary text. On black sections the page/surface/border/text tokens apply as before. Green (`success`) stays status-only — it marks machine-verified checks inside artifacts.
+
+The dashboard Home carries its own accent set, `--hm-*` in `tokens.css`, extracted from the reference screen: violet (`#7c49eb`) drives interaction and progress, `hm-violet-soft` tints the drill ritual, each mission category wears its own hue tag (`learn` violet, `interview` lime, `network` pink, `ship` blue, `apply` amber), the streak burns `chip-amber-b`, verified results stay green, and the caught-up end is a violet gradient band. Light theme re-maps the tints under `[data-qd-theme='light']`.
 
 ## Colors
 
@@ -72,7 +90,7 @@ Components never hardcode hex values; they reference the custom properties in `t
 
 ## Typography
 
-Two scales: `display` (Poppins 500/600) for headlines, wordmarks, chips, and big numeric moments; `body` (Inter) for everything else. Fonts are self-hosted via @fontsource imports in `src/main.jsx` (Poppins 500/600, Inter 400–700) — no CDN webfont loading.
+Two landing scales on top of the shared body: `poster` (Archivo Black, weight 400 only) for the big section headlines, and `mono` (IBM Plex Mono) for work artifacts — tickets, badges, the ticker, the terminal, and small honesty notes. `display` (Poppins 500/600) stays for the dashboard and marketing pages, and `body` (Inter) for everything else. Fonts are self-hosted via @fontsource imports in `src/main.jsx` (Poppins 500/600, Inter 400–700, Archivo Black, IBM Plex Mono 400/500) — no CDN webfont loading.
 
 ## Layout
 
@@ -80,7 +98,7 @@ All spacing comes from the `spacing` scale on a 4px base grid. Content sits in a
 
 ## Shapes
 
-`rounded.panel` is for the hero panel, the giant CTA pill's field walls, and the tilted chips; `rounded.card` for cards, mock windows, and badges; `rounded.pill` for buttons, avatar circles, toggles, and progress fills.
+`rounded.tight` (4px) is the landing's rectilinear radius for artifacts, cards, terminals, and buttons. `rounded.panel` and `rounded.card` remain for the dashboard and in-product surfaces; `rounded.pill` for avatar circles, toggles, and progress fills.
 
 ## Do's and Don'ts
 

@@ -159,7 +159,8 @@ function readinessMapFor(profile, missions, streak, totalDone, doneToday) {
 
 // Map whatever onboarding stored onto the pfp set: "03".."40" (01-40 padded).
 // Auto-assign per student (email hash) so every student gets a real picture.
-function avatarFor(email, stored) {
+// Exported for sibling routes (squad.js shows member avatars on Home).
+export function avatarFor(email, stored) {
   const m = String(stored || '').match(/(\d{1,2})\s*$/);
   if (m) {
     const n = Math.min(40, Math.max(1, parseInt(m[1], 10)));
@@ -171,6 +172,63 @@ function avatarFor(email, stored) {
 
 // Exported for sibling routes (home.js) so the front page wraps the same
 // dashboard facts instead of recomputing them.
+export function planMetaFor(plan, done, date) {
+  const totalDays = plan.totalDays;
+  const endsAt = plan.days[plan.days.length - 1]?.date || plan.startedAt;
+  const todayRow = plan.days.find((d) => d.date === date);
+  // Day number follows the calendar: while today is inside the plan it is
+  // the matching row; after the plan ends it holds at the last day.
+  const dayNumber = todayRow ? todayRow.day : (date > endsAt ? totalDays : 1);
+  const weekNumber = Math.min(Math.ceil(dayNumber / 7), Math.ceil(totalDays / 7));
+  const weeksTotal = Math.ceil(totalDays / 7);
+
+  // The plan score is earned, in the backend, from verified work only:
+  // every plan task the student actually finished (the done-map is written
+  // by POST /missions with verified results) over every task the plan
+  // contains. It only moves when work is finished, so it only ever rises.
+  let planTasks = 0;
+  let doneTasks = 0;
+  let weekTotal = 0;
+  let weekDone = 0;
+  const weekStartDay = (weekNumber - 1) * 7 + 1;
+  const weekEndDay = Math.min(weekNumber * 7, totalDays);
+  for (const d of plan.days) {
+    const ids = d.tasks.map((t) => t.id);
+    const doneSet = new Set(done[d.date] || []);
+    const dDone = ids.filter((id) => doneSet.has(id)).length;
+    planTasks += ids.length;
+    doneTasks += dDone;
+    if (d.day >= weekStartDay && d.day <= weekEndDay) {
+      weekTotal += ids.length;
+      weekDone += dDone;
+    }
+  }
+  const weekDates = plan.days.filter((d) => d.day >= weekStartDay && d.day <= weekEndDay);
+  const weekFrom = weekDates[0]?.date || plan.startedAt;
+  const weekTo = weekDates[weekDates.length - 1]?.date || endsAt;
+
+  return {
+    startedAt: plan.startedAt,
+    endsAt,
+    totalDays,
+    dayNumber,
+    weekNumber,
+    weeksTotal,
+    theme: todayRow?.theme ?? plan.days[plan.days.length - 1]?.theme ?? '',
+    // 0–100, verified completions over the plan's full task pool.
+    score: planTasks > 0 ? Math.round((doneTasks / planTasks) * 100) : 0,
+    scoreDone: doneTasks,
+    scoreTotal: planTasks,
+    thisWeek: {
+      from: weekFrom,
+      to: weekTo,
+      done: weekDone,
+      total: weekTotal,
+      pct: weekTotal > 0 ? Math.round((weekDone / weekTotal) * 100) : 0,
+    },
+  };
+}
+
 export function buildPayload(email, session) {
   const profile = session.account.profile || {};
   const date = todayISO();
@@ -180,7 +238,8 @@ export function buildPayload(email, session) {
   // Plan-first: tasks come from the student's generated 90-day plan; legacy
   // hash-picked missions remain the fallback for accounts without one. Done
   // flags match by full task id (plan days can repeat categories).
-  const plan = session.account.onboarded ? ensurePlan(email, profile, session.account.createdAt?.slice(0, 10) || date) : null;
+  const hasHistory = Object.keys(state.done || {}).length > 0;
+  const plan = session.account.onboarded ? ensurePlan(email, profile, session.account.createdAt?.slice(0, 10) || date, hasHistory) : null;
   let missions;
   if (plan) {
     const day = plan.days.find((d) => d.date === date) || plan.days[0];
@@ -201,19 +260,11 @@ export function buildPayload(email, session) {
       done: doneToday.includes(m.id) || doneToday.includes(m.category),
     }));
   }
-  const dayRow = plan ? plan.days.find((d) => d.date === date) : null;
-  const planMeta = plan
-    ? {
-        startedAt: plan.startedAt,
-        totalDays: plan.totalDays,
-        dayNumber: dayRow?.day ?? 1,
-        weekNumber: dayRow?.week ?? 1,
-        theme: dayRow?.theme ?? '',
-      }
-    : null;
+  const planMeta = plan ? planMetaFor(plan, state.done || {}, date) : null;
   let totalDone = 0;
   for (const day of Object.keys(state.done || {})) totalDone += (state.done[day] || []).length;
-  const streaks = streakSummary(state.done || {}, istDayKey());
+  const frozenDays = Array.isArray(state.frozen) ? state.frozen.map(String) : [];
+  const streaks = streakSummary(state.done || {}, istDayKey(), frozenDays);
   const results = state.results || {};
   const todayResults = results[date] || {};
   return {
@@ -230,6 +281,7 @@ export function buildPayload(email, session) {
     selfRating: profile.selfRating || null,
     target: profile.target || { role: null, company: null },
     github: profile.github || null,
+    phone: profile.phone ?? null,
     avatar: avatarFor(email, profile.avatar),
     ambassador: profile.ambassador || null,
     plan: planMeta,
@@ -259,6 +311,30 @@ router.get('/', (req, res) => {
 
 // Toggle one of today's missions. The :id carries the date + category so a
 // stale client can never mark a mission from another day.
+// Some tickets only raise with real evidence. The spec lives with the task:
+// commit work wants the hash git log -1 prints — nobody can paste that
+// without actually running it.
+function proofSpecFor(task) {
+  const title = String(task?.title || '');
+  if (/commit/i.test(title)) {
+    return {
+      kind: 'hash',
+      pattern: /^[a-f0-9]{7,40}$/i,
+      label: 'Paste the hash from git log -1',
+      error: 'That does not look like a commit hash. Run git log -1 and paste the hash it prints (7+ characters).',
+    };
+  }
+  if (/git log/i.test(title)) {
+    return {
+      kind: 'hash',
+      pattern: /^[a-f0-9]{7,40}$/i,
+      label: 'Paste the latest hash you see',
+      error: 'Paste the hash git log prints — 7+ characters.',
+    };
+  }
+  return null;
+}
+
 router.post('/missions/:id', async (req, res) => {
   const session = requireUser(req, res);
   if (!session) return;
@@ -266,6 +342,13 @@ router.post('/missions/:id', async (req, res) => {
   if (date !== todayISO() || !category || slot === undefined) {
     return res.status(400).json({ error: 'That mission is not on today’s plan.' });
   }
+
+  // Proof gate: read-only plan lookup (never regenerate mid-toggle). The
+  // proof is required when RAISING; un-raising needs nothing.
+  const plan = getPlan(session.email);
+  const task = plan?.days.find((d) => d.date === date)?.tasks.find((t) => t.id === String(req.params.id));
+  const spec = task ? proofSpecFor(task) : null;
+  const proof = String(req.body?.proof ?? '').trim();
 
   // JSON persist happens without blocking the reply; in-memory stays the
   // source of truth for the running process (same pattern as auth.js).
@@ -275,6 +358,10 @@ router.post('/missions/:id', async (req, res) => {
   const list = dash.done[date];
   const key = String(req.params.id || ''); // full task id — unique per day even when categories repeat
   const has = list.includes(key) || list.includes(category);
+  const raising = !has;
+  if (raising && spec && !spec.pattern.test(proof)) {
+    return res.status(400).json({ error: spec.error });
+  }
   const next = has ? list.filter((c) => c !== key && c !== category) : [...list, key];
   if (next.length > 0) {
     dash.done[date] = next;
@@ -282,11 +369,84 @@ router.post('/missions/:id', async (req, res) => {
     delete dash.done[date]; // don't persist empty days
   }
 
+  // The proof rides with the raise and stays as the task's verified result.
+  if (spec && raising) {
+    dash.results = dash.results || {};
+    dash.results[date] = dash.results[date] || {};
+    dash.results[date][key] = spec.kind === 'hash' ? proof.toLowerCase() : proof;
+  } else if (spec && !raising && dash.results?.[date]) {
+    delete dash.results[date][key];
+  }
+
   const state = await readState();
-  state[session.email] = { done: dash.done, chat: dash.chat.slice(-CHAT_LIMIT), askCount: dash.askCount, results: dash.results, updatedAt: new Date().toISOString() };
+  state[session.email] = { done: dash.done, chat: dash.chat.slice(-CHAT_LIMIT), askCount: dash.askCount, results: dash.results, frozen: dash.frozen, puzzleDone: dash.puzzleDone, updatedAt: new Date().toISOString() };
   writeState(state).catch(() => {});
 
   res.json({ ok: true, ...buildPayload(session.email, session) });
+});
+
+// Mark the current real-world puzzle instance as completed for this student.
+// One completion per drop — the home card reads it back and shows the solved
+// state until the next Friday/Saturday refresh brings a new instance.
+router.post('/puzzle-done', async (req, res) => {
+  const session = requireUser(req, res);
+  if (!session) return;
+  const instance = String(req.body?.instance || '').trim().slice(0, 120);
+  if (!instance) {
+    return res.status(400).json({ error: 'Missing puzzle instance.' });
+  }
+  session.account.dashboard = session.account.dashboard || { done: {} };
+  const dash = session.account.dashboard;
+  dash.puzzleDone = { instanceId: instance, at: new Date().toISOString() };
+
+  const state = await readState();
+  state[session.email] = {
+    ...(state[session.email] || {}),
+    done: dash.done,
+    chat: dash.chat.slice(-CHAT_LIMIT),
+    askCount: dash.askCount,
+    results: dash.results,
+    frozen: dash.frozen,
+    puzzleDone: dash.puzzleDone,
+    updatedAt: new Date().toISOString(),
+  };
+  writeState(state).catch(() => {});
+  res.json({ ok: true });
+});
+
+// Manual streak freeze — declare today a rest day. Rules (all enforced here,
+// never trusted from the client): the day must not already count (a verified
+// task already keeps the run alive), one manual freeze per rolling 7 days,
+// and the frozen day bridges the run without spending the weekly auto-freeze
+// (lib/streaks.js consults dash.frozen).
+router.post('/freeze', async (req, res) => {
+  const session = requireUser(req, res);
+  if (!session) return;
+
+  session.account.dashboard = session.account.dashboard || { done: {}, chat: [] };
+  const dash = session.account.dashboard;
+  const today = istDayKey();
+  const frozen = Array.isArray(dash.frozen) ? dash.frozen.map(String) : [];
+
+  if (frozen.includes(today)) {
+    return res.status(409).json({ error: 'Today is already frozen.' });
+  }
+  const counted = Array.isArray(dash.done?.[today]) && dash.done[today].length > 0;
+  if (counted) {
+    return res.status(409).json({ error: 'Today already counts — a verified task keeps the streak alive on its own.' });
+  }
+  const weekMs = 7 * 86_400_000;
+  const tooRecent = frozen.some((d) => Math.abs(Date.parse(today) - Date.parse(d)) < weekMs);
+  if (tooRecent) {
+    return res.status(429).json({ error: 'One manual freeze every 7 days — it unlocks a week after your last one.' });
+  }
+
+  dash.frozen = [...frozen, today].slice(-90);
+  const state = await readState();
+  state[session.email] = { done: dash.done, chat: dash.chat.slice(-CHAT_LIMIT), askCount: dash.askCount, results: dash.results, frozen: dash.frozen, puzzleDone: dash.puzzleDone, updatedAt: new Date().toISOString() };
+  writeState(state).catch(() => {});
+
+  res.json({ ok: true, frozenToday: true });
 });
 
 /** Verified completion — the only written path to a done task. Activities
@@ -302,13 +462,18 @@ export function markTodayMission(session, category, resultText) {
   dash.done[date] = dash.done[date] || [];
 
   const plan = account.onboarded
-    ? ensurePlan(email, account.profile || {}, account.createdAt?.slice(0, 10) || date)
+    ? ensurePlan(email, account.profile || {}, account.createdAt?.slice(0, 10) || date, Object.keys(dash.done || {}).length > 0)
     : null;
   const day = plan ? (plan.days.find((d) => d.date === date) || plan.days[0]) : null;
   const doneToday = dash.done[date];
   let target = null;
   if (day) {
-    target = (day.tasks || []).find((t) => t.category === category && !doneToday.includes(t.id));
+    // The verified activity counts toward the day's matching task — and if
+    // the day carries none of that category (the designed ramp's day one
+    // has a single confidence task), it marks the day's open task instead.
+    target = (day.tasks || []).find((t) => t.category === category && !doneToday.includes(t.id))
+      ?? (day.tasks || []).find((t) => !doneToday.includes(t.id))
+      ?? null;
   }
   const id = target ? target.id : `${date}:${category}:0`;
   if (!doneToday.includes(id)) doneToday.push(id);
@@ -323,6 +488,8 @@ export function markTodayMission(session, category, resultText) {
       chat: (dash.chat || []).slice(-CHAT_LIMIT),
       askCount: dash.askCount,
       results: dash.results,
+      frozen: dash.frozen,
+      puzzleDone: dash.puzzleDone,
       updatedAt: new Date().toISOString(),
     };
     writeState(state).catch(() => {});
@@ -389,7 +556,7 @@ router.post('/ask', async (req, res) => {
   dash.chat = dash.chat.slice(-CHAT_LIMIT);
 
   const state = await readState();
-  state[session.email] = { done: dash.done, chat: dash.chat, askCount: dash.askCount, results: dash.results, updatedAt: new Date().toISOString() };
+  state[session.email] = { done: dash.done, chat: dash.chat, askCount: dash.askCount, results: dash.results, frozen: dash.frozen, puzzleDone: dash.puzzleDone, updatedAt: new Date().toISOString() };
   writeState(state).catch(() => {});
 
   res.json({ ok: true, reply, mode, chat: dash.chat, ...buildPayloadLite(session) });

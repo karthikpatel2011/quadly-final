@@ -199,7 +199,104 @@ router.delete('/account', (req, res) => {
     }
     return doc;
   });
+  // The newer stores, keyed by email too: interview sessions, the job
+  // record, and the syllabus skill tree (DPDP — nothing survives).
+  scrubFile('interview-sessions.json', dropKey);
+  scrubFile('job-onboarding.json', dropKey);
+  scrubFile('syllabus.json', (doc) => {
+    if (doc?.students && doc.students[email]) delete doc.students[email];
+    return doc;
+  });
 
+  res.json({ ok: true });
+});
+
+// Settings — change the account's email. Password-gated; the session survives
+// (tokens live inside the account object and move with it), and every
+// per-student row in every store follows the new key.
+router.put('/account/email', (req, res) => {
+  const header = req.get('authorization') || '';
+  const session = resolveSession(header.startsWith('Bearer ') ? header.slice(7) : '');
+  if (!session) return res.status(401).json({ error: 'Not signed in.' });
+
+  const password = String(req.body?.password || '');
+  const newEmail = String(req.body?.newEmail || '').trim().toLowerCase();
+  if (!EMAIL_RE.test(newEmail)) return res.status(400).json({ error: 'Enter a valid new email address.' });
+  if (newEmail === session.email) return res.status(400).json({ error: 'That is already your email.' });
+  if (accounts.has(newEmail)) return res.status(409).json({ error: 'That email is already registered.' });
+  if (!verifyPassword(session.account, password)) return res.status(403).json({ error: 'Wrong password.' });
+
+  const oldEmail = session.email;
+  const account = session.account;
+  accounts.delete(oldEmail);
+  accounts.set(newEmail, account);
+  persistAccounts();
+
+  const moveKey = (doc) => {
+    if (doc && typeof doc === 'object' && Object.prototype.hasOwnProperty.call(doc, oldEmail)) {
+      doc[newEmail] = doc[oldEmail];
+      delete doc[oldEmail];
+    }
+    return doc;
+  };
+  scrubFile('interview-attempts.json', moveKey);
+  scrubFile('opportunity-tracker.json', moveKey);
+  scrubFile('home-views.json', moveKey);
+  scrubFile('dashboard-state.json', moveKey);
+  scrubFile('plans.json', moveKey);
+  scrubFile('ai-profile.json', moveKey);
+  for (const file of PRACTICE_FILES) scrubFile(file, moveKey);
+  scrubFile('practice-ai-usage.json', (doc) => {
+    if (doc?.students && Object.prototype.hasOwnProperty.call(doc.students, oldEmail)) {
+      doc.students[newEmail] = doc.students[oldEmail];
+      delete doc.students[oldEmail];
+    }
+    return doc;
+  });
+  scrubFile('interview-sessions.json', moveKey);
+  scrubFile('job-onboarding.json', moveKey);
+  scrubFile('projects.json', (doc) => (Array.isArray(doc) ? doc.map((p) => (p.email === oldEmail ? { ...p, email: newEmail } : p)) : doc));
+  scrubFile('onboarding-profiles.json', (doc) => (Array.isArray(doc) ? doc.map((p) => (p.email === oldEmail ? { ...p, email: newEmail } : p)) : doc));
+  scrubFile('squads.json', (doc) => {
+    if (!doc || typeof doc !== 'object') return doc;
+    for (const id of Object.keys(doc)) {
+      const sq = doc[id];
+      if (!sq || !Array.isArray(sq.members)) continue;
+      sq.members = sq.members.map((m) => ((typeof m === 'string' ? m : m.studentId) === oldEmail
+        ? (typeof m === 'string' ? newEmail : { ...m, studentId: newEmail })
+        : m));
+      if (sq.ownerId === oldEmail) sq.ownerId = newEmail;
+    }
+    return doc;
+  });
+  scrubFile('syllabus.json', (doc) => {
+    if (doc?.students && Object.prototype.hasOwnProperty.call(doc.students, oldEmail)) {
+      doc.students[newEmail] = doc.students[oldEmail];
+      delete doc.students[oldEmail];
+    }
+    return doc;
+  });
+  dropStudentFromCache(oldEmail);
+
+  res.json({ ok: true, email: newEmail });
+});
+
+// Settings — change the password. Current password required; all existing
+// sessions stay valid (the tokens are untouched).
+router.put('/account/password', (req, res) => {
+  const header = req.get('authorization') || '';
+  const session = resolveSession(header.startsWith('Bearer ') ? header.slice(7) : '');
+  if (!session) return res.status(401).json({ error: 'Not signed in.' });
+
+  const currentPassword = String(req.body?.currentPassword || '');
+  const newPassword = String(req.body?.newPassword || '');
+  if (newPassword.length < 6) return res.status(400).json({ error: 'New password needs at least 6 characters.' });
+  if (!verifyPassword(session.account, currentPassword)) return res.status(403).json({ error: 'Wrong password.' });
+
+  const salt = randomBytes(16).toString('hex');
+  session.account.salt = salt;
+  session.account.passwordHash = hashPassword(newPassword, salt);
+  persistAccounts();
   res.json({ ok: true });
 });
 
@@ -212,6 +309,16 @@ export function markOnboarded(email, profile) {
   if (profile) account.profile = profile;
   persistAccounts();
   return true;
+}
+
+// A snapshot of the LIVE accounts map — verified task completions (the
+// done-map) mutate the in-memory account, not accounts.json, so sibling
+// routes that read student state (squads, streaks) must consult this first
+// and use the file only as fallback for users not seen since boot.
+export function liveAccountsSnapshot() {
+  const out = {};
+  for (const [email, account] of accounts) out[email] = account;
+  return out;
 }
 
 // Per-step onboarding save: merges validated fields onto the profile without

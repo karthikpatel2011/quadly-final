@@ -1,0 +1,1809 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 12,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "duplicate_audio_track",
+        "severity": "warning",
+        "message": "Audible clips overlap on Studio track 21: assets/bgm/track.wav at 0-30s and assets/bgm/track.wav at 28.5-56s. Both play at once whatever their track (the render mixes every audible clip; data-track-index only picks the Studio lane), and Studio draws them over each other in that lane.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "If both should sound (a whoosh into a hit), give one its own data-track-index; the mix does not change. If one is a leftover duplicate, remove it or move it so the windows do not overlap."
+      },
+      {
+        "code": "duplicate_audio_track",
+        "severity": "warning",
+        "message": "Audible clips overlap on Studio track 22: assets/sfx/click.mp3 at 26.1-26.47s and assets/sfx/riser.mp3 at 26-36.04s. Both play at once whatever their track (the render mixes every audible clip; data-track-index only picks the Studio lane), and Studio draws them over each other in that lane.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "If both should sound (a whoosh into a hit), give one its own data-track-index; the mix does not change. If one is a leftover duplicate, remove it or move it so the windows do not overlap."
+      },
+      {
+        "code": "duplicate_audio_track",
+        "severity": "warning",
+        "message": "Audible clips overlap on Studio track 22: assets/sfx/riser.mp3 at 26-36.04s and assets/sfx/pop.mp3 at 27.9-28.62s. Both play at once whatever their track (the render mixes every audible clip; data-track-index only picks the Studio lane), and Studio draws them over each other in that lane.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "If both should sound (a whoosh into a hit), give one its own data-track-index; the mix does not change. If one is a leftover duplicate, remove it or move it so the windows do not overlap."
+      },
+      {
+        "code": "duplicate_audio_track",
+        "severity": "warning",
+        "message": "Audible clips overlap on Studio track 22: assets/sfx/riser.mp3 at 26-36.04s and assets/sfx/impact.mp3 at 35.88-38s. Both play at once whatever their track (the render mixes every audible clip; data-track-index only picks the Studio lane), and Studio draws them over each other in that lane.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "If both should sound (a whoosh into a hit), give one its own data-track-index; the mix does not change. If one is a leftover duplicate, remove it or move it so the windows do not overlap."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#bd-scanline\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#bd-scanline",
+        "dataAttributes": {},
+        "sourceFile": "/home/zenith/Documents/quadly final/marketing/launch-teaser/compositions/badge.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#ch-caret\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#ch-caret",
+        "dataAttributes": {},
+        "sourceFile": "/home/zenith/Documents/quadly final/marketing/launch-teaser/compositions/chat.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.6s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#ec-sweep\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#ec-sweep",
+        "dataAttributes": {},
+        "sourceFile": "/home/zenith/Documents/quadly final/marketing/launch-teaser/compositions/endcard.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.4s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#nt-swap\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#nt-swap",
+        "dataAttributes": {},
+        "sourceFile": "/home/zenith/Documents/quadly final/marketing/launch-teaser/compositions/night.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#tw-caret\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#tw-caret",
+        "dataAttributes": {},
+        "sourceFile": "/home/zenith/Documents/quadly final/marketing/launch-teaser/compositions/town.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.3s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#tw-lit\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#tw-lit",
+        "dataAttributes": {},
+        "sourceFile": "/home/zenith/Documents/quadly final/marketing/launch-teaser/compositions/town.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.1s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#tw3-l1\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#tw3-l1",
+        "dataAttributes": {},
+        "sourceFile": "/home/zenith/Documents/quadly final/marketing/launch-teaser/compositions/twist.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.4s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#tw3-l2\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#tw3-l2",
+        "dataAttributes": {},
+        "sourceFile": "/home/zenith/Documents/quadly final/marketing/launch-teaser/compositions/twist.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 3.2s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      }
+    ],
+    "filesScanned": 11
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"s-typing1\" is 1.50s but its slot (data-duration) is 1.55s — the slot is shortened to the media length when rendered. Set data-duration to ~1.50s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "56",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"s-typing2\" is 1.50s but its slot (data-duration) is 1.55s — the slot is shortened to the media length when rendered. Set data-duration to ~1.50s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "56",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 9.333,
+        "selector": "#bd-head > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 968.53,
+          "top": 241.92,
+          "right": 1169.32,
+          "bottom": 287.14,
+          "width": 200.79,
+          "height": 45.22
+        },
+        "containerSelector": "#bd-stamp",
+        "text": "EST. 2019",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/badge.html",
+        "bbox": {
+          "x": 968.53,
+          "y": 241.92,
+          "width": 200.79,
+          "height": 45.22
+        },
+        "firstSeen": 8.447,
+        "lastSeen": 13.14,
+        "occurrences": 17,
+        "heldMs": 4693.000000000002,
+        "times": [
+          8.447,
+          8.76,
+          9.073,
+          9.333,
+          9.385,
+          9.698,
+          10.011,
+          10.324,
+          10.637,
+          10.95,
+          11.263,
+          11.575,
+          11.888,
+          12.201,
+          12.514,
+          12.827,
+          13.14
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 22.525,
+        "selector": "#em-card > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 632.6,
+          "top": 241.72,
+          "right": 1281.46,
+          "bottom": 300.31,
+          "width": 648.86,
+          "height": 58.59
+        },
+        "containerSelector": "#em-stamp",
+        "text": "FROM Meera Kulkarni <ops@setufreight.example>",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/email.html",
+        "bbox": {
+          "x": 632.6,
+          "y": 241.72,
+          "width": 648.86,
+          "height": 58.59
+        },
+        "firstSeen": 22.525,
+        "lastSeen": 24.715,
+        "occurrences": 8,
+        "heldMs": 2190.0000000000014,
+        "times": [
+          22.525,
+          22.838,
+          23.151,
+          23.464,
+          23.777,
+          24.089,
+          24.402,
+          24.715
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 34.222,
+        "selector": "#tw3-back > div:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 932.97,
+          "top": 630.02,
+          "right": 987.03,
+          "bottom": 771.32,
+          "width": 54.06,
+          "height": 141.3
+        },
+        "containerSelector": "div.sim",
+        "text": "?",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/twist.html",
+        "bbox": {
+          "x": 932.97,
+          "y": 630.02,
+          "width": 54.06,
+          "height": 141.3
+        },
+        "firstSeen": 31.911,
+        "lastSeen": 36.916,
+        "occurrences": 18,
+        "heldMs": 5004.999999999995,
+        "times": [
+          31.911,
+          32.223,
+          32.536,
+          32.849,
+          33.162,
+          33.475,
+          33.788,
+          34.101,
+          34.222,
+          34.413,
+          34.726,
+          35.039,
+          35.352,
+          35.665,
+          35.978,
+          36.291,
+          36.603,
+          36.916
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 3.111,
+        "selector": "#tw-sub",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1488.65,
+          "top": -185.92,
+          "right": 1785.23,
+          "bottom": -149.36,
+          "width": 296.58,
+          "height": 36.56
+        },
+        "containerSelector": "#root",
+        "text": "FILED 11:59 PM",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 185.92
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/town.html",
+        "bbox": {
+          "x": 1488.65,
+          "y": -185.92,
+          "width": 296.58,
+          "height": 36.56
+        },
+        "firstSeen": 3.111,
+        "lastSeen": 3.111,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.111
+        ]
+      }
+    ],
+    "duration": 56,
+    "samples": [
+      3.111,
+      9.333,
+      15.556,
+      21.778,
+      28,
+      34.222,
+      40.444,
+      46.667,
+      52.889
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.78:1; WCAG AA requires 3:1.",
+        "text": "09:02",
+        "fg": "rgb(86,88,94)",
+        "bg": "rgb(10,10,11)",
+        "ratio": 2.78,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(91,93,98)",
+        "large": true,
+        "selector": "#ch-time",
+        "dataAttributes": {},
+        "sourceFile": "compositions/chat.html",
+        "bbox": {
+          "x": 1333,
+          "y": 279,
+          "width": 72,
+          "height": 31
+        },
+        "time": 15.556,
+        "times": [
+          15.556
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.74:1; WCAG AA requires 4.5:1.",
+        "text": "EMPLOYEE ID",
+        "fg": "rgb(85,87,93)",
+        "bg": "rgb(10,10,11)",
+        "ratio": 2.74,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,121,125)",
+        "large": false,
+        "selector": "div > div:nth-of-type(7) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/board.html",
+        "bbox": {
+          "x": 373.2782287597656,
+          "y": 388.2590026855469,
+          "width": 162.13046264648438,
+          "height": 20.26629638671875
+        },
+        "time": 28,
+        "times": [
+          28
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.71:1; WCAG AA requires 4.5:1.",
+        "text": "MANAGER",
+        "fg": "rgb(85,87,93)",
+        "bg": "rgb(12,12,14)",
+        "ratio": 2.71,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(120,122,127)",
+        "large": false,
+        "selector": "div > div:nth-of-type(7) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/board.html",
+        "bbox": {
+          "x": 1366.816162109375,
+          "y": 337.62548828125,
+          "width": 117.57666015625,
+          "height": 14.69708251953125
+        },
+        "time": 28,
+        "times": [
+          28
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.61:1; WCAG AA requires 4.5:1.",
+        "text": "2 MIN · UNLOCKS THE TICKET",
+        "fg": "rgb(86,88,94)",
+        "bg": "rgb(18,19,21)",
+        "ratio": 2.61,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(123,125,129)",
+        "large": false,
+        "selector": "#pr-lmin",
+        "dataAttributes": {},
+        "sourceFile": "compositions/product.html",
+        "bbox": {
+          "x": 1079.05810546875,
+          "y": 426.5212707519531,
+          "width": 418.5791015625,
+          "height": 27.234893798828125
+        },
+        "time": 40.444,
+        "times": [
+          40.444
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.87:1; WCAG AA requires 4.5:1.",
+        "text": "NO COMPANY. NO OFFER LETTER. ALL THE WORK.",
+        "fg": "rgb(86,88,94)",
+        "bg": "rgb(5,5,5)",
+        "ratio": 2.87,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(117,119,124)",
+        "large": false,
+        "selector": "#ec-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/endcard.html",
+        "bbox": {
+          "x": 0,
+          "y": 924,
+          "width": 1920,
+          "height": 30
+        },
+        "time": 52.889,
+        "times": [
+          52.889
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      3.111,
+      15.556,
+      28,
+      40.444,
+      52.889
+    ],
+    "checked": 28,
+    "passed": 23
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 16,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"FILED 11:59 PM\" (4 words) is on screen 0.10 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "FILED 11:59 PM",
+        "selector": "#tw-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/town.html",
+        "bbox": {
+          "x": 1501.5,
+          "y": 255.19,
+          "width": 303.79999999999995,
+          "height": 37.44999999999999
+        },
+        "time": 5.305,
+        "words": 4,
+        "seconds": 0.102,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.375,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 5.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"ISSUED\" at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ISSUED",
+        "selector": "#bd-fields > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/badge.html",
+        "bbox": {
+          "x": 941.78,
+          "y": 0,
+          "width": 101.48,
+          "height": 14.66
+        },
+        "time": 5.5,
+        "times": [
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.75,
+          7.25
+        ],
+        "fontPx": 21,
+        "floorPx": 28,
+        "seconds": 8,
+        "elements": [
+          {
+            "selector": "#bd-fields > div:nth-of-type(3)",
+            "text": "ISSUED",
+            "fontPx": 21,
+            "time": 5.5,
+            "seconds": 8
+          },
+          {
+            "selector": "#bd-role-lbl",
+            "text": "NAME",
+            "fontPx": 21,
+            "time": 5.5,
+            "seconds": 7.875
+          },
+          {
+            "selector": "#bd-fields > div:nth-of-type(1)",
+            "text": "EMPLOYEE",
+            "fontPx": 21,
+            "time": 5.75,
+            "seconds": 7.75
+          },
+          {
+            "selector": "#bd-role",
+            "text": "CUSTOMER OPERATIONS",
+            "fontPx": 26,
+            "time": 5.5,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#bd-team",
+            "text": "PLATFORM TEAM",
+            "fontPx": 26,
+            "time": 5.5,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.cap2",
+            "text": "VERIFY: PHOTO — MATCH",
+            "fontPx": 26,
+            "time": 7.25,
+            "seconds": 3.125
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"MANAGER · SETU FREIGHT\" at 23 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "MANAGER · SETU FREIGHT",
+        "selector": "#ch-role",
+        "dataAttributes": {},
+        "sourceFile": "compositions/chat.html",
+        "bbox": {
+          "x": 833.87,
+          "y": 308,
+          "width": 374.45,
+          "height": 30
+        },
+        "time": 13.5,
+        "times": [
+          13.5,
+          13.5,
+          16.125
+        ],
+        "fontPx": 23,
+        "floorPx": 28,
+        "seconds": 4,
+        "elements": [
+          {
+            "selector": "#ch-role",
+            "text": "MANAGER · SETU FREIGHT",
+            "fontPx": 23,
+            "time": 13.5,
+            "seconds": 4
+          },
+          {
+            "selector": "#ch-time",
+            "text": "09:02",
+            "fontPx": 24,
+            "time": 13.5,
+            "seconds": 4
+          },
+          {
+            "selector": "#ch-tag",
+            "text": "DIRECT REPORT: YOU",
+            "fontPx": 24,
+            "time": 16.125,
+            "seconds": 1.375
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Welcome to Setu Freight. First ticket is small on purpose...\" (22 words) is on screen 3.27 s (±0.01 s), under its 5.32 s floor: hold it about 0.5 s + 0.3 s a word (7.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Welcome to Setu Freight. First ticket is small on purpose — I want to see how you work, not how much you know.",
+        "selector": "#ch-bubble",
+        "dataAttributes": {},
+        "sourceFile": "compositions/chat.html",
+        "bbox": {
+          "x": 550,
+          "y": 407,
+          "width": 98.84000000000003,
+          "height": 130
+        },
+        "time": 14.141,
+        "words": 22,
+        "seconds": 3.266,
+        "floorSeconds": 5.325,
+        "measured": [
+          {
+            "time": 13.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.25,
+            "opacity": 1,
+            "heightPx": 130
+          },
+          {
+            "time": 14.375,
+            "opacity": 1,
+            "heightPx": 130
+          },
+          {
+            "time": 14.5,
+            "opacity": 1,
+            "heightPx": 130
+          },
+          {
+            "time": 14.625,
+            "opacity": 1,
+            "heightPx": 130
+          },
+          {
+            "time": 17,
+            "opacity": 1,
+            "heightPx": 130
+          },
+          {
+            "time": 17.125,
+            "opacity": 1,
+            "heightPx": 130
+          },
+          {
+            "time": 17.25,
+            "opacity": 1,
+            "heightPx": 130
+          },
+          {
+            "time": 17.375,
+            "opacity": 1,
+            "heightPx": 130
+          },
+          {
+            "time": 17.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Everyone reports to someone.\" (4 words) is on screen 1.07 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Everyone reports to someone.",
+        "selector": "#ch-caption",
+        "dataAttributes": {},
+        "sourceFile": "compositions/chat.html",
+        "bbox": {
+          "x": 470,
+          "y": 832,
+          "width": 785.78,
+          "height": 73
+        },
+        "time": 16.336,
+        "words": 4,
+        "seconds": 1.07,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 16,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.375,
+            "opacity": 0.8,
+            "heightPx": 73
+          },
+          {
+            "time": 16.5,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 16.625,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 16.75,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 17,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 17.125,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 17.25,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 17.375,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 17.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"P1 · TODAY\" at 24 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "P1 · TODAY",
+        "selector": "#tk-chip-b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ticket.html",
+        "bbox": {
+          "x": 712.75,
+          "y": 238.68,
+          "width": 171.42,
+          "height": 30.75
+        },
+        "time": 18.875,
+        "times": [
+          17.75,
+          17.75,
+          17.75,
+          17.75,
+          18.875
+        ],
+        "fontPx": 23.81,
+        "floorPx": 28,
+        "seconds": 2.75,
+        "elements": [
+          {
+            "selector": "#tk-chip-b",
+            "text": "P1 · TODAY",
+            "fontPx": 23.81,
+            "time": 18.875,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#tk-chip",
+            "text": "P2 · QUEUED",
+            "fontPx": 24.01,
+            "time": 17.75,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#tk-status",
+            "text": "IN PROGRESS",
+            "fontPx": 24.01,
+            "time": 17.75,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#tk-meta",
+            "text": "PLATFORM TEAM · ASSIGNED: YOU ·",
+            "fontPx": 25.02,
+            "time": 17.75,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#tk-due-wrap",
+            "text": "DUE TODAY 17:00",
+            "fontPx": 25.02,
+            "time": 17.75,
+            "seconds": 3.875
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Hi — the warehouse says their tracking dashboard has been...\" (39 words) is on screen 3.20 s (±0.01 s), under its 9.15 s floor: hold it about 0.5 s + 0.3 s a word (12.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Hi — the warehouse says their tracking dashboard has been stale for about 3 hours and the shipment shows no scan events since morning. They're escalating to their COO. I need to send them something in the next 20 minutes .",
+        "selector": "#em-body",
+        "dataAttributes": {},
+        "sourceFile": "compositions/email.html",
+        "bbox": {
+          "x": 496.18,
+          "y": 223.43,
+          "width": 901.0999999999999,
+          "height": 197.11
+        },
+        "time": 21.602,
+        "words": 39,
+        "seconds": 3.203,
+        "floorSeconds": 9.15,
+        "measured": [
+          {
+            "time": 21.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.625,
+            "opacity": 1,
+            "heightPx": 197
+          },
+          {
+            "time": 21.75,
+            "opacity": 1,
+            "heightPx": 184
+          },
+          {
+            "time": 21.875,
+            "opacity": 1,
+            "heightPx": 199
+          },
+          {
+            "time": 22,
+            "opacity": 1,
+            "heightPx": 205
+          },
+          {
+            "time": 24.375,
+            "opacity": 1,
+            "heightPx": 205
+          },
+          {
+            "time": 24.5,
+            "opacity": 1,
+            "heightPx": 205
+          },
+          {
+            "time": 24.625,
+            "opacity": 1,
+            "heightPx": 205
+          },
+          {
+            "time": 24.75,
+            "opacity": 1,
+            "heightPx": 205
+          },
+          {
+            "time": 24.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.125,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"Meera Kulkarni <ops@setufreight.example>\" at 27 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Meera Kulkarni <ops@setufreight.example>",
+        "selector": "#em-card > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/email.html",
+        "bbox": {
+          "x": 643.21,
+          "y": 80.76,
+          "width": 648.9,
+          "height": 60.85
+        },
+        "time": 21.625,
+        "times": [
+          21.625,
+          21.625,
+          21.625,
+          21.625
+        ],
+        "fontPx": 27,
+        "floorPx": 28,
+        "seconds": 3.125,
+        "elements": [
+          {
+            "selector": "#em-card > div:nth-of-type(1)",
+            "text": "Meera Kulkarni <ops@setufreight.example>",
+            "fontPx": 27,
+            "time": 21.625,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#em-card > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "FROM",
+            "fontPx": 27,
+            "time": 21.625,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#em-card > div:nth-of-type(2)",
+            "text": "live tracking — URGENT",
+            "fontPx": 27,
+            "time": 21.625,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#em-card > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "SUBJECT",
+            "fontPx": 27,
+            "time": 21.625,
+            "seconds": 3.25
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"// SETU-114 — offset is five and a half hours, not whole\" (11 words) is on screen 2.70 s (±0.01 s), under its 2.85 s floor: hold it about 0.5 s + 0.3 s a word (3.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "// SETU-114 — offset is five and a half hours, not whole",
+        "selector": "#nt-ed > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/night.html",
+        "bbox": {
+          "x": 382.28,
+          "y": 350.99,
+          "width": 924.3500000000001,
+          "height": 36.68000000000001
+        },
+        "time": 24.867,
+        "words": 11,
+        "seconds": 2.703,
+        "floorSeconds": 2.85,
+        "measured": [
+          {
+            "time": 24.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.875,
+            "opacity": 0.53,
+            "heightPx": 37
+          },
+          {
+            "time": 25,
+            "opacity": 0.96,
+            "heightPx": 36
+          },
+          {
+            "time": 25.125,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 25.25,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 27.125,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 27.25,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 27.375,
+            "opacity": 0.99,
+            "heightPx": 38
+          },
+          {
+            "time": 27.5,
+            "opacity": 0.7,
+            "heightPx": 38
+          },
+          {
+            "time": 27.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.875,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 8 text elements stay under it for 0.5 s or more, the smallest \"fix/setu-114-scan-offset · saved 02:14\" at 24 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "fix/setu-114-scan-offset · saved 02:14",
+        "selector": "#nt-branch",
+        "dataAttributes": {},
+        "sourceFile": "compositions/night.html",
+        "bbox": {
+          "x": 905.82,
+          "y": 800.84,
+          "width": 631.9,
+          "height": 31.58
+        },
+        "time": 24.875,
+        "times": [
+          24.875,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "fontPx": 24.03,
+        "floorPx": 28,
+        "seconds": 2.75,
+        "elements": [
+          {
+            "selector": "#nt-branch",
+            "text": "fix/setu-114-scan-offset · saved 02:14",
+            "fontPx": 24.03,
+            "time": 24.875,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#nt-ed > div:nth-of-type(1)",
+            "text": "import { scanClock } from './shifts'",
+            "fontPx": 27.04,
+            "time": 25,
+            "seconds": 1
+          },
+          {
+            "selector": "#nt-ed > div:nth-of-type(3)",
+            "text": "// SETU-114 — offset is five and a half hours, not whole",
+            "fontPx": 27.04,
+            "time": 25,
+            "seconds": 1
+          },
+          {
+            "selector": "div.ln.del",
+            "text": "- const offset = estimateZone(tz)",
+            "fontPx": 27.04,
+            "time": 25,
+            "seconds": 1
+          },
+          {
+            "selector": "div.ln.add",
+            "text": "+ const offset = tz.offsetMinutes / 60",
+            "fontPx": 27.04,
+            "time": 25,
+            "seconds": 1
+          },
+          {
+            "selector": "#nt-ed > div:nth-of-type(7)",
+            "text": "describe('scan clock', () => {",
+            "fontPx": 27.04,
+            "time": 25,
+            "seconds": 1
+          },
+          {
+            "selector": "#nt-ed > div:nth-of-type(8)",
+            "text": "it('matches the warehouse scan', () => {",
+            "fontPx": 27.04,
+            "time": 25,
+            "seconds": 1
+          },
+          {
+            "selector": "#nt-fail",
+            "text": "✗ dashboard.spec — 1 failing",
+            "fontPx": 27.04,
+            "time": 25,
+            "seconds": 1
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"✓ dashboard.spec — 42 passed\" (4 words) is on screen 1.16 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "✓ dashboard.spec — 42 passed",
+        "selector": "#nt-pass",
+        "dataAttributes": {},
+        "sourceFile": "compositions/night.html",
+        "bbox": {
+          "x": 369.47,
+          "y": 691.28,
+          "width": 479.12,
+          "height": 37.49000000000001
+        },
+        "time": 26.406,
+        "words": 4,
+        "seconds": 1.164,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 26.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.375,
+            "opacity": 0.17,
+            "heightPx": 37
+          },
+          {
+            "time": 26.5,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 26.625,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 26.75,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 26.875,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 27.125,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 27.25,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 27.375,
+            "opacity": 0.99,
+            "heightPx": 38
+          },
+          {
+            "time": 27.5,
+            "opacity": 0.7,
+            "heightPx": 38
+          },
+          {
+            "time": 27.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.875,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"EMPLOYEE ID\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "EMPLOYEE ID",
+        "selector": "#br-th-badge > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/board.html",
+        "bbox": {
+          "x": 379.76,
+          "y": 385.48,
+          "width": 114.38,
+          "height": 18.74
+        },
+        "time": 27.875,
+        "times": [
+          27.875,
+          27.875,
+          28.125,
+          28.125,
+          28.25,
+          28.25,
+          28.5
+        ],
+        "fontPx": 14.05,
+        "floorPx": 28,
+        "seconds": 4,
+        "elements": [
+          {
+            "selector": "#br-th-badge > div:nth-of-type(2)",
+            "text": "EMPLOYEE ID",
+            "fontPx": 14.05,
+            "time": 27.875,
+            "seconds": 4
+          },
+          {
+            "selector": "#br-th-ticket > div:nth-of-type(2)",
+            "text": "ENGINEERING TICKET",
+            "fontPx": 14.36,
+            "time": 28.25,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#br-th-chat > div:nth-of-type(2)",
+            "text": "MANAGER",
+            "fontPx": 15.05,
+            "time": 28.125,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#br-th-email > div:nth-of-type(2)",
+            "text": "CUSTOMER EMAIL",
+            "fontPx": 15.12,
+            "time": 28.5,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#br-th-badge > div:nth-of-type(1)",
+            "text": "SF-0231",
+            "fontPx": 19.67,
+            "time": 27.875,
+            "seconds": 4
+          },
+          {
+            "selector": "#br-th-chat > div:nth-of-type(1)",
+            "text": "P. MENON",
+            "fontPx": 21.07,
+            "time": 28.125,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#br-card > div:nth-of-type(2)",
+            "text": "SETU FREIGHT",
+            "fontPx": 24,
+            "time": 28.25,
+            "seconds": 3.625
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"WORKPLACE\" at 11 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "WORKPLACE",
+        "selector": "div.sim",
+        "dataAttributes": {},
+        "sourceFile": "compositions/twist.html",
+        "bbox": {
+          "x": 943.63,
+          "y": 707,
+          "width": 162.37,
+          "height": 29
+        },
+        "time": 31.875,
+        "times": [
+          31.875,
+          31.875
+        ],
+        "fontPx": 10.9,
+        "floorPx": 28,
+        "seconds": 5.125,
+        "elements": [
+          {
+            "selector": "div.sim",
+            "text": "WORKPLACE",
+            "fontPx": 10.9,
+            "time": 31.875,
+            "seconds": 5.125
+          },
+          {
+            "selector": "#tw3-back > div:nth-of-type(2)",
+            "text": "SETU FREIGHT",
+            "fontPx": 11.89,
+            "time": 31.875,
+            "seconds": 5
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 18 text elements stay under it for 0.5 s or more, the smallest \"IMPACT\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "IMPACT",
+        "selector": "#pr-a1 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/product.html",
+        "bbox": {
+          "x": 429.84,
+          "y": 566.71,
+          "width": 90.02,
+          "height": 25.38
+        },
+        "time": 37.25,
+        "times": [
+          37.25,
+          37.25,
+          37.25,
+          37.25,
+          37.25,
+          37.25,
+          37.75,
+          38.25,
+          38.25,
+          39.25,
+          39.25,
+          40.625,
+          40.75,
+          41,
+          41.125,
+          41.25,
+          41.375,
+          45
+        ],
+        "fontPx": 19.74,
+        "floorPx": 28,
+        "seconds": 10.375,
+        "elements": [
+          {
+            "selector": "#pr-a1 > span:nth-of-type(1)",
+            "text": "IMPACT",
+            "fontPx": 19.74,
+            "time": 37.25,
+            "seconds": 10.375
+          },
+          {
+            "selector": "#pr-a2 > span:nth-of-type(1)",
+            "text": "OWNERSHIP",
+            "fontPx": 19.74,
+            "time": 37.25,
+            "seconds": 10.375
+          },
+          {
+            "selector": "#pr-a3 > span:nth-of-type(1)",
+            "text": "COMMUNICATION",
+            "fontPx": 19.74,
+            "time": 37.25,
+            "seconds": 10.375
+          },
+          {
+            "selector": "#pr-a4 > span:nth-of-type(1)",
+            "text": "PRIORITIZATION",
+            "fontPx": 19.74,
+            "time": 37.25,
+            "seconds": 10.375
+          },
+          {
+            "selector": "#pr-a5 > span:nth-of-type(1)",
+            "text": "AI COLLABORATION",
+            "fontPx": 19.74,
+            "time": 37.25,
+            "seconds": 10.375
+          },
+          {
+            "selector": "#pr-a6 > span:nth-of-type(1)",
+            "text": "TEAMWORK",
+            "fontPx": 19.74,
+            "time": 37.25,
+            "seconds": 10.375
+          },
+          {
+            "selector": "#pr-lk",
+            "text": "COMPANY ACADEMY",
+            "fontPx": 20.07,
+            "time": 39.25,
+            "seconds": 8.375
+          },
+          {
+            "selector": "#pr-tstatus",
+            "text": "IN PROGRESS",
+            "fontPx": 21.02,
+            "time": 38.25,
+            "seconds": 9.375
+          },
+          {
+            "selector": "#pr-lmin",
+            "text": "2 MIN · UNLOCKS THE TICKET",
+            "fontPx": 21.07,
+            "time": 39.25,
+            "seconds": 8.375
+          },
+          {
+            "selector": "#pr-verified",
+            "text": "SCORED BY CODE, NOT SELF-GRADED",
+            "fontPx": 21.83,
+            "time": 45,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#pr-week",
+            "text": "WEEK 1 · DAY 2",
+            "fontPx": 22,
+            "time": 37.75,
+            "seconds": 9.875
+          },
+          {
+            "selector": "#pr-a1 > span:nth-of-type(3)",
+            "text": "92",
+            "fontPx": 23.22,
+            "time": 40.625,
+            "seconds": 7
+          },
+          {
+            "selector": "#pr-a2 > span:nth-of-type(3)",
+            "text": "88",
+            "fontPx": 23.24,
+            "time": 40.75,
+            "seconds": 6.875
+          },
+          {
+            "selector": "#pr-a3 > span:nth-of-type(3)",
+            "text": "95",
+            "fontPx": 23.28,
+            "time": 41,
+            "seconds": 6.625
+          },
+          {
+            "selector": "#pr-a4 > span:nth-of-type(3)",
+            "text": "76",
+            "fontPx": 23.29,
+            "time": 41.125,
+            "seconds": 6.5
+          },
+          {
+            "selector": "#pr-a5 > span:nth-of-type(3)",
+            "text": "81",
+            "fontPx": 23.31,
+            "time": 41.25,
+            "seconds": 6.375
+          },
+          {
+            "selector": "#pr-a6 > span:nth-of-type(3)",
+            "text": "68",
+            "fontPx": 23.33,
+            "time": 41.375,
+            "seconds": 6.25
+          },
+          {
+            "selector": "#pr-tid",
+            "text": "SETU-114",
+            "fontPx": 26.02,
+            "time": 38.25,
+            "seconds": 9.375
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"NO COMPANY. NO OFFER LETTER. ALL THE WORK.\" renders at 23 px for 4.13 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "NO COMPANY. NO OFFER LETTER. ALL THE WORK.",
+        "selector": "#ec-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/endcard.html",
+        "bbox": {
+          "x": 563.94,
+          "y": 924,
+          "width": 792.12,
+          "height": 30
+        },
+        "time": 51.875,
+        "times": [
+          51.875
+        ],
+        "fontPx": 23,
+        "floorPx": 28,
+        "seconds": 4.125,
+        "elements": [
+          {
+            "selector": "#ec-sub",
+            "text": "NO COMPANY. NO OFFER LETTER. ALL THE WORK.",
+            "fontPx": 23,
+            "time": 51.875,
+            "seconds": 4.125
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 448
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

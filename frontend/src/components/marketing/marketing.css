@@ -1,0 +1,188 @@
+/* Marketing pages — Features, Squads, Contact. Landing rules (DESIGN.md):
+   black page, hairline surfaces, one primary action per view, Poppins display
+   over Inter body, chip gradients only as tilted feature chips and avatar
+   tiles. Nothing hardcoded — every value is a token from styles/tokens.css. */
+
+.mk-page {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--color-page);
+  color: var(--color-text);
+  padding: 36px var(--gutter) 96px;
+}
+
+.mk-topbar {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mk-logo { display: inline-flex; align-items: center; text-decoration: none; }
+.mk-logo img { height: 24px; width: auto; display: block; }
+
+.mk-back {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.mk-back:hover { color: var(--color-text); }
+
+.mk-wrap { max-width: var(--container); margin: 0 auto; }
+
+.mk-hero { max-width: 760px; margin: 72px 0 48px; }
+.mk-kicker {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.mk-title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 4.6vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.mk-sub {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.mk-hero__cta { margin-top: var(--space-xl); display: flex; gap: var(--space-md); flex-wrap: wrap; }
+
+/* Feature cards reuse the shared FeatureCard primitive; the art slot carries
+   the tilted gradient chip (an allowed chip-gradient use per DESIGN.md). */
+.mk-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+@media (min-width: 720px) { .mk-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1060px) { .mk-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.mk-cardhead { display: flex; align-items: center; gap: var(--space-md); }
+.mk-chip {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #0b0b0b;
+  transform: rotate(-4deg);
+}
+.mk-cardtag {
+  font-family: var(--qd-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Squads page — an illustrative board: member rows with a seven-day strip. */
+.mk-board {
+  margin-top: var(--space-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  padding: var(--space-lg);
+}
+.mk-board__title { margin: 0 0 var(--space-md); font-family: var(--font-display); font-weight: 500; font-size: 22px; }
+.mk-board__note { margin: var(--space-md) 0 0; font-size: 13px; color: var(--color-text-muted); }
+.mk-member {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+}
+.mk-member__face {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: #0b0b0b;
+}
+.mk-member__name { flex: 1; min-width: 0; font-size: 14.5px; }
+.mk-member__name small { display: block; color: var(--color-text-muted); font-size: 12px; }
+.mk-days { display: flex; gap: 6px; flex: none; }
+.mk-day { width: 16px; height: 16px; border-radius: 5px; background: var(--color-editor-panel); border: 1px solid var(--color-border); }
+.mk-day.is-done { border: 0; }
+.mk-day.is-today { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+
+/* Rules list (Squads) */
+.mk-rules { margin: var(--space-2xl) 0 0; display: grid; grid-template-columns: 1fr; gap: var(--space-md); }
+@media (min-width: 720px) { .mk-rules { grid-template-columns: 1fr 1fr; } }
+.mk-rule { padding: var(--space-lg); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+.mk-rule h3 { margin: 0 0 var(--space-sm); font-family: var(--font-display); font-weight: 500; font-size: 19px; }
+.mk-rule p { margin: 0; color: var(--color-text-muted); font-size: 15px; line-height: 1.6; }
+
+/* Contact */
+.mk-contact {
+  margin-top: var(--space-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+@media (min-width: 860px) { .mk-contact { padding: var(--space-2xl) var(--space-2xl); } }
+.mk-contact__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--color-border);
+}
+.mk-contact__row:first-of-type { border-top: 0; }
+.mk-contact__label { font-family: var(--font-display); font-weight: 500; font-size: 19px; }
+.mk-contact__desc { margin: 4px 0 0; color: var(--color-text-muted); font-size: 14.5px; line-height: 1.55; max-width: 52ch; }
+.mk-contact__cta { flex: none; }
+.mk-mail { font-family: var(--qd-mono); font-size: 15px; color: var(--color-text); }
+
+/* Blog — posts and their honest "being written" state. */
+.mk-blog { display: flex; flex-direction: column; gap: 14px; }
+.mk-blog__post {
+  border: 1px solid var(--qd-border, #1f1f22);
+  border-radius: var(--radius-panel, 20px);
+  background: var(--qd-surface, #0a0a0b);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.mk-blog__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.mk-blog__state {
+  font-family: var(--font-mono, var(--qd-mono));
+  font-size: 11px;
+  color: var(--qd-muted, #a1a1aa);
+  border: 1px solid var(--qd-border, #1f1f22);
+  border-radius: 999px;
+  padding: 4px 12px;
+}

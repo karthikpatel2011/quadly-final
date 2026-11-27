@@ -22,16 +22,16 @@ const gotoRoute = (path) => {
 const MODES = [
   {
     preset: 'technical',
-    title: 'Technical deep-dive',
-    sub: 'Architecture, edge cases, and live follow-up probing on your stack.',
-    badge: '~/system-design',
+    title: 'Technical round',
+    sub: 'Clear fundamentals, your actual projects, debugging — with live follow-ups.',
+    badge: '~/fundamentals',
     duration: '~15 min',
     featured: true,
   },
   {
     preset: 'hr',
-    title: 'Quick HR round',
-    sub: 'Story framing, ownership questions, and clear communication under pressure.',
+    title: 'HR round',
+    sub: 'Behavioral STAR, strengths, salary — the real conversation.',
     wave: true,
     duration: '~10 min',
   },
