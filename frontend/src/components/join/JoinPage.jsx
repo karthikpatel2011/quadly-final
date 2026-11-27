@@ -138,8 +138,8 @@ export default function JoinPage({ inviteCode = null }) {
           /* storage unavailable */
         }
         setStatus('done');
-        setMsg('Account created — welcome, ' + res.email + '. Now let\u2019s set you up.');
-        setTimeout(() => window.location.assign('/onboarding'), 900);
+        setMsg('Account created — welcome, ' + res.email + '. Opening your dashboard…');
+        setTimeout(() => window.location.assign('/app'), 900);
       } catch (err) {
         setStatus('error');
         setMsg(err.message);
@@ -181,8 +181,8 @@ export default function JoinPage({ inviteCode = null }) {
         setMsg('Welcome back, ' + res.email + '. Opening your dashboard…');
         setTimeout(() => window.location.assign('/app'), 700);
       } else {
-        setMsg('Welcome back \u2014 let\u2019s finish your setup.');
-        setTimeout(() => window.location.assign('/onboarding'), 900);
+        setMsg('Welcome back, ' + res.email + '. Opening your dashboard…');
+        setTimeout(() => window.location.assign('/app'), 700);
       }
     } catch (err) {
       setStatus('error');
@@ -214,7 +214,7 @@ export default function JoinPage({ inviteCode = null }) {
               </button>
             </div>
 
-            <h1 className="join-fade">{mode === 'signup' ? 'Get placement-ready' : 'Welcome back'}</h1>
+            <h1 className="join-fade">{mode === 'signup' ? 'Break into cybersecurity' : 'Welcome back'}</h1>
             <p className="join-sub join-fade">
               {mode === 'signup'
                 ? 'Create your account to start the free 90-day plan — daily tasks, squads and streaks included.'
@@ -279,7 +279,7 @@ export default function JoinPage({ inviteCode = null }) {
 
               {msg ? <p key={msg} className={`join-status join-status--${status}`} role="status">{msg}</p> : null}
               {status === 'done' && mode === 'signup' && (
-                <a className="join-next" href="/onboarding">
+                <a className="join-next" href="/app">
                   Continue to setup →
                 </a>
               )}

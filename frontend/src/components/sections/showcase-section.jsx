@@ -126,7 +126,7 @@ export default function ShowcaseSection() {
 
       <div className="showcase__endcard">
         <p className="showcase__brand"><Logo /></p>
-        <p className="showcase__tagline">Crack your placement season</p>
+        <p className="showcase__tagline">Break into cybersecurity</p>
         <Button variant="primary" size="md" href="/join">Join Waitlist</Button>
       </div>
     </section>

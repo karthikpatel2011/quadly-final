@@ -12,10 +12,10 @@ const CARDS = [
   {
     tone: 'c1',
     wide: true,
-    title: 'You join a real company',
+    title: 'You join a security team',
     description:
-      'Day one, you\u2019re hired at Setu Freight \u2014 an ID card, a company repo, and a manager who hands you real work, not reading.',
-    feats: ['ID card', 'company repo', 'your manager'],
+      'Day one, you\u2019re hired at a simulated security operations centre \u2014 an ID card, a ticket queue, and a manager who hands you real alerts, not reading.',
+    feats: ['ID card', 'live ticket queue', 'your manager'],
     art: 'hire',
   },
   {
@@ -23,7 +23,7 @@ const CARDS = [
     wide: false,
     title: '15 minutes of daily work',
     description:
-      'One ticket in the morning message. Finish it, raise it, keep the streak \u2014 and freeze it when life happens.',
+      'One ticket in the morning message \u2014 triage an alert, trace it, raise it with proof. Keep the streak; freeze it when life happens.',
     feats: ['daily ticket', 'streak', 'weekly freeze'],
     art: 'daily',
   },
@@ -32,8 +32,8 @@ const CARDS = [
     wide: false,
     title: 'Work with AI, taught properly',
     description:
-      'Give context, ask for a plan, never ship unchecked \u2014 the three rules, practiced inside technical and HR rounds.',
-    feats: ['3 AI rules', 'technical round', 'HR round'],
+      'Give context, ask for a plan, never ship unchecked \u2014 the three rules, practiced on real incidents and the automations you build to kill the busy work.',
+    feats: ['3 AI rules', 'incident drills', 'your automations'],
     art: 'ai',
   },
   {

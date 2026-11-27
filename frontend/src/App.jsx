@@ -7,7 +7,6 @@ import ShowcaseSection from './components/sections/showcase-section.jsx';
 import BackedCtaSection from './components/sections/backed-cta-section.jsx';
 import FooterSection from './components/sections/footer-section.jsx';
 import JoinPage from './components/join/JoinPage.jsx';
-import OnboardingFlow from './components/onboarding/OnboardingFlow.jsx';
 import Dashboard from './components/dashboard/Dashboard.jsx';
 import AdminApp from './components/admin/AdminApp.jsx';
 import LegalPage from './components/legal/LegalPage.jsx';
@@ -29,7 +28,7 @@ const SECTIONS = [
   ['footer', FooterSection],
 ];
 
-// Clean-path routing (no #hashtags): "/app", "/join", "/onboarding", "/admin",
+// Clean-path routing (no #hashtags): "/app", "/join", "/admin",
 // "/ambassadors", "/privacy", "/terms", "/careers". Anything else renders
 // the landing sections. Vite serves index.html for deep links in dev;
 // production hosts need the standard SPA fallback rewrite.
@@ -75,10 +74,6 @@ export default function App() {
 
   if (page === 'join') {
     return <JoinPage />;
-  }
-
-  if (page === 'onboarding') {
-    return <OnboardingFlow />;
   }
 
   // The student product: readiness map, daily missions, Circle-to-Ask.

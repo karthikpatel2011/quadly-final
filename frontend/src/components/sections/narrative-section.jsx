@@ -16,7 +16,7 @@ export default function NarrativeSection() {
         </div>
         <p className="narrative__label">Plans, Squads and Parent Reports</p>
         <h2 className="narrative__title">
-          Placement is
+          Cybersecurity is
           <br />
           a team sport
         </h2>
