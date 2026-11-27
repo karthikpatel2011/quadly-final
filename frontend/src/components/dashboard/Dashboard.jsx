@@ -2,62 +2,33 @@ import { useCallback, useEffect, useState } from 'react';
 import { apiFetch } from '../../lib/api.js';
 import { Icon } from './icons.jsx';
 import './dashboard.css';
-import './workspace.css';
 import Logo from '../Logo.jsx';
-import FeaturePage from './FeaturePage.jsx';
-import DrillPage from './practice/DrillPage.jsx';
-import IncidentRoom from './practice/IncidentRoom.jsx';
-import PostmortemPage from './practice/PostmortemPage.jsx';
-import RecordPage from './practice/RecordPage.jsx';
-import ProfilePage from './ProfilePage.jsx';
-import SettingsPage from './SettingsPage.jsx';
-import Home from './Home.jsx';
+import PlaceholderPage from './PlaceholderPage.jsx';
 
-/* Signed-in dashboard shell, in the bento system: a fixed 200px left rail
-   (transparent on the #050507 canvas, active item wrapped in the stark
-   white pill), a 72px header, and the workspace below. Unknown routes fall
-   back to Home. The 401 gate and the verified sign-out stay. */
+/* Signed-in dashboard shell, blank-slate edition: a fixed 200px left rail
+   with seven placeholder slots (the pivot enables them one at a time), the
+   theme + sign-out chrome in the rail's foot, and nothing else. Unknown
+   routes fall back to Placeholder 1. The 401 gate stays. */
 
 const THEME_KEY = 'quadly:theme';
 
-// The pivot rail: blank feature slots, enabled one at a time as they are
-// built. Home, Profile and Settings are the only live items.
 const NAV_ITEMS = [
-  { id: 'app', label: 'Home', icon: 'home' },
-  { id: 'feature-1', label: 'Feature 1', icon: 'work' },
-  { id: 'feature-2', label: 'Feature 2', icon: 'squad' },
-  { id: 'feature-3', label: 'Feature 3', icon: 'mics' },
-  { id: 'feature-4', label: 'Feature 4', icon: 'launch' },
-  { id: 'profile', label: 'Profile', icon: 'record' },
-  { id: 'settings', label: 'Settings', icon: 'lock' },
+  { id: 'placeholder-1', label: 'Placeholder 1', icon: 'home' },
+  { id: 'placeholder-2', label: 'Placeholder 2', icon: 'work' },
+  { id: 'placeholder-3', label: 'Placeholder 3', icon: 'squad' },
+  { id: 'placeholder-4', label: 'Placeholder 4', icon: 'mics' },
+  { id: 'placeholder-5', label: 'Placeholder 5', icon: 'launch' },
+  { id: 'placeholder-6', label: 'Placeholder 6', icon: 'record' },
+  { id: 'placeholder-7', label: 'Placeholder 7', icon: 'lock' },
 ];
 
-// Real routes that live under a group but don't need a rail entry. The
-// incident room, drill, postmortem, and record open from inside Workspace.
-const EXTRA_ROUTES = new Set([
-  'practice/incident', 'practice/postmortem', 'practice/record', 'practice/drill',
-]);
-
-const NAV_LABELS = Object.fromEntries([
-  ...NAV_ITEMS.flatMap((n) => [n, ...(n.children ?? [])]),
-  ...[...EXTRA_ROUTES].map((id) => ({ id, label: id.split('/').pop().replace(/^\w/, (c) => c.toUpperCase()) })),
-].map((n) => [n.id, n.label]));
+const NAV_LABELS = Object.fromEntries(NAV_ITEMS.map((n) => [n.id, n.label]));
 
 function routeFromLocation() {
   const path = window.location.pathname.replace(/\/+$/, '');
-  if (path === '' || path === '/app') return 'app';
   const sub = path.replace(/^\/app\/?/, '');
-  for (const n of NAV_ITEMS) {
-    if (n.id === sub || n.children?.some((c) => c.id === sub)) return sub;
-  }
-  if (EXTRA_ROUTES.has(sub)) return sub;
-  return 'app';
-}
-
-function navPath(id) {
-  if (id === 'app') return '/app';
-  if (id === 'interviews/mock') return '/app/interviews';
-  return `/app/${id}`;
+  const hit = NAV_ITEMS.find((n) => n.id === sub);
+  return hit ? hit.id : 'placeholder-1';
 }
 
 function authHeaders() {
@@ -92,12 +63,10 @@ export default function Dashboard() {
   const [payload, setPayload] = useState(null);
   const [theme, setTheme] = useState(() => lsGet(THEME_KEY, 'dark'));
   const [menuOpen, setMenuOpen] = useState(false); // mobile rail
-  const [acctOpen, setAcctOpen] = useState(false); // account menu
   const [route, setRoute] = useState(routeFromLocation);
 
   /* The dashboard request doubles as the auth gate: a 401 means the session
-     is gone and the join flow takes over. No cached fallback render — a
-     shell with no content has nothing honest to show offline. */
+     is gone and the join flow takes over. */
   const load = useCallback(() => {
     const ctrl = new AbortController();
     apiFetch('/dashboard', { headers: authHeaders(), signal: ctrl.signal })
@@ -127,7 +96,7 @@ export default function Dashboard() {
   }, [theme]);
 
   useEffect(() => {
-    document.title = route === 'app' ? 'Quadly — Home' : `Quadly — ${NAV_LABELS[route] ?? 'Quadly'}`;
+    document.title = `Quadly — ${NAV_LABELS[route] ?? 'Quadly'}`;
   }, [route]);
 
   useEffect(() => {
@@ -137,25 +106,19 @@ export default function Dashboard() {
   }, []);
 
   useEffect(() => {
-    if (!menuOpen && !acctOpen) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setMenuOpen(false);
-        setAcctOpen(false);
-      }
-    };
+    if (!menuOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [menuOpen, acctOpen]);
+  }, [menuOpen]);
 
   const navigate = (id) => {
-    const path = navPath(id);
+    const path = `/app/${id}`;
     if (window.location.pathname.replace(/\/+$/, '') !== path) {
       window.history.pushState({}, '', path);
     }
     setRoute(id);
     setMenuOpen(false);
-    setAcctOpen(false);
     window.scrollTo(0, 0);
   };
 
@@ -165,8 +128,6 @@ export default function Dashboard() {
     lsSet(THEME_KEY, next);
   };
 
-  // Settings changes the theme through this event so the whole shell applies
-  // it live (the toggle above stays for the top bar).
   useEffect(() => {
     const onTheme = (e) => {
       const next = e.detail === 'light' ? 'light' : 'dark';
@@ -192,7 +153,6 @@ export default function Dashboard() {
     window.location.assign('/join');
   };
 
-  const firstName = payload?.name ? payload.name.split(' ')[0] : payload?.email?.split('@')[0] || '';
   const avatarNum = (payload?.avatar || '').replace(/[^0-9]/g, '');
 
   if (phase === 'loading') {
@@ -207,12 +167,6 @@ export default function Dashboard() {
           </div>
         </aside>
         <div className="qd-main">
-          <header className="qd-head" aria-hidden="true">
-            <div className="qd-head__in">
-              <span className="qd-head__spacer" />
-              <span className="skeleton" style={{ width: 30, height: 30 }} />
-            </div>
-          </header>
           <main className="qd-home">
             <div className="skeleton qd-card" style={{ height: 160 }} />
           </main>
@@ -239,8 +193,6 @@ export default function Dashboard() {
     );
   }
 
-  const isOn = (n) => n.id === route || n.children?.some((c) => c.id === route);
-
   return (
     <div className="qd-app" data-qd-theme={theme}>
       <aside className={`qd-rail${menuOpen ? ' is-open' : ''}`}>
@@ -250,9 +202,9 @@ export default function Dashboard() {
             <button
               key={n.id}
               type="button"
-              className={`qd-rail__item${isOn(n) ? ' is-on' : ''}`}
-              aria-current={isOn(n) ? 'page' : undefined}
-              onClick={() => navigate(n.children ? n.children[0].id : n.id)}
+              className={`qd-rail__item${route === n.id ? ' is-on' : ''}`}
+              aria-current={route === n.id ? 'page' : undefined}
+              onClick={() => navigate(n.id)}
             >
               <Icon name={n.icon} size={18} />
               <span>{n.label}</span>
@@ -260,8 +212,7 @@ export default function Dashboard() {
           ))}
         </nav>
 
-        {/* The rail carries everything the old top bar did: theme, account,
-            sign-out — no top bar, the sidebar is the whole chrome. */}
+        {/* The rail foot carries the only live chrome left: theme + sign-out. */}
         <div className="qd-rail__foot">
           <button
             type="button"
@@ -276,30 +227,14 @@ export default function Dashboard() {
             <button
               type="button"
               className="qd-avatar qd-avatar--btn qd-rail__avatar"
-              aria-haspopup="menu"
-              aria-expanded={acctOpen}
-              aria-label="Account menu"
-              title="Account"
-              onClick={() => setAcctOpen((o) => !o)}
+              aria-label="Sign out"
+              title="Sign out"
+              onClick={logout}
             >
               {avatarNum
                 ? <img src={`/avatars/${avatarNum.padStart(2, '0')}.webp`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }} />
-                : firstName.charAt(0).toUpperCase()}
+                : '↩'}
             </button>
-            {acctOpen && (
-              <div className="qd-pop qd-rail__acctpop" role="menu">
-                <button type="button" role="menuitem" className="qd-pop__item" onClick={() => navigate('profile')}>
-                  Profile
-                </button>
-                <button type="button" role="menuitem" className="qd-pop__item" onClick={() => navigate('settings')}>
-                  Settings
-                </button>
-                <button type="button" role="menuitem" className="qd-pop__item" onClick={() => { toggleTheme(); setAcctOpen(false); }}>
-                  {theme === 'light' ? 'Dark theme' : 'Light theme'}
-                </button>
-                <button type="button" role="menuitem" className="qd-pop__item qd-pop__item--danger" onClick={logout}>Sign out</button>
-              </div>
-            )}
           </div>
         </div>
       </aside>
@@ -313,16 +248,7 @@ export default function Dashboard() {
       )}
 
       <div className="qd-main">
-        {/* Feature slots render blank until their build lands; the drill and
-            incident pages stay because Home's cards open them. */}
-        {route.startsWith('feature-') && <main className="qd-home"><FeaturePage label={NAV_LABELS[route]} /></main>}
-        {route === 'practice/drill' && <main className="qd-prhome"><DrillPage /></main>}
-        {route === 'practice/incident' && <main className="qd-prhome"><IncidentRoom /></main>}
-        {route === 'practice/postmortem' && <main className="qd-prhome"><PostmortemPage /></main>}
-        {route === 'practice/record' && <main className="qd-prhome"><RecordPage /></main>}
-        {route === 'profile' && <main className="qd-home"><ProfilePage /></main>}
-        {route === 'settings' && <main className="qd-home"><SettingsPage /></main>}
-        {route === 'app' && <Home />}
+        <main className="qd-home"><PlaceholderPage label={NAV_LABELS[route]} /></main>
       </div>
       <button
         type="button"
