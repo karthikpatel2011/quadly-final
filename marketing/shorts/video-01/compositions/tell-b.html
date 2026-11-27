@@ -1,0 +1,94 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tb-world { position: absolute; inset: 0; }
+    #tb-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #tb-rows {
+      position: absolute; left: 120px; right: 240px; top: 456px;
+      display: flex; flex-direction: column; gap: 26px;
+    }
+    .row {
+      display: flex; align-items: center; gap: 24px;
+      background: var(--surface); border: 1px solid var(--hair);
+      border-radius: 18px; padding: 27px 30px;
+    }
+    .row .rl {
+      width: 56px; height: 56px; border-radius: 999px; flex: none;
+      background: var(--elevated); color: var(--ink);
+      font-family: var(--font-body); font-weight: 800; font-size: 30px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .row .rd { font-family: var(--font-mono); font-weight: 500; font-size: 28px; color: #e8e8ee; white-space: nowrap; }
+    .row .rc {
+      margin-left: auto; font-family: var(--font-body); font-weight: 800;
+      font-size: 28px; letter-spacing: 0.14em; padding: 10px 20px; border-radius: 999px;
+    }
+    .row .rc.ok { background: rgba(34, 197, 94, 0.14); color: var(--success); }
+    .row .rc.no { background: rgba(248, 113, 113, 0.16); color: var(--danger); }
+    #tb-cap2 {
+      position: absolute; left: 40px; right: 40px; top: 872px; text-align: center;
+      font-family: var(--font-poster); font-size: 66px; line-height: 1.16; color: var(--ink);
+    }
+    #tb-cap2 .w { display: inline-block; }
+    #tb-cap2 .em { color: var(--danger); }
+  </style>
+  <div id="root" data-composition-id="tell-b" data-width="1080" data-height="1920">
+    <div id="tb-world" class="clip" data-start="0" data-duration="2.526">
+      <div id="tb-mark">QUADLY</div>
+      <div id="tb-rows">
+        <div class="row" id="tb-ra">
+          <div class="rl" data-layout-ignore>A</div>
+          <div class="rd">linkedin.com</div>
+          <div class="rc ok" id="rc-a">REAL</div>
+        </div>
+        <div class="row" id="tb-rc">
+          <div class="rl" data-layout-ignore>C</div>
+          <div class="rd">netflix.com</div>
+          <div class="rc ok" id="rc-c">REAL</div>
+        </div>
+        <div class="row" id="tb-rb">
+          <div class="rl" data-layout-ignore>B</div>
+          <div class="rd">google-support-team.xyz</div>
+          <div class="rc no" id="rc-b">FAKE</div>
+        </div>
+      </div>
+      <div id="tb-cap2" data-layout-allow-safe-zone>
+        <span class="w">LOGOS</span> <span class="w">COPY.</span><br />
+        <span class="w">DOMAINS</span> <span class="w em">DON'T.</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the domain strip: A and C land quick, B punches in last as the fake
+    tl.fromTo(
+      ["#tb-ra", "#tb-rc"],
+      { opacity: 0, y: 46, filter: "blur(10px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, stagger: 0.2, ease: "power3.out" },
+      0.15
+    );
+    tl.fromTo(
+      "#tb-rb",
+      { opacity: 0, y: 46, scale: 1.06, filter: "blur(10px)" },
+      { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" },
+      0.55
+    );
+    tl.fromTo(
+      ["#rc-a", "#rc-c", "#rc-b"],
+      { opacity: 0, scale: 0.5 },
+      { opacity: 1, scale: 1, duration: 0.24, stagger: 0.2, ease: "back.out(2)" },
+      0.3
+    );
+    tl.fromTo(
+      "#tb-cap2 .w",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09, ease: "power2.out" },
+      0.9
+    );
+    window.__timelines["tell-b"] = tl;
+  </script>
+</template>

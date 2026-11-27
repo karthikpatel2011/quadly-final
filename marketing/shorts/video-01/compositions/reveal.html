@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #rev-world { position: absolute; inset: 0; }
+    #rev-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted); z-index: 5;
+    }
+    #rev-tint {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(248, 113, 113, 0.22), rgba(248, 113, 113, 0) 62%);
+      opacity: 0;
+    }
+    #rev-card {
+      position: absolute; left: 170px; top: 400px; width: 660px;
+      background: var(--surface); border: 1px solid rgba(248, 113, 113, 0.5);
+      border-radius: 20px; padding: 20px 24px 22px; z-index: 1;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    #rev-card .mrow { display: flex; align-items: center; gap: 14px; }
+    #rev-card .mava {
+      width: 48px; height: 48px; border-radius: 10px; flex: none;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-body); font-weight: 800; font-size: 28px;
+      background: #ffffff; color: #4285f4;
+    }
+    #rev-card .mfrom { font-family: var(--font-mono); font-weight: 500; font-size: 28px; color: #d8d8de; white-space: nowrap; }
+    #rev-stamp {
+      position: absolute; left: 345px; top: 500px; z-index: 2;
+      font-family: var(--font-poster); font-size: 44px; letter-spacing: 0.06em;
+      color: var(--danger); border: 5px solid var(--danger); border-radius: 12px;
+      padding: 12px 28px; background: rgba(10, 8, 8, 0.6); white-space: nowrap;
+    }
+    #rev-mega {
+      position: absolute; left: 0; right: 0; top: 600px; text-align: center; z-index: 3;
+      font-family: var(--font-poster); font-size: 190px; line-height: 1; color: var(--ink);
+    }
+    #rev-mega .b { color: var(--danger); }
+    #rev-micro {
+      position: absolute; left: 0; right: 0; top: 850px; text-align: center; z-index: 4;
+      font-family: var(--font-body); font-weight: 500; font-size: 32px; color: var(--muted);
+    }
+    #rev-dip { position: absolute; inset: 0; background: #000000; opacity: 0.94; z-index: 9; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
+    <div id="rev-world" class="clip" data-start="0" data-duration="2.526">
+      <div id="rev-tint" data-layout-ignore></div>
+      <div id="rev-card">
+        <div class="mrow">
+          <div class="mava" data-layout-ignore>G</div>
+          <div class="mfrom">no-reply@google-support-team.xyz</div>
+        </div>
+      </div>
+      <div id="rev-stamp">PHISHING</div>
+      <div id="rev-mega">IT'S <span class="b">B.</span></div>
+      <div id="rev-micro">the domain gave it away</div>
+      <div id="rev-mark">QUADLY</div>
+      <div id="rev-dip" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the accused card sits behind, dimmed and marked
+    gsap.set("#rev-card", {
+      rotation: -3,
+      filter: "blur(5px) brightness(0.5)",
+      transformOrigin: "50% 50%",
+    });
+    // dip cut: the dark lifts off the answer
+    tl.fromTo("#rev-dip", { opacity: 0.94 }, { opacity: 0, duration: 0.16, ease: "power2.out" }, 0.02);
+    // red flood under the reveal
+    tl.fromTo("#rev-tint", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 0.2);
+    // the slam
+    tl.fromTo(
+      "#rev-mega",
+      { opacity: 0, scale: 1.7, filter: "blur(10px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.24, ease: "expo.out" },
+      0.14
+    );
+    tl.fromTo("#rev-mega", { x: -16 }, { x: 0, duration: 0.4, ease: "elastic.out(1, 0.5)" }, 0.34);
+    // the stamp slams straight across the card's edge
+    tl.fromTo(
+      "#rev-stamp",
+      { opacity: 0, scale: 2.4 },
+      { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)" },
+      0.44
+    );
+    tl.fromTo("#rev-micro", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.88);
+    window.__timelines["reveal"] = tl;
+  </script>
+</template>

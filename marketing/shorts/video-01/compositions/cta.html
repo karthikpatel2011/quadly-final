@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cta-world { position: absolute; inset: 0; }
+    #cta-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #cta-title {
+      position: absolute; left: 40px; right: 40px; top: 418px; text-align: center;
+      font-family: var(--font-poster); font-size: 60px; color: var(--ink);
+    }
+    #cta-title .w { display: inline-block; }
+    #cta-sub {
+      position: absolute; left: 40px; right: 40px; top: 540px; text-align: center;
+      font-family: var(--font-body); font-weight: 700; font-size: 44px; color: #e8e8ee;
+    }
+    #cta-bubbles {
+      position: absolute; left: 0; right: 0; top: 612px;
+      display: flex; justify-content: center; gap: 56px;
+    }
+    .bub {
+      width: 150px; height: 150px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--hair);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-poster); font-size: 64px; color: var(--ink);
+    }
+    #cta-follow {
+      position: absolute; left: 40px; right: 40px; top: 790px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 36px; color: var(--ink);
+    }
+    #cta-follow .acc { color: var(--accent); font-weight: 700; }
+    #cta-logorow { position: absolute; left: 0; right: 0; top: 848px; display: flex; justify-content: center; }
+    #cta-logo { width: 340px; height: 130px; object-fit: contain; }
+    #cta-handle {
+      position: absolute; left: 40px; right: 40px; top: 988px; text-align: center;
+      font-family: var(--font-mono); font-weight: 500; font-size: 30px; color: var(--muted);
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="cta-world" class="clip" data-start="0" data-duration="2.526">
+      <div id="cta-mark">QUADLY</div>
+      <div id="cta-title">
+        <span class="w">COMMENT</span> <span class="w">A,</span> <span class="w">B</span> <span class="w">OR</span> <span class="w">C</span>
+      </div>
+      <div id="cta-sub">DID YOU GET IT RIGHT?</div>
+      <div id="cta-bubbles">
+        <div class="bub" id="cta-bub1" data-layout-ignore>A</div>
+        <div class="bub" id="cta-bub2" data-layout-ignore>B</div>
+        <div class="bub" id="cta-bub3" data-layout-ignore>C</div>
+      </div>
+      <div id="cta-follow"><span class="acc">Follow</span> — tomorrow's puzzle is harder</div>
+      <div id="cta-logorow">
+        <img id="cta-logo" src="assets/quadly-logo.png" alt="Quadly" />
+      </div>
+      <div id="cta-handle" data-var-text="handle">@quadly</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // one bar long: everything lands inside the first second, then holds dead still
+    tl.fromTo(
+      "#cta-title .w",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07, ease: "power2.out" },
+      0.05
+    );
+    tl.fromTo("#cta-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.2);
+    gsap.set(["#cta-bub1", "#cta-bub2", "#cta-bub3"], { opacity: 0, scale: 0.4 });
+    tl.to("#cta-bub1", { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.3);
+    tl.to("#cta-bub2", { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.4);
+    tl.to("#cta-bub3", { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.5);
+    tl.fromTo("#cta-follow", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.62);
+    tl.fromTo(
+      "#cta-logo",
+      { opacity: 0, y: 34, filter: "blur(8px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" },
+      0.72
+    );
+    tl.fromTo("#cta-handle", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.82);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

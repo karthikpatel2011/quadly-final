@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ta-world { position: absolute; inset: 0; }
+    #ta-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #ta-title {
+      position: absolute; left: 40px; right: 40px; top: 330px; text-align: center;
+      font-family: var(--font-poster); font-size: 72px; color: var(--ink);
+    }
+    #ta-sender {
+      position: absolute; left: 40px; right: 40px; top: 442px; text-align: center;
+      font-family: var(--font-mono); font-weight: 600; font-size: 42px;
+      color: var(--ink); white-space: nowrap;
+    }
+    #ta-sender .fake { color: #e8e8ee; }
+    #ta-urlnote {
+      position: absolute; left: 0; right: 0; top: 528px; text-align: center;
+      font-family: var(--font-body); font-weight: 500; font-size: 30px; color: var(--muted);
+    }
+    #ta-urlrow { position: absolute; left: 0; right: 0; top: 586px; display: flex; justify-content: center; }
+    #ta-url {
+      background: var(--elevated); border: 1px solid var(--hair); border-radius: 16px;
+      padding: 24px 34px; font-family: var(--font-mono); font-weight: 500;
+      font-size: 30px; color: #e8e8ee; white-space: nowrap;
+    }
+    #ta-url .fake { color: var(--danger); font-weight: 600; }
+    #ta-chip2row { position: absolute; left: 0; right: 0; top: 676px; display: flex; justify-content: center; }
+    #ta-chip2 {
+      background: rgba(248, 113, 113, 0.14); border: 2px solid rgba(248, 113, 113, 0.5);
+      color: var(--danger); font-family: var(--font-body); font-weight: 800;
+      font-size: 34px; padding: 18px 32px; border-radius: 999px; letter-spacing: 0.06em;
+    }
+    #ta-cap1 {
+      position: absolute; left: 40px; right: 40px; top: 756px; text-align: center;
+      font-family: var(--font-poster); font-size: 60px; color: var(--ink);
+    }
+    #ta-cap1 .w { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="tell-a" data-width="1080" data-height="1920">
+    <div id="ta-world" class="clip" data-start="0" data-duration="2.526">
+      <div id="ta-mark">QUADLY</div>
+      <div id="ta-title">2-SECOND TELL</div>
+
+      <div id="ta-sender">
+        <span>google</span><span class="fake" id="fk1">-support-team</span><span class="fake" id="fk2">.xyz</span>
+      </div>
+      <div id="ta-urlnote">the button goes here:</div>
+      <div id="ta-urlrow">
+        <div id="ta-url">accounts-google-verify<span class="fake">.xyz</span>/signin</div>
+      </div>
+      <div id="ta-chip2row"><div id="ta-chip2">NOT GOOGLE.COM</div></div>
+      <div id="ta-cap1">
+        <span class="w">CHECK</span> <span class="w">THE</span> <span class="w">DOMAIN</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#ta-title",
+      { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" },
+      0.02
+    );
+    tl.fromTo(
+      "#ta-sender",
+      { opacity: 0, filter: "blur(12px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" },
+      0.08
+    );
+    tl.fromTo(
+      "#ta-cap1 .w",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power2.out" },
+      0.26
+    );
+    tl.fromTo("#ta-urlnote", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, 0.34);
+    tl.fromTo(
+      "#ta-url",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" },
+      0.42
+    );
+    // the fake suffix lights up
+    tl.fromTo("#fk1", { color: "#e8e8ee" }, { color: "#f87171", duration: 0.14, ease: "power2.out" }, 0.62);
+    tl.fromTo("#fk2", { color: "#e8e8ee" }, { color: "#f87171", duration: 0.14, ease: "power2.out" }, 0.72);
+    tl.fromTo(
+      "#ta-chip2",
+      { opacity: 0, scale: 0.6 },
+      { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" },
+      0.9
+    );
+    window.__timelines["tell-a"] = tl;
+  </script>
+</template>

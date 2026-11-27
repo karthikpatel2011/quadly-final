@@ -1,0 +1,94 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #wrong-world { position: absolute; inset: 0; }
+    #wrong-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #wrong-cards {
+      position: absolute; left: 170px; width: 660px; top: 470px;
+      display: flex; flex-direction: column; align-items: center; gap: 34px;
+    }
+    .mini {
+      width: 660px; background: var(--surface); border: 1px solid var(--hair);
+      border-radius: 20px; padding: 20px 24px 22px; position: relative;
+    }
+    .mini .mrow { display: flex; align-items: center; gap: 14px; }
+    .mini .mava {
+      width: 48px; height: 48px; border-radius: 10px; flex: none;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-body); font-weight: 800; color: #ffffff; font-size: 28px;
+    }
+    .mini .mfrom { font-family: var(--font-mono); font-weight: 500; font-size: 28px; color: #d8d8de; white-space: nowrap; }
+    .mini .msub {
+      margin-top: 10px; padding-left: 62px;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      color: var(--ink); white-space: nowrap;
+    }
+    #wrong-cap {
+      position: absolute; left: 60px; right: 60px; top: 556px; text-align: center;
+      font-family: var(--font-poster); font-size: 84px; line-height: 1.08; color: var(--ink);
+    }
+    #wrong-cap .w { display: inline-block; }
+    #wrong-cap .em { color: var(--danger); }
+    #wrong-line {
+      position: absolute; left: 280px; width: 520px; top: 846px; height: 12px;
+      border-radius: 6px; background: var(--danger); transform-origin: left center;
+    }
+  </style>
+  <div id="root" data-composition-id="wrong" data-width="1080" data-height="1920">
+    <div id="wrong-world" class="clip" data-start="0" data-duration="2.526">
+      <div id="wrong-mark">QUADLY</div>
+      <div id="wrong-cards" data-layout-allow-overlap>
+        <div class="mini" id="wrong-ca">
+          <div class="mrow">
+            <div class="mava" data-layout-ignore style="background: #0a66c2;">in</div>
+            <div class="mfrom">notifications@linkedin.com</div>
+          </div>
+          <div class="msub">1 new message from a recruiter</div>
+        </div>
+        <div class="mini" id="wrong-cb">
+          <div class="mrow">
+            <div class="mava" data-layout-ignore style="background: #ffffff; color: #4285f4;">G</div>
+            <div class="mfrom">google-support-team.xyz</div>
+          </div>
+          <div class="msub">Security alert: unusual sign-in</div>
+        </div>
+        <div class="mini" id="wrong-cc">
+          <div class="mrow">
+            <div class="mava" data-layout-ignore style="background: #e50914;">N</div>
+            <div class="mfrom">info@netflix.com</div>
+          </div>
+          <div class="msub">Your payment was processed</div>
+        </div>
+      </div>
+      <div id="wrong-cap" data-layout-allow-overlap>
+        <span class="w">MOST</span> <span class="w">PEOPLE</span><br />
+        <span class="w">PICK</span> <span class="w">THE</span><br />
+        <span class="w em">WRONG</span> <span class="w em">ONE.</span>
+      </div>
+      <div id="wrong-line"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the three cards drift behind the line, dimmed to a memory
+    gsap.set(["#wrong-ca", "#wrong-cb", "#wrong-cc"], {
+      rotation: (i) => [-3.4, 2.6, -1.8][i],
+      y: (i) => [-36, 0, 36][i],
+      transformOrigin: "50% 50%",
+    });
+    gsap.set("#wrong-cards", { filter: "blur(7px) brightness(0.34)", scale: 1.16 });
+    tl.fromTo("#wrong-cards", { x: -22 }, { x: 16, duration: 2.4, ease: "sine.inOut" }, 0);
+    tl.fromTo(
+      "#wrong-cap .w",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.085, ease: "power2.out" },
+      0.05
+    );
+    tl.fromTo("#wrong-line", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.inOut" }, 1.15);
+    window.__timelines["wrong"] = tl;
+  </script>
+</template>

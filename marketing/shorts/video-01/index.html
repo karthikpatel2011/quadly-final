@@ -1,61 +1,107 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-composition-variables='[{"id":"handle","type":"string","label":"Handle","default":"@quadly"}]'>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Quadly Short 01 — Which email is phishing?</title>
+    <script src="assets/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
+      /* Quadly tokens (frontend/src/styles/tokens.css) mapped for video */
       :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
+        --ground: #000000;               /* --color-page */
+        --surface: #121215;              /* --qs-card */
+        --elevated: #1c1c21;             /* --qs-elevated */
+        --hair: rgba(255, 255, 255, 0.09); /* --qs-elevated-border */
+        --ink: #ffffff;                  /* --color-text */
+        --muted: #a1a1aa;                /* --color-text-muted */
+        --accent: #2078ff;               /* --color-primary */
+        --danger: #f87171;               /* --color-danger */
+        --success: #22c55e;              /* --color-success */
+        --font-poster: "Archivo Black", "Poppins", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
       }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
         background: var(--ground);
+        font-family: var(--font-body);
       }
-      #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
+      #grain {
+        position: absolute; inset: 0;
+        background-image: var(--grain);
+        mix-blend-mode: overlay;
+        opacity: 0.09;
+        pointer-events: none;
       }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
+      #vignette {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 90% 78% at 50% 40%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.4) 100%);
+        pointer-events: none;
       }
     </style>
   </head>
   <body>
+    <!--
+      Timing is the bed's bar grid: 95.1 BPM from its first strong beat
+      (media-start 0.595) = one 2.526 s bar. Every cut lands on a bar:
+      5.647 / 8.173 / 10.699 / 13.225 / 15.751 / 18.277 / 20.803 / 23.329 / 25.855
+      The hook holds one honest 5-second countdown (ticks on half-bars);
+      the loop-back ends the film at 26.155.
+    -->
     <div
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
+      data-duration="26.155"
+      data-width="1080"
+      data-height="1920"
     >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+      <!-- ===== scenes (one host per beat, every cut on a music bar) ===== -->
+      <div id="hook"   data-composition-id="hook"   data-composition-src="compositions/hook.html"   data-start="0"      data-duration="5.647" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="wrong"  data-composition-id="wrong"  data-composition-src="compositions/wrong.html"  data-start="5.647"  data-duration="2.526" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="tour-a" data-composition-id="tour-a" data-composition-src="compositions/tour-a.html" data-start="8.173"  data-duration="2.526" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="tour-b" data-composition-id="tour-b" data-composition-src="compositions/tour-b.html" data-start="10.699" data-duration="2.526" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 4"></div>
+      <div id="tour-c" data-composition-id="tour-c" data-composition-src="compositions/tour-c.html" data-start="13.225" data-duration="2.526" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="tell-a" data-composition-id="tell-a" data-composition-src="compositions/tell-a.html" data-start="15.751" data-duration="2.526" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 6"></div>
+      <div id="tell-b" data-composition-id="tell-b" data-composition-src="compositions/tell-b.html" data-start="18.277" data-duration="2.526" data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 7"></div>
+      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="20.803" data-duration="2.526" data-track-index="8" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 8"></div>
+      <div id="cta"    data-composition-id="cta"    data-composition-src="compositions/cta.html"    data-start="23.329" data-duration="2.526" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 9"></div>
+      <div id="loop"   data-composition-id="loop"   data-composition-src="compositions/loop.html"   data-start="25.855" data-duration="0.3"   data-track-index="10" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 10"></div>
+
+      <!-- ===== full-length treatment overlays ===== -->
+      <div id="vignette" class="clip" data-start="0" data-duration="26.155" data-track-index="12" data-layout-ignore></div>
+      <div id="grain" class="clip" data-start="0" data-duration="26.155" data-track-index="13" data-layout-ignore></div>
+
+      <!-- ===== audio: bed + effects (peaks measured via `hyperframes audio`) =====
+           The bed enters on its strongest bar; every SFX peak lands one frame
+           after the cut or tick it belongs to. -->
+      <audio id="bgm" src="assets/bgm/track.wav" class="clip" data-start="0" data-duration="26.155" data-media-start="0.595" data-volume="0.199" data-fade-in="0.4" data-fade-out="1.4" data-track-index="20"></audio>
+      <!-- whooshes on the hard cuts (short / long takes rotated) -->
+      <audio id="w1" src="assets/sfx/whoosh.mp3" class="clip" data-start="5.518" data-duration="0.6" data-volume="0.622" data-track-index="21"></audio>
+      <audio id="w2" src="assets/sfx/whoosh-long.mp3" class="clip" data-start="7.77" data-duration="0.6" data-media-start="2.1" data-volume="0.622" data-track-index="21"></audio>
+      <audio id="w3" src="assets/sfx/whoosh.mp3" class="clip" data-start="10.57" data-duration="0.6" data-volume="0.622" data-track-index="21"></audio>
+      <audio id="w4" src="assets/sfx/whoosh-long.mp3" class="clip" data-start="12.822" data-duration="0.6" data-media-start="2.1" data-volume="0.622" data-track-index="21"></audio>
+      <audio id="w5" src="assets/sfx/whoosh.mp3" class="clip" data-start="15.622" data-duration="0.6" data-volume="0.622" data-track-index="21"></audio>
+      <audio id="w6" src="assets/sfx/whoosh-long.mp3" class="clip" data-start="17.874" data-duration="0.6" data-media-start="2.1" data-volume="0.622" data-track-index="21"></audio>
+      <audio id="w7" src="assets/sfx/whoosh.mp3" class="clip" data-start="23.2" data-duration="0.6" data-volume="0.560" data-track-index="21"></audio>
+      <!-- riser builds through the strip, impact lands on the reveal -->
+      <audio id="riser" src="assets/sfx/riser.mp3" class="clip" data-start="17.331" data-duration="3.5" data-volume="0.398" data-track-index="22"></audio>
+      <audio id="impact" src="assets/sfx/impact.mp3" class="clip" data-start="20.763" data-duration="2.1" data-volume="0.747" data-track-index="23"></audio>
+      <!-- pops: the four countdown ticks, the stamp, the A/B/C bubbles -->
+      <audio id="p1" src="assets/sfx/pop.mp3" class="clip" data-start="1.119" data-duration="0.72" data-volume="0.622" data-track-index="24"></audio>
+      <audio id="p2" src="assets/sfx/pop.mp3" class="clip" data-start="2.382" data-duration="0.72" data-volume="0.622" data-track-index="24"></audio>
+      <audio id="p3" src="assets/sfx/pop.mp3" class="clip" data-start="3.645" data-duration="0.72" data-volume="0.622" data-track-index="24"></audio>
+      <audio id="p4" src="assets/sfx/pop.mp3" class="clip" data-start="4.909" data-duration="0.72" data-volume="0.622" data-track-index="24"></audio>
+      <audio id="p-stamp" src="assets/sfx/pop.mp3" class="clip" data-start="21.156" data-duration="0.72" data-volume="0.684" data-track-index="24"></audio>
+      <audio id="p5" src="assets/sfx/pop.mp3" class="clip" data-start="23.542" data-duration="0.72" data-volume="0.622" data-track-index="24"></audio>
+      <audio id="p6" src="assets/sfx/pop.mp3" class="clip" data-start="23.642" data-duration="0.72" data-volume="0.622" data-track-index="25"></audio>
+      <audio id="p7" src="assets/sfx/pop.mp3" class="clip" data-start="23.742" data-duration="0.72" data-volume="0.622" data-track-index="26"></audio>
     </div>
     <script>
-      const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
-      window.__timelines["main"] = tl;
-      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
     </script>
   </body>
 </html>
