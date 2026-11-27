@@ -12,9 +12,9 @@ const CARDS = [
   {
     tone: 'c1',
     wide: true,
-    title: 'You join a security team',
+    title: 'You join a security team that runs on AI',
     description:
-      'Day one, you\u2019re hired at a simulated security operations centre \u2014 an ID card, a ticket queue, and a manager who hands you real alerts, not reading.',
+      'Day one, you\u2019re hired at a simulated security operations centre \u2014 an ID card, a ticket queue of real alerts, and a manager who hands you work, not reading.',
     feats: ['ID card', 'live ticket queue', 'your manager'],
     art: 'hire',
   },
@@ -30,10 +30,10 @@ const CARDS = [
   {
     tone: 'c3',
     wide: false,
-    title: 'Work with AI, taught properly',
+    title: 'Learn both: defence and AI',
     description:
-      'Give context, ask for a plan, never ship unchecked \u2014 the three rules, practiced on real incidents and the automations you build to kill the busy work.',
-    feats: ['3 AI rules', 'incident drills', 'your automations'],
+      'One day you triage incidents; the next you build the automation that triages them for you. AI with the three rules \u2014 context, plan, verify \u2014 cybersecurity by doing both.',
+    feats: ['incident drills', 'your automations', '3 AI rules'],
     art: 'ai',
   },
   {

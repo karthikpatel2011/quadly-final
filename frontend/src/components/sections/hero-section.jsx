@@ -64,14 +64,14 @@ export default function HeroSection() {
           </div>
 
           <h1 className="hero-title">
-            Break into<br />cybersecurity
+            Cybersecurity +<br />AI automation
           </h1>
 
           <div className="hero-intro-row">
             <p className="hero-sub">
-              Quadly puts you inside a simulated security team — real alerts, real
-              tickets, an AI manager at your side. Learn the job by doing it, and
-              build the automations that do the busy work for you.
+              Quadly puts you inside a simulated security team that runs on AI —
+              triage real alerts, build the automations that kill the busy work,
+              and learn both crafts by doing the job, not watching a course.
             </p>
 
             <div className="hero-ctas">

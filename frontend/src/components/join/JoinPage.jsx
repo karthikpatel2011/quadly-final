@@ -214,7 +214,7 @@ export default function JoinPage({ inviteCode = null }) {
               </button>
             </div>
 
-            <h1 className="join-fade">{mode === 'signup' ? 'Break into cybersecurity' : 'Welcome back'}</h1>
+            <h1 className="join-fade">{mode === 'signup' ? 'Learn cybersecurity + AI' : 'Welcome back'}</h1>
             <p className="join-sub join-fade">
               {mode === 'signup'
                 ? 'Create your account to start the free 90-day plan — daily tasks, squads and streaks included.'
