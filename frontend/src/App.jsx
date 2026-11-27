@@ -12,6 +12,7 @@ import AdminApp from './components/admin/AdminApp.jsx';
 import LegalPage from './components/legal/LegalPage.jsx';
 import AmbassadorProgram from './components/ambassador/AmbassadorProgram.jsx';
 import CareerPage from './components/careers/CareerPage.jsx';
+import OnboardingFlow from './components/onboarding/OnboardingFlow.jsx';
 import SharedRecordPage from './components/sharedrecord/SharedRecordPage.jsx';
 import FeaturesPage from './components/marketing/FeaturesPage.jsx';
 import SquadsPage from './components/marketing/SquadsPage.jsx';
@@ -28,7 +29,7 @@ const SECTIONS = [
   ['footer', FooterSection],
 ];
 
-// Clean-path routing (no #hashtags): "/app", "/join", "/admin",
+// Clean-path routing (no #hashtags): "/app", "/join", "/onboarding", "/admin",
 // "/ambassadors", "/privacy", "/terms", "/careers". Anything else renders
 // the landing sections. Vite serves index.html for deep links in dev;
 // production hosts need the standard SPA fallback rewrite.
@@ -79,6 +80,10 @@ export default function App() {
   // The student product: readiness map, daily missions, Circle-to-Ask.
   // Sub-routes (/app/plan, /app/practice/…) render the same dashboard shell,
   // which resolves its own view from the path.
+  if (page === 'onboarding') {
+    return <OnboardingFlow />;
+  }
+
   if (page === 'app' || page.startsWith('app/')) {
     return <Dashboard />;
   }

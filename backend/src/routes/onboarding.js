@@ -53,6 +53,12 @@ function profilePatch(b = {}) {
     const n = Number(b.planDays);
     patch.planDays = [30, 60, 90].includes(n) ? n : 90;
   }
+  // The new onboarding's four answers: goal, current situation, what the
+  // student already knows, and the security role that pulls them.
+  if (b.goal !== undefined) patch.goal = str(b.goal, 200);
+  if (b.situation !== undefined) patch.situation = str(b.situation, 120);
+  if (b.knowledge !== undefined) patch.knowledge = str(b.knowledge, 200);
+  if (b.roleInterest !== undefined) patch.roleInterest = str(b.roleInterest, 80);
   return patch;
 }
 
@@ -171,9 +177,7 @@ router.post('/', async (req, res) => {
     createdAt: new Date().toISOString(),
   };
 
-  if (!profile.name) {
-    return res.status(400).json({ error: 'Name is required.' });
-  }
+  // Name is optional in the new flow — it can be set later on the profile.
 
   let linked = false;
   if (email) {

@@ -138,8 +138,8 @@ export default function JoinPage({ inviteCode = null }) {
           /* storage unavailable */
         }
         setStatus('done');
-        setMsg('Account created — welcome, ' + res.email + '. Opening your dashboard…');
-        setTimeout(() => window.location.assign('/app'), 900);
+        setMsg('Account created — welcome, ' + res.email + '. Let’s set you up.');
+        setTimeout(() => window.location.assign('/onboarding'), 900);
       } catch (err) {
         setStatus('error');
         setMsg(err.message);
@@ -181,8 +181,8 @@ export default function JoinPage({ inviteCode = null }) {
         setMsg('Welcome back, ' + res.email + '. Opening your dashboard…');
         setTimeout(() => window.location.assign('/app'), 700);
       } else {
-        setMsg('Welcome back, ' + res.email + '. Opening your dashboard…');
-        setTimeout(() => window.location.assign('/app'), 700);
+        setMsg('Welcome back — let’s finish your setup.');
+        setTimeout(() => window.location.assign('/onboarding'), 900);
       }
     } catch (err) {
       setStatus('error');
@@ -279,7 +279,7 @@ export default function JoinPage({ inviteCode = null }) {
 
               {msg ? <p key={msg} className={`join-status join-status--${status}`} role="status">{msg}</p> : null}
               {status === 'done' && mode === 'signup' && (
-                <a className="join-next" href="/app">
+                <a className="join-next" href="/onboarding">
                   Continue to setup →
                 </a>
               )}
