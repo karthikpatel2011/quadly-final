@@ -195,11 +195,9 @@ export default function OnboardingFlow() {
               </div>
             ))}
 
-            {TOOLS.filter((t) => t.id === tool).map((t) => (
-              <button key={t.id} type="button" className="ob2-cta" onClick={() => go('goal')}>
-                Initialize {t.name} Track →
-              </button>
-            ))}
+            <button type="button" className="ob2-cta" onClick={() => go('goal')}>
+              Continue →
+            </button>
           </section>
         )}
 
