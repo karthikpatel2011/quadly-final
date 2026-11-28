@@ -311,3 +311,61 @@
 }
 
 .ob2__kitlink { color: #38BDF8; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- role dopamine: salary, opportunities, Japan — on select ---- */
+
+.ob2-dopamine {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 18px;
+  display: grid;
+  gap: 12px;
+  animation: ob2-in 0.3s ease both;
+}
+
+.ob2-dopamine__kicker {
+  margin: 0;
+  font-family: var(--qd-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #38BDF8;
+}
+
+.ob2-dopamine__grid { display: grid; }
+
+/* recommended badge on the role rows */
+.ob2-row__rec {
+  margin-left: 10px;
+  font-family: var(--qd-mono, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+/* type-your-own role */
+.ob2-typed { margin-top: 18px; display: grid; gap: 8px; width: 100%; }
+
+.ob2-typed__label {
+  font-size: 13px;
+  color: #94A3B8;
+}
+
+.ob2-input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: #F8FAFC;
+  font: inherit;
+  font-size: 14px;
+}
+
+.ob2-input:focus { outline: none; border-color: rgba(56, 189, 248, 0.5); }

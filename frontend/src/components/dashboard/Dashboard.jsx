@@ -95,6 +95,14 @@ export default function Dashboard() {
     document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
   }, [theme]);
 
+  // The gate: a signed-in student who never completed onboarding goes there
+  // first — the dashboard does not open until the setup exists.
+  useEffect(() => {
+    if (phase === 'ready' && payload && !payload.onboarded) {
+      window.location.assign('/onboarding');
+    }
+  }, [phase, payload]);
+
   useEffect(() => {
     document.title = `Quadly — ${NAV_LABELS[route] ?? 'Quadly'}`;
   }, [route]);

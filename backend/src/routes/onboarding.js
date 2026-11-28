@@ -61,6 +61,15 @@ function profilePatch(b = {}) {
   if (b.roleInterest !== undefined) patch.roleInterest = str(b.roleInterest, 80);
   // The compulsory onboarding question: do they want the UI kit?
   if (b.uiKit !== undefined) patch.uiKit = b.uiKit === true;
+  // The chosen path (cybersecurity or AI/ML) and the knowledge-gauge result —
+  // the gauge score is what adjusts where the personalised plan starts.
+  if (b.path !== undefined) patch.path = ['cyber', 'aiml'].includes(b.path) ? b.path : null;
+  if (b.gauge && typeof b.gauge === 'object') {
+    patch.gauge = {
+      score: Math.max(0, Math.min(10, Number(b.gauge.score) || 0)),
+      of: Math.max(1, Math.min(10, Number(b.gauge.of) || 5)),
+    };
+  }
   return patch;
 }
 
@@ -168,6 +177,8 @@ router.post('/', async (req, res) => {
     selfRating: patch.selfRating ?? null,
     // The new onboarding's four answers + the UI-kit choice.
     goal: patch.goal ?? null,
+    path: patch.path ?? null,
+    gauge: patch.gauge ?? null,
     situation: patch.situation ?? null,
     knowledge: patch.knowledge ?? null,
     roleInterest: patch.roleInterest ?? null,

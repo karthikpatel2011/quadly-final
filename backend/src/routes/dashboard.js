@@ -270,6 +270,7 @@ export function buildPayload(email, session) {
   return {
     email,
     date,
+    onboarded: Boolean(session.account.onboarded),
     name: profile.name || null,
     college: profile.college || null,
     // Phase-1 onboarding answers — the rebuilt Home/Plan surfaces read these.
