@@ -599,3 +599,69 @@
   .ob2-phish { grid-template-columns: 1fr; }
   .ob2-tracks { grid-template-columns: 1fr; }
 }
+
+/* ---- the path preview — Anchor-style: what happens next ---- */
+
+.ob2-nextbar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.ob2-nextbar__seg {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ob2-nextbar__seg.is-now {
+  background: linear-gradient(90deg, #2078FF, #38BDF8);
+}
+
+.ob2-nextsteps { display: grid; gap: 4px; width: 100%; }
+
+.ob2-nextstep {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ob2-nextstep:last-child { border-bottom: 0; }
+
+.ob2-nextstep__btn {
+  flex: none;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  min-width: 118px;
+  text-align: center;
+}
+
+.ob2-nextstep__btn.is-solid {
+  background: #F8FAFC;
+  color: #090D16;
+  border: 0;
+}
+
+.ob2-nextstep__btn.is-ghost {
+  background: transparent;
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ob2-nextstep p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #94A3B8;
+}
+
+@media (max-width: 560px) {
+  .ob2-nextstep { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

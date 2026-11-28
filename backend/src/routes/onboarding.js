@@ -307,6 +307,48 @@ const FALLBACK_CHECKS = {
   ],
 };
 
+// Real questions for the topics people type. Keyword-matched; the AI writes
+// these when it is up, this bank carries them when it is not.
+const TOPIC_BANK = {
+  cyber: {
+    'port scanning': { area: 'port scanning', q: 'Which tool is the standard for port scanning?', options: ['Nmap', 'Excel', 'Figma'], answer: 0, keywords: ['port scan', 'nmap', 'ports'] },
+    'code scanning': { area: 'code scanning', q: 'Scanning source code for security flaws before release is called…', options: ['SAST', 'MTTR', 'DNS'], answer: 0, keywords: ['code scan', 'sast', 'github code'] },
+    phishing: { area: 'phishing', q: 'A mail from your bank asks you to log in via bank-verify.ru. The tell is…', options: ['The lookalike domain', 'The blue colour', 'The greeting'], answer: 0, keywords: ['phish'] },
+    git: { area: 'git', q: 'What does `git push` do?', options: ['Uploads your commits to the remote repo', 'Deletes a branch', 'Installs Git'], answer: 0, keywords: ['git', 'github', 'commit'] },
+    linux: { area: 'linux', q: 'Which command shows the manual of another command?', options: ['man', 'mknod', 'mv'], answer: 0, keywords: ['linux', 'terminal', 'man'] },
+    networking: { area: 'networking', q: 'What does DNS do?', options: ['Turns names into IP addresses', 'Encrypts traffic', 'Blocks malware'], answer: 0, keywords: ['network', 'dns', 'ip'] },
+    firewall: { area: 'firewall', q: 'A firewall primarily…', options: ['Filters traffic by rules', 'Renders pages', 'Hashes passwords'], answer: 0, keywords: ['firewall'] },
+    encryption: { area: 'encryption', q: 'Encryption at rest means…', options: ['Stored data is unreadable without the key', 'Data is deleted', 'Data is in the cloud'], answer: 0, keywords: ['encrypt', 'at rest'] },
+  },
+  aiml: {
+    prompting: { area: 'prompting', q: 'The strongest prompt includes…', options: ['Context, the ask, and a way to verify', 'One word', 'A poem'], answer: 0, keywords: ['prompt'] },
+    python: { area: 'python', q: 'What does a Python function return?', options: ['A value it produces', 'Nothing ever', 'A password'], answer: 0, keywords: ['python', 'function'] },
+    automations: { area: 'automations', q: 'An automation workflow needs…', options: ['A trigger and clear actions', 'Only a cron job', 'A chatbot'], answer: 0, keywords: ['automation', 'workflow', 'trigger'] },
+    hallucination: { area: 'hallucination', q: 'A confident but wrong AI answer is a…', options: ['Hallucination', 'Cache hit', 'Reboot'], answer: 0, keywords: ['hallucinat'] },
+  },
+};
+
+// A pool of REAL market paths — bigger than 3, so different students see
+// different recommendations. The fallback comparator scores these against
+// the student's areas, topics, and goal.
+const ROLE_POOL = {
+  cyber: [
+    { name: 'SOC Analyst', fits: 'The standard entry door — you learn by defending, on real alerts.', salary: '₹4–8 LPA entry (India) · $65–95k (US)', competition: 'HIGH', japan: 'Strong — SOCs hire at volume, but so do applicants.', forKeys: ['zero', 'web', 'networking'], forGoals: ['get hired'] },
+    { name: 'Detection Engineer', fits: 'You write the rules that flag attacks inside the SIEM.', salary: '₹6–12 LPA entry (India) · $90–130k (US)', competition: 'MEDIUM', japan: 'Strong — detection engineering is the newest SOC hire.', forKeys: ['scripting', 'networking', 'linux'] },
+    { name: 'Cloud Security Engineer', fits: 'You secure the cloud that everything runs on.', salary: '₹6–13 LPA entry (India) · $95–135k (US)', competition: 'MEDIUM', japan: 'Strong — cloud-first enterprises dominate Japan.', forKeys: ['networking', 'linux', 'web'] },
+    { name: 'Penetration Tester', fits: 'You break things on purpose — before real attackers do.', salary: '₹5–10 LPA entry (India) · $80–120k (US)', competition: 'MEDIUM', japan: 'Growing — red teams are standing up fast.', forKeys: ['scripting', 'linux'] },
+    { name: 'AppSec Engineer', fits: 'You keep the code the company ships safe.', salary: '₹6–13 LPA entry (India) · $90–140k (US)', competition: 'MEDIUM', japan: 'Strong — appsec hires climb every year.', forKeys: ['web', 'scripting'] },
+    { name: 'Security + AI Automation', fits: 'The rarest combo — you defend systems AND automate the defence.', salary: '₹6–14 LPA (India) · $100–150k (US)', competition: 'VERY LOW', japan: 'Premium — automation-first SOCs are the newest hires in Japan.', forKeys: ['scripting'] },
+  ],
+  aiml: [
+    { name: 'AI Automation Engineer', fits: 'You build the workflows companies are desperate to automate — the fastest beginner win.', salary: '₹5–12 LPA entry (India) · $90–140k (US)', competition: 'LOW', japan: 'Strong — mid-DX-push enterprises are hiring builders.', forKeys: ['automations', 'zero', 'prompting'] },
+    { name: 'ML Engineer', fits: 'The deeper craft — models, data, evaluation. Slower to enter, stronger ceiling.', salary: '₹6–15 LPA entry (India) · $100–150k (US)', competition: 'MEDIUM', japan: 'Strong — ML hiring outpaces the local supply.', forKeys: ['python', 'data'] },
+    { name: 'AI Ops Specialist', fits: 'You run the AI the company already bought — the glue role.', salary: '₹5–11 LPA (India) · $85–130k (US)', competition: 'LOW', japan: 'Growing fast as bought AI needs operators.', forKeys: ['prompting', 'automations'] },
+    { name: 'Data Scientist', fits: 'You turn data into decisions — the classic ML entry.', salary: '₹6–14 LPA entry (India) · $95–140k (US)', competition: 'MEDIUM', japan: 'Strong — data hiring climbs across industries.', forKeys: ['data', 'python'] },
+    { name: 'AI Security Analyst', fits: 'You secure the AI systems everyone is deploying — the newest niche.', salary: '₹6–13 LPA entry (India) · $95–140k (US)', competition: 'VERY LOW', japan: 'Emerging — Japanese firms are just opening these seats.', forKeys: ['prompting', 'automations'] },
+  ],
+};
+
 const FALLBACK_ROLES = {
   cyber: { name: 'SOC Analyst', salary: '₹4–8 LPA entry (India) · $65–95k (US)', market: '24/7 SOCs hire at volume — the standard entry door into security.', japan: 'Strong — Japan’s security talent shortfall is measured in the tens of thousands.', why: 'Starting from zero, the SOC is the honest door: real alerts, real judgement, built for learning fast.' },
   aiml: { name: 'AI Automation Engineer', salary: '₹5–12 LPA entry (India) · $90–140k (US)', market: 'Every company is automating something — the builders are scarce.', japan: 'Strong — Japanese enterprises are mid-DX-push and hiring builders.', why: 'You want to build — automations are the fastest way to touch real AI work.' },
@@ -361,7 +403,8 @@ router.post('/generate-questions', async (req, res) => {
     const prompt = [
       `You build a 5-question skill check for a beginner training platform. The student is on the ${p === 'aiml' ? 'AI & ML' : 'CYBERSECURITY'} track.`,
       facts,
-      'Calibrate to what they already know: total beginners get ultra-basic questions (what is phishing, what does 2FA do); people who know some basics get slightly deeper ones (ports, SQL injection, SIEM logs, model training).',
+      'IMPORTANT: at least 3 of the 5 questions MUST be about the exact topics they typed (e.g. if they typed "port scanning" and "GitHub code scanning", ask about port-scanning tools and code-scanning SAST) — never substitute generic phishing questions for their topics.',
+      'Calibrate to what they already know: total beginners get ultra-basic questions; people who know some basics get slightly deeper ones.',
       'Return ONLY valid JSON — no markdown, no commentary: {"questions":[{"q":"…","options":["…","…","…"],"answer":0}]} with exactly 5 questions.',
       'Each question: one sentence, exactly 3 options, answer = the index (0-2) of the correct option. Options are short and plausible.',
     ].join('\n');
@@ -495,7 +538,23 @@ router.post('/diagnostic', async (req, res) => {
         questions.push({ area: a, q: m.q, options: m.options, answer: m.answer });
       }
     }
-    if (questions.length === 0) questions = FALLBACK_CHECKS[p] || [];
+    // Typed topics get real questions too: match them against the topic bank
+    // by keyword, then pad from the area banks.
+    const kw = topics.toLowerCase();
+    const matched = Object.entries(TOPIC_BANK[p] || {}).filter(([name, m]) => {
+      const hit = (m.keywords || []).some((k) => kw.includes(k)) || kw.includes(name.toLowerCase().split(' ')[0]);
+      return hit;
+    }).map(([, m]) => m);
+    for (const m of matched) {
+      if (questions.length >= 5) break;
+      if (!questions.some((q) => q.q === m.q)) {
+        questions.push({ area: m.area, q: m.q, options: m.options, answer: m.answer });
+      }
+    }
+    for (const m of FALLBACK_CHECKS[p] || []) {
+      if (questions.length >= 5) break;
+      if (!questions.some((q) => q.q === m.q)) questions.push(m);
+    }
   }
   res.json({ ok: true, questions, source, ms: Date.now() - started });
 });
@@ -544,7 +603,8 @@ router.post('/recommend-paths', async (req, res) => {
         + (Array.isArray(b.weak) && b.weak.length ? ', lacking in ' + b.weak.join(', ') : '')
         + '. Extra topics they typed: ' + (b.topics || 'none') + '.',
       'The 2025 market reality you MUST respect: SOC Analyst is the most crowded entry door in tech (HIGH competition). AI automation skills are scarce (LOW competition) and pay premium. Security + AI Automation is the rarest combo (VERY LOW competition).',
-      'Give exactly these 3 paths: SOC Analyst, AI Automation Engineer, Security + AI Automation — each with why it fits THIS student, entry salary (India ₹ LPA + US $), the honest competition level, and the chances in Japan.',
+      'Give exactly 3 paths — the 3 BEST REAL roles for this exact student in this market. They must vary with the student: pick from Detection Engineer, Cloud Security Engineer, AppSec Engineer, Penetration Tester, Incident Responder, Threat Intel Analyst, GRC Analyst, DevSecOps, SOC Analyst, Security + AI Automation, ML Engineer, AI Automation Engineer, AI Ops — the 3 that genuinely fit these answers.',
+      'Each path: why it fits THIS student, entry salary (India ₹ LPA + US $), the honest competition level, and the chances in Japan.',
       'Mark exactly one as best:true — the better bet in THIS market for THIS student.',
       'Then "verdict": 2-3 plain sentences answering "which one is better?" directly, naming the winner and the reason.',
       'Return ONLY valid JSON — no markdown: {"verdict":"…","paths":[{"name":"…","fits":"…","salary":"…","competition":"HIGH|MEDIUM|LOW|VERY LOW","japan":"…","best":true|false}]} with exactly 3 paths.',
@@ -562,7 +622,47 @@ router.post('/recommend-paths', async (req, res) => {
     }
   }
 
-  if (!result) result = FALLBACK_PATHS[p];
+  if (!result) {
+    // The deterministic comparison: score a pool of real roles against the
+    // student's areas, typed topics, and goal — take the top 3, honestly
+    // labelled. The pool is bigger than 3, so different students see
+    // different paths; a total beginner is not handed roles that assume
+    // skills they said they don't have.
+    const kw = ((b.topics || '') + ' ' + (b.knowledge || '')).toLowerCase();
+    const zero = kw.includes('zero') || kw.includes('nothing');
+    const pool = ROLE_POOL[p] || [];
+    const scored = pool.map((r) => {
+      const keys = r.forKeys || [];
+      let n = keys.filter((k) => kw.includes(k)).length;
+      if ((r.forGoals || []).some((g) => (b.goal || '').toLowerCase().includes(g))) n += 2;
+      if (zero) {
+        if (keys.includes('zero')) n += 1;
+        n -= keys.filter((k) => k !== 'zero').length * 1.5;
+      }
+      return { r, n };
+    }).sort((a, b2) => b2.n - a.n);
+    const top = scored.slice(0, 3);
+    const comp = { MEDIUM: 'steady demand, steady competition', LOW: 'thin competition — few can do this', 'VERY LOW': 'almost nobody competes here' };
+    const winner = top[0]?.r;
+    const winLine = !winner
+      ? 'start from the fundamentals — everything else builds on them. '
+      : winner.competition === 'HIGH'
+        ? winner.name + ' is the standard first door — real and hireable, but the most crowded entry point in tech, so you build an edge beyond the CV. '
+        : winner.name + ' is the better bet for you in this market — the competition there is ' + (comp[winner.competition] || winner.competition) + ', and it fits what you already told us. ';
+    result = {
+      verdict: 'Straight answer: ' + winLine
+        + (top[1] ? top[1].r.name + ' is the strong second. ' : '')
+        + 'Every path here is a real 2025 role — the honest competition level is on each card.',
+      paths: top.map(({ r }, i) => ({
+        name: r.name,
+        fits: r.fits,
+        salary: r.salary,
+        competition: r.competition,
+        japan: r.japan,
+        best: i === 0,
+      })),
+    };
+  }
   res.json({ ok: true, ...result, source, ms: Date.now() - (req.body?._started || 0) });
 });
 

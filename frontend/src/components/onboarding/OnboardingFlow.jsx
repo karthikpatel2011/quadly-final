@@ -84,7 +84,7 @@ export default function OnboardingFlow() {
   // setStepIndex can ever slide against a different list.
   const steps = useMemo(() => (
     picked
-      ? ['intro', 'goal', 'micro', 'situation', 'knowledge', 'genq',
+      ? ['intro', 'preview', 'goal', 'micro', 'situation', 'knowledge', 'genq',
          'check-0', 'check-1', 'check-2', 'check-3', 'check-4',
          'genpaths', 'paths', 'done']
       : ['intro']
@@ -300,7 +300,7 @@ export default function OnboardingFlow() {
                       <p className="ob2-pickline">
                         {TRACKS.find((t) => t.id === picked).line}
                       </p>
-                      <button type="button" className="ob2-cta" onClick={() => go('goal')}>
+                      <button type="button" className="ob2-cta" onClick={() => go('preview')}>
                         Start the {TRACKS.find((t) => t.id === picked).name} track →
                       </button>
                     </>
@@ -308,6 +308,50 @@ export default function OnboardingFlow() {
                 </div>
               )}
             </div>
+          </section>
+        )}
+
+        {/* ---- the path preview: here's what happens next (Anchor-style) ---- */}
+        {step === 'preview' && (
+          <section className="ob2-step" aria-label="What happens next">
+            <p className="ob2__count">Your path</p>
+            <h1 className="ob2__q">Here’s what happens next.</h1>
+            <p className="ob2__sub">
+              Four short steps — about two minutes, and the dashboard opens.
+            </p>
+
+            <div className="ob2-nextbar" aria-hidden="true">
+              {[1, 2, 3, 4].map((n) => (
+                <span key={n} className={`ob2-nextbar__seg${n === 1 ? ' is-now' : ''}`} />
+              ))}
+            </div>
+
+            <div className="ob2-nextsteps">
+              <div className="ob2-nextstep">
+                <span className="ob2-nextstep__btn is-solid">Your goal</span>
+                <p>What you want from this — the plan bends around it.</p>
+              </div>
+              <div className="ob2-nextstep">
+                <span className="ob2-nextstep__btn is-ghost">Your background</span>
+                <p>Where you are today — college, graduate, switching fields.</p>
+              </div>
+              <div className="ob2-nextstep">
+                <span className="ob2-nextstep__btn is-ghost">A skill check</span>
+                <p>
+                  5 quick questions built by the AI on what you already know —
+                  type topics like port scanning and it checks those, not
+                  something generic.
+                </p>
+              </div>
+              <div className="ob2-nextstep">
+                <span className="ob2-nextstep__btn is-ghost">Your role paths</span>
+                <p>The roles the market actually rewards for you — salary, competition, Japan.</p>
+              </div>
+            </div>
+
+            <button type="button" className="ob2-cta" onClick={() => go('goal')}>
+              Let’s go →
+            </button>
           </section>
         )}
 
