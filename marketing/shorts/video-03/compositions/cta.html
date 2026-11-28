@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cta-world { position: absolute; inset: 0; }
+    #cta-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #cta-mega {
+      position: absolute; left: 60px; right: 60px; top: 390px; text-align: center;
+      font-family: var(--font-poster); font-size: 78px; line-height: 1.05; color: var(--ink);
+    }
+    #cta-mega .em { color: var(--accent); }
+    #cta-sub {
+      position: absolute; left: 40px; right: 40px; top: 585px; text-align: center;
+      font-family: var(--font-body); font-weight: 700; font-size: 36px; color: #e8e8ee;
+    }
+    #cta-logorow { position: absolute; left: 0; right: 0; top: 660px; display: flex; justify-content: center; }
+    #cta-logo { width: 340px; height: 130px; object-fit: contain; }
+    #cta-handle {
+      position: absolute; left: 40px; right: 40px; top: 812px; text-align: center;
+      font-family: var(--font-mono); font-weight: 500; font-size: 30px; color: var(--muted);
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <!-- VO: "Comment your number, and follow." (25.95, local 0.10) -->
+    <div id="cta-world" class="clip" data-start="0" data-duration="2.526">
+      <div id="cta-mark">QUADLY</div>
+      <div id="cta-mega">COMMENT<br /><span class="em">THE NUMBER.</span></div>
+      <div id="cta-sub">TOMORROW: 5 FREE HACKING SITES.</div>
+      <div id="cta-logorow">
+        <img id="cta-logo" src="assets/quadly-logo.png" alt="Quadly" />
+      </div>
+      <div id="cta-handle" data-var-text="handle">@quadly</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#cta-mega",
+      { opacity: 0, y: 20, filter: "blur(8px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power2.out" },
+      0.05
+    );
+    tl.fromTo("#cta-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 0.45);
+    tl.fromTo(
+      "#cta-logo",
+      { opacity: 0, y: 26, filter: "blur(6px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out" },
+      0.75
+    );
+    tl.fromTo("#cta-handle", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, 0.95);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

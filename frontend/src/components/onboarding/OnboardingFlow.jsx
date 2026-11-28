@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { apiFetch } from '../../lib/api.js';
 import './onboarding.css';
 
@@ -18,9 +18,9 @@ const QUESTIONS = [
     title: 'What’s your goal?',
     hint: 'Pick the one that’s most true — you can change it later.',
     options: [
-      'Get hired in security',
-      'Freelance / side income',
-      'Level up my current job',
+      'Getting a security job',
+      'Getting freelance side income',
+      'Growing in my current role',
       'Just exploring for now',
     ],
   },
@@ -90,7 +90,6 @@ export default function OnboardingFlow() {
   function pick(questionStep, value) {
     const field = FIELD_BY_STEP[questionStep];
     setAnswers((a) => ({ ...a, [field]: value }));
-    leaveTimer.current = setTimeout(() => go(STEPS[STEPS.indexOf(questionStep) + 1]), 260);
   }
 
   function submit() {
@@ -175,9 +174,11 @@ export default function OnboardingFlow() {
               )}
             </div>
 
-            <button type="button" className="ob2-cta" onClick={() => go('goal')}>
-              Continue →
-            </button>
+            {picked && (
+              <button type="button" className="ob2-cta" onClick={() => go('goal')}>
+                Continue →
+              </button>
+            )}
           </section>
         )}
 
@@ -186,23 +187,35 @@ export default function OnboardingFlow() {
           <section className="ob2-step" aria-label={q.title}>
             <h1 className="ob2__q">{q.title}</h1>
             <p className="ob2__sub">{q.hint}</p>
-            <div className="ob2__chips" role="radiogroup" aria-label={q.title}>
-              {q.options.map((o) => (
-                <button
-                  key={o}
-                  type="button"
-                  role="radio"
-                  aria-checked={answers[FIELD_BY_STEP[q.step]] === o}
-                  className={`ob2-chip${answers[FIELD_BY_STEP[q.step]] === o ? ' is-on' : ''}`}
-                  onClick={() => pick(q.step, o)}
-                >
-                  {o}
-                </button>
-              ))}
+            <div className="ob2-rows" role="radiogroup" aria-label={q.title}>
+              {q.options.map((o) => {
+                const on = answers[FIELD_BY_STEP[q.step]] === o;
+                return (
+                  <button
+                    key={o}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    className={`ob2-row${on ? ' is-on' : ''}`}
+                    onClick={() => pick(q.step, o)}
+                  >
+                    <span className="ob2-row__dot" aria-hidden="true" />
+                    <span className="ob2-row__text">{o}</span>
+                  </button>
+                );
+              })}
             </div>
             <div className="ob2__nav">
               <button type="button" className="ob2__back" onClick={() => go(STEPS[stepIndex - 1])}>
                 ← Back
+              </button>
+              <button
+                type="button"
+                className="ob2__next"
+                disabled={!answers[FIELD_BY_STEP[q.step]]}
+                onClick={() => go(STEPS[stepIndex + 1])}
+              >
+                Next →
               </button>
             </div>
           </section>

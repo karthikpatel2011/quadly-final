@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-world { position: absolute; inset: 0; }
+    #hook-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #hook-title {
+      position: absolute; left: 60px; right: 60px; top: 360px; text-align: center;
+      font-family: var(--font-poster); font-size: 88px; line-height: 1.05; color: var(--ink);
+    }
+    /* the five links, on screen from frame 0 */
+    #hook-rows { position: absolute; left: 120px; top: 560px; width: 700px; }
+    .row {
+      position: relative; margin-bottom: 12px; padding: 20px 24px;
+      background: var(--surface); border: 1px solid var(--hair); border-radius: 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .row .num {
+      width: 52px; height: 52px; border-radius: 999px; flex: none;
+      background: var(--elevated); color: var(--ink);
+      font-family: var(--font-body); font-weight: 800; font-size: 30px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .row .url {
+      font-family: var(--font-mono); font-weight: 500; font-size: 28px;
+      color: #e8e8ee; white-space: nowrap;
+    }
+    /* the pass-over highlight that runs down the list */
+    #hook-sweep {
+      position: absolute; left: 120px; top: 560px; width: 700px; height: 92px;
+      border-radius: 16px; border: 2px solid rgba(32, 120, 255, 0.65);
+      background: rgba(32, 120, 255, 0.12);
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <!-- frame 0 is the thumbnail: the question and all five links, ready to
+         study. VO: "One of these five links is fake. Can you spot it?" -->
+    <div id="hook-world" class="clip" data-start="0" data-duration="3.121">
+      <div id="hook-mark">QUADLY</div>
+      <div id="hook-title">FIND THE<br />FAKE LINK.</div>
+
+      <div id="hook-rows">
+        <div class="row" id="hook-r1">
+          <div class="num" data-layout-ignore>1</div>
+          <div class="url">login.microsoftonline.com</div>
+        </div>
+        <div class="row" id="hook-r2">
+          <div class="num" data-layout-ignore>2</div>
+          <div class="url">outlook.office.com/mail</div>
+        </div>
+        <div class="row" id="hook-r3">
+          <div class="num" data-layout-ignore>3</div>
+          <div class="url">microsoft-verify.top/login</div>
+        </div>
+        <div class="row" id="hook-r4">
+          <div class="num" data-layout-ignore>4</div>
+          <div class="url">www.microsoft.com/security</div>
+        </div>
+        <div class="row" id="hook-r5">
+          <div class="num" data-layout-ignore>5</div>
+          <div class="url">activedirectory.windows.net</div>
+        </div>
+      </div>
+
+      <div id="hook-sweep" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the stack settles in as the question is asked
+    tl.fromTo(
+      "#hook-title",
+      { scale: 1.02, y: -6 },
+      { scale: 1, y: 0, duration: 0.34, ease: "power3.out" },
+      0.05
+    );
+
+    // a single pass down the list while the question is asked
+    gsap.set("#hook-sweep", { y: 0, opacity: 0 });
+    tl.to("#hook-sweep", { opacity: 1, duration: 0.12, ease: "power1.out" }, 1.0);
+    tl.to("#hook-sweep", { y: 104, duration: 0.28, ease: "power2.inOut" }, 1.15);
+    tl.to("#hook-sweep", { y: 208, duration: 0.28, ease: "power2.inOut" }, 1.43);
+    tl.to("#hook-sweep", { y: 312, duration: 0.28, ease: "power2.inOut" }, 1.71);
+    tl.to("#hook-sweep", { y: 416, duration: 0.28, ease: "power2.inOut" }, 1.99);
+    tl.to("#hook-sweep", { opacity: 0, duration: 0.14, ease: "power1.in" }, 2.4);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,320 @@
+[
+  {
+    "text": "One",
+    "start": 0.16,
+    "end": 0.17,
+    "id": "w0"
+  },
+  {
+    "text": "of",
+    "start": 0.2,
+    "end": 0.32,
+    "id": "w1"
+  },
+  {
+    "text": "these",
+    "start": 0.32,
+    "end": 0.63,
+    "id": "w2"
+  },
+  {
+    "text": "five",
+    "start": 0.64,
+    "end": 0.89,
+    "id": "w3"
+  },
+  {
+    "text": "links",
+    "start": 0.9,
+    "end": 1.22,
+    "id": "w4"
+  },
+  {
+    "text": "is",
+    "start": 1.22,
+    "end": 1.35,
+    "id": "w5"
+  },
+  {
+    "text": "fake.",
+    "start": 1.35,
+    "end": 1.84,
+    "id": "w6"
+  },
+  {
+    "text": "Can",
+    "start": 2.03,
+    "end": 2.12,
+    "id": "w7"
+  },
+  {
+    "text": "you",
+    "start": 2.12,
+    "end": 2.4,
+    "id": "w8"
+  },
+  {
+    "text": "spot",
+    "start": 2.4,
+    "end": 2.78,
+    "id": "w9"
+  },
+  {
+    "text": "it?",
+    "start": 2.78,
+    "end": 3.28,
+    "id": "w10"
+  },
+  {
+    "text": "One",
+    "start": 3.48,
+    "end": 3.62,
+    "id": "w11"
+  },
+  {
+    "text": "looks",
+    "start": 3.62,
+    "end": 4.18,
+    "id": "w12"
+  },
+  {
+    "text": "official.",
+    "start": 4.19,
+    "end": 5.12,
+    "id": "w13"
+  },
+  {
+    "text": "Two",
+    "start": 5.12,
+    "end": 5.32,
+    "id": "w14"
+  },
+  {
+    "text": "looks",
+    "start": 5.32,
+    "end": 5.56,
+    "id": "w15"
+  },
+  {
+    "text": "corporate.",
+    "start": 5.56,
+    "end": 6.23,
+    "id": "w16"
+  },
+  {
+    "text": "Four",
+    "start": 6.23,
+    "end": 6.975,
+    "id": "w17"
+  },
+  {
+    "text": "you",
+    "start": 6.975,
+    "end": 7.72,
+    "id": "w18"
+  },
+  {
+    "text": "already",
+    "start": 7.72,
+    "end": 8.06,
+    "id": "w19"
+  },
+  {
+    "text": "trust.",
+    "start": 8.06,
+    "end": 8.72,
+    "id": "w20"
+  },
+  {
+    "text": "And",
+    "start": 8.72,
+    "end": 9.96,
+    "id": "w21"
+  },
+  {
+    "text": "five,",
+    "start": 9.96,
+    "end": 10.64,
+    "id": "w22"
+  },
+  {
+    "text": "five",
+    "start": 10.64,
+    "end": 10.83,
+    "id": "w23"
+  },
+  {
+    "text": "looks",
+    "start": 10.83,
+    "end": 11.07,
+    "id": "w24"
+  },
+  {
+    "text": "like",
+    "start": 11.07,
+    "end": 11.26,
+    "id": "w25"
+  },
+  {
+    "text": "the",
+    "start": 11.26,
+    "end": 11.4,
+    "id": "w26"
+  },
+  {
+    "text": "scam",
+    "start": 11.4,
+    "end": 11.59,
+    "id": "w27"
+  },
+  {
+    "text": "right.",
+    "start": 11.59,
+    "end": 12,
+    "id": "w28"
+  },
+  {
+    "text": "Here's",
+    "start": 12,
+    "end": 12.74,
+    "id": "w29"
+  },
+  {
+    "text": "the",
+    "start": 12.74,
+    "end": 13.48,
+    "id": "w30"
+  },
+  {
+    "text": "trick.",
+    "start": 13.48,
+    "end": 14.23,
+    "id": "w31"
+  },
+  {
+    "text": "Read",
+    "start": 14.43,
+    "end": 14.5,
+    "id": "w32"
+  },
+  {
+    "text": "the",
+    "start": 14.5,
+    "end": 14.7,
+    "id": "w33"
+  },
+  {
+    "text": "domain",
+    "start": 14.7,
+    "end": 15.1,
+    "id": "w34"
+  },
+  {
+    "text": "backwards.",
+    "start": 15.1,
+    "end": 15.92,
+    "id": "w35"
+  },
+  {
+    "text": "Microsoft",
+    "start": 16.12,
+    "end": 16.69,
+    "id": "w36"
+  },
+  {
+    "text": "owns",
+    "start": 16.69,
+    "end": 17.03,
+    "id": "w37"
+  },
+  {
+    "text": "microsoftonline.com,",
+    "start": 17.03,
+    "end": 18.96,
+    "id": "w38"
+  },
+  {
+    "text": "but",
+    "start": 19.15,
+    "end": 19.2,
+    "id": "w39"
+  },
+  {
+    "text": "nobody",
+    "start": 19.2,
+    "end": 19.67,
+    "id": "w40"
+  },
+  {
+    "text": "owns",
+    "start": 19.67,
+    "end": 20,
+    "id": "w41"
+  },
+  {
+    "text": "microsoft-verify.top.",
+    "start": 20,
+    "end": 22.24,
+    "id": "w42"
+  },
+  {
+    "text": "The",
+    "start": 22.24,
+    "end": 22.653,
+    "id": "w43"
+  },
+  {
+    "text": "fake",
+    "start": 22.653,
+    "end": 23.067,
+    "id": "w44"
+  },
+  {
+    "text": "is",
+    "start": 23.067,
+    "end": 23.48,
+    "id": "w45"
+  },
+  {
+    "text": "number",
+    "start": 23.48,
+    "end": 23.78,
+    "id": "w46"
+  },
+  {
+    "text": "three.",
+    "start": 23.78,
+    "end": 24.64,
+    "id": "w47"
+  },
+  {
+    "text": "Comment",
+    "start": 24.64,
+    "end": 26,
+    "id": "w48"
+  },
+  {
+    "text": "your",
+    "start": 26,
+    "end": 26.01,
+    "id": "w49"
+  },
+  {
+    "text": "number",
+    "start": 26.04,
+    "end": 26.8,
+    "id": "w50"
+  },
+  {
+    "text": "and",
+    "start": 26.8,
+    "end": 27.21,
+    "id": "w51"
+  },
+  {
+    "text": "follow.",
+    "start": 27.21,
+    "end": 28.48,
+    "id": "w52"
+  }
+]

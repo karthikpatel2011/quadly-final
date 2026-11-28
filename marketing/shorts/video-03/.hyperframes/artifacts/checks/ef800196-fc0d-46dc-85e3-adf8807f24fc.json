@@ -1,0 +1,379 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 28.681,
+    "samples": [
+      1.593,
+      4.78,
+      7.967,
+      11.154,
+      14.341,
+      17.527,
+      20.714,
+      23.901,
+      27.088
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.593,
+      7.967,
+      14.341,
+      20.714,
+      27.088
+    ],
+    "checked": 34,
+    "passed": 34
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"FIND THE FAKE LINK.\" (4 words) is on screen 0.28 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "FIND THE FAKE LINK.",
+        "selector": "#loop-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/loop.html",
+        "bbox": {
+          "x": 263.06,
+          "y": 358,
+          "width": 553.8800000000001,
+          "height": 187.39
+        },
+        "time": 28.401,
+        "words": 4,
+        "seconds": 0.284,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 28.058,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.182,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.307,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.432,
+            "opacity": 1,
+            "heightPx": 187
+          },
+          {
+            "time": 28.556,
+            "opacity": 1,
+            "heightPx": 187
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"login.microsoftonline.com\" (3 words) is on screen 0.28 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "login.microsoftonline.com",
+        "selector": "#loop-rows > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/loop.html",
+        "bbox": {
+          "x": 211,
+          "y": 588.5,
+          "width": 420.02,
+          "height": 37
+        },
+        "time": 28.401,
+        "words": 3,
+        "seconds": 0.284,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 28.058,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.182,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.307,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.432,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 28.556,
+            "opacity": 1,
+            "heightPx": 37
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"outlook.office.com/mail\" (4 words) is on screen 0.28 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "outlook.office.com/mail",
+        "selector": "#loop-rows > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/loop.html",
+        "bbox": {
+          "x": 211,
+          "y": 694.5,
+          "width": 386.4100000000001,
+          "height": 37
+        },
+        "time": 28.401,
+        "words": 4,
+        "seconds": 0.284,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 28.058,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.182,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.307,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.432,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 28.556,
+            "opacity": 1,
+            "heightPx": 37
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"microsoft-verify.top/login\" (4 words) is on screen 0.28 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "microsoft-verify.top/login",
+        "selector": "#loop-rows > div:nth-of-type(3) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/loop.html",
+        "bbox": {
+          "x": 211,
+          "y": 800.5,
+          "width": 436.80999999999995,
+          "height": 37
+        },
+        "time": 28.401,
+        "words": 4,
+        "seconds": 0.284,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 28.058,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.182,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.307,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.432,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 28.556,
+            "opacity": 1,
+            "heightPx": 37
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"www.microsoft.com/security\" (4 words) is on screen 0.28 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "www.microsoft.com/security",
+        "selector": "#loop-rows > div:nth-of-type(4) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/loop.html",
+        "bbox": {
+          "x": 211,
+          "y": 906.5,
+          "width": 436.80999999999995,
+          "height": 37
+        },
+        "time": 28.401,
+        "words": 4,
+        "seconds": 0.284,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 28.058,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.182,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.307,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.432,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 28.556,
+            "opacity": 1,
+            "heightPx": 37
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"activedirectory.windows.net\" (3 words) is on screen 0.28 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "activedirectory.windows.net",
+        "selector": "#loop-rows > div:nth-of-type(5) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/loop.html",
+        "bbox": {
+          "x": 211,
+          "y": 1012.5,
+          "width": 453.61,
+          "height": 37
+        },
+        "time": 28.401,
+        "words": 3,
+        "seconds": 0.284,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 28.058,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.182,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.307,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.432,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 28.556,
+            "opacity": 1,
+            "heightPx": 37
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 230
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #doubt-world { position: absolute; inset: 0; }
+    #doubt-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #doubt-note {
+      position: absolute; left: 60px; right: 60px; top: 372px; text-align: center;
+      font-family: var(--font-poster); font-size: 78px; line-height: 1.06; color: var(--ink);
+    }
+    #doubt-note .em { color: var(--danger); }
+    #doubt-rows { position: absolute; left: 120px; top: 560px; width: 700px; }
+    .row {
+      position: relative; margin-bottom: 12px; padding: 20px 24px;
+      background: var(--surface); border: 1px solid var(--hair); border-radius: 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .row .num {
+      width: 52px; height: 52px; border-radius: 999px; flex: none;
+      background: var(--elevated); color: var(--ink);
+      font-family: var(--font-body); font-weight: 800; font-size: 30px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .row .url {
+      font-family: var(--font-mono); font-weight: 500; font-size: 28px;
+      color: #e8e8ee; white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="doubt" data-width="1080" data-height="1920">
+    <!-- VO doubts each link in turn: "One looks official." (3.40) · "Two
+         looks corporate." (5.25) · "Four, you already trust." (7.55) · "And
+         five? Five looks like the scam, right?" (9.90). Scene-local starts:
+         0.28 / 2.13 / 4.43 / 6.78; the note lands on "right?" (~8.28). -->
+    <div id="doubt-world" class="clip" data-start="0" data-duration="10.104">
+      <div id="doubt-mark">QUADLY</div>
+
+      <div id="doubt-note">
+        DON'T TRUST<br /><span class="em">THE VIBE.</span>
+      </div>
+
+      <div id="doubt-rows">
+        <div class="row" id="doubt-r1">
+          <div class="num" data-layout-ignore>1</div>
+          <div class="url">login.microsoftonline.com</div>
+        </div>
+        <div class="row" id="doubt-r2">
+          <div class="num" data-layout-ignore>2</div>
+          <div class="url">outlook.office.com/mail</div>
+        </div>
+        <div class="row" id="doubt-r3">
+          <div class="num" data-layout-ignore>3</div>
+          <div class="url">microsoft-verify.top/login</div>
+        </div>
+        <div class="row" id="doubt-r4">
+          <div class="num" data-layout-ignore>4</div>
+          <div class="url">www.microsoft.com/security</div>
+        </div>
+        <div class="row" id="doubt-r5">
+          <div class="num" data-layout-ignore>5</div>
+          <div class="url">activedirectory.windows.net</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const touch = (sel, at) => {
+      tl.fromTo(sel, { x: 6 }, { x: 0, duration: 0.2, ease: "power3.out" }, at);
+      tl.fromTo(
+        sel,
+        { borderColor: "rgba(32, 120, 255, 0.65)" },
+        { borderColor: "rgba(255, 255, 255, 0.09)", duration: 0.7, ease: "power2.out" },
+        at
+      );
+    };
+    // one row per spoken doubt, scene-local times
+    touch("#doubt-r1", 0.28);
+    touch("#doubt-r2", 2.13);
+    touch("#doubt-r4", 4.43);
+    touch("#doubt-r5", 6.78);
+    // the misdirection note lands on "right?" (abs 11.65, local 8.43)
+    tl.fromTo(
+      "#doubt-note",
+      { opacity: 0, scale: 1.5, filter: "blur(10px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out" },
+      8.28
+    );
+    window.__timelines["doubt"] = tl;
+  </script>
+</template>

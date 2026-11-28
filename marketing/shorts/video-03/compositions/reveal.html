@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #rev-world { position: absolute; inset: 0; }
+    #rev-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #rev-mega {
+      position: absolute; left: 60px; right: 60px; top: 380px; text-align: center;
+      font-family: var(--font-poster); font-size: 100px; line-height: 1; color: var(--ink);
+    }
+    #rev-mega .em { color: var(--danger); }
+    #rev-rows { position: absolute; left: 120px; top: 560px; width: 700px; }
+    .row {
+      position: relative; margin-bottom: 12px; padding: 20px 24px;
+      background: var(--surface); border: 1px solid var(--hair); border-radius: 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .row .num {
+      width: 52px; height: 52px; border-radius: 999px; flex: none;
+      font-family: var(--font-body); font-weight: 800; font-size: 30px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .row .url { font-family: var(--font-mono); font-weight: 500; font-size: 28px; color: #e8e8ee; white-space: nowrap; }
+    #rev-fake {
+      position: absolute; left: 120px; top: 768px; width: 700px;
+      background: rgba(248, 113, 113, 0.12); border: 2px solid var(--danger); border-radius: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px;
+    }
+    #rev-fake .num {
+      width: 52px; height: 52px; border-radius: 999px; flex: none;
+      background: var(--danger); color: #000000;
+      font-family: var(--font-body); font-weight: 800; font-size: 30px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #rev-fake .url { font-family: var(--font-mono); font-weight: 600; font-size: 28px; color: var(--ink); white-space: nowrap; }
+    #rev-fake .tag {
+      font-family: var(--font-body); font-weight: 800; font-size: 30px;
+      letter-spacing: 0.12em; color: var(--danger); white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
+    <!-- VO: "The fake is number three." (23.45, local 0.12) — the slam -->
+    <div id="rev-world" class="clip" data-start="0" data-duration="2.526">
+      <div id="rev-mark">QUADLY</div>
+      <div id="rev-mega">IT'S <span class="em">#3.</span></div>
+
+      <div id="rev-rows">
+        <div class="row" id="rev-r1" style="opacity: 0.25;">
+          <div class="num" data-layout-ignore style="background: var(--elevated); color: var(--ink);">1</div>
+          <div class="url" style="color: #6a6a72;">login.microsoftonline.com</div>
+        </div>
+        <div class="row" id="rev-r2" style="opacity: 0.25;">
+          <div class="num" data-layout-ignore style="background: var(--elevated); color: var(--ink);">2</div>
+          <div class="url" style="color: #6a6a72;">outlook.office.com/mail</div>
+        </div>
+        <div class="row" id="rev-r4" style="opacity: 0.25; margin-top: 104px;">
+          <div class="num" data-layout-ignore style="background: var(--elevated); color: var(--ink);">4</div>
+          <div class="url" style="color: #6a6a72;">www.microsoft.com/security</div>
+        </div>
+        <div class="row" id="rev-r5" style="opacity: 0.25;">
+          <div class="num" data-layout-ignore style="background: var(--elevated); color: var(--ink);">5</div>
+          <div class="url" style="color: #6a6a72;">activedirectory.windows.net</div>
+        </div>
+      </div>
+
+      <!-- the accused link, redrawn in place of row 3 -->
+      <div id="rev-fake">
+        <div class="num" data-layout-ignore>3</div>
+        <div class="url">microsoft-verify.top/login</div>
+        <div class="tag">FAKE</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the slam lands with the spoken line
+    tl.fromTo(
+      "#rev-mega",
+      { opacity: 0, scale: 1.6, filter: "blur(10px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out" },
+      0.12
+    );
+    tl.fromTo("#rev-mega", { x: -12 }, { x: 0, duration: 0.34, ease: "elastic.out(1, 0.5)" }, 0.26);
+    // the accused row punches in over its slot
+    tl.fromTo(
+      "#rev-fake",
+      { opacity: 0, y: 30, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power3.out" },
+      0.2
+    );
+    window.__timelines["reveal"] = tl;
+  </script>
+</template>

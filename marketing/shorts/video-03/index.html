@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"handle","type":"string","label":"Handle","default":"@quadly"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Quadly Short 03 — Find the fake link.</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      /* Quadly tokens (frontend/src/styles/tokens.css) mapped for video */
+      :root {
+        --ground: #000000;               /* --color-page */
+        --surface: #121215;              /* --qs-card */
+        --elevated: #1c1c21;             /* --qs-elevated */
+        --hair: rgba(255, 255, 255, 0.09); /* --qs-elevated-border */
+        --ink: #ffffff;                  /* --color-text */
+        --muted: #a1a1aa;                /* --color-text-muted */
+        --accent: #2078ff;               /* --color-primary */
+        --danger: #f87171;               /* --color-danger */
+        --success: #22c55e;              /* --color-success */
+        --font-poster: "Archivo Black", "Poppins", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-body);
+      }
+      #grain {
+        position: absolute; inset: 0;
+        background-image: var(--grain);
+        mix-blend-mode: overlay;
+        opacity: 0.09;
+        pointer-events: none;
+      }
+      #vignette {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 90% 78% at 50% 40%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.4) 100%);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Day 3 ST puzzle: "Find the fake link." Five Microsoft-flavoured links,
+      one fake (microsoft-verify.top) hiding among scary-looking real domains.
+      Voiceover is the clock (Kokoro af_heart, 10 lines); every note lands on
+      its anchor word. Cuts on the bed's bars (95.1 BPM, bar = 2.526 s):
+      3.121 / 13.225 / 23.329 / 25.855 · loop-back ends 28.681.
+    -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="28.681"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- ===== scenes ===== -->
+      <div id="hook"   data-composition-id="hook"   data-composition-src="compositions/hook.html"   data-start="0"      data-duration="3.121"  data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="doubt"  data-composition-id="doubt"  data-composition-src="compositions/doubt.html"  data-start="3.121"  data-duration="10.104" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="tell"   data-composition-id="tell"   data-composition-src="compositions/tell.html"   data-start="13.225" data-duration="10.104" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="23.329" data-duration="2.526"  data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 4"></div>
+      <div id="cta"    data-composition-id="cta"    data-composition-src="compositions/cta.html"    data-start="25.855" data-duration="2.526"  data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="loop"   data-composition-id="loop"   data-composition-src="compositions/loop.html"   data-start="28.381" data-duration="0.3"    data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 6"></div>
+
+      <!-- ===== treatment overlays ===== -->
+      <div id="vignette" class="clip" data-start="0" data-duration="28.681" data-track-index="12" data-layout-ignore></div>
+      <div id="grain" class="clip" data-start="0" data-duration="28.681" data-track-index="13" data-layout-ignore></div>
+
+      <!-- ===== voiceover (the clock) ===== -->
+      <audio id="L01" src="assets/voice/L01.wav" class="clip" data-start="0.15"  data-duration="2.731" data-volume="1.135" data-track-index="19"></audio>
+      <audio id="L02" src="assets/voice/L02.wav" class="clip" data-start="3.4"   data-duration="1.152" data-volume="1.135" data-track-index="19"></audio>
+      <audio id="L03" src="assets/voice/L03.wav" class="clip" data-start="5.25"  data-duration="1.173" data-volume="1.135" data-track-index="19"></audio>
+      <audio id="L04" src="assets/voice/L04.wav" class="clip" data-start="7.55"  data-duration="1.451" data-volume="1.135" data-track-index="19"></audio>
+      <audio id="L05" src="assets/voice/L05.wav" class="clip" data-start="9.9"   data-duration="2.347" data-volume="1.135" data-track-index="19"></audio>
+      <audio id="L06" src="assets/voice/L06.wav" class="clip" data-start="13.4"  data-duration="2.347" data-volume="1.135" data-track-index="19"></audio>
+      <audio id="L07" src="assets/voice/L07.wav" class="clip" data-start="16.05" data-duration="2.901" data-volume="1.135" data-track-index="19"></audio>
+      <audio id="L08" src="assets/voice/L08.wav" class="clip" data-start="19.15" data-duration="3.328" data-volume="1.135" data-track-index="19"></audio>
+      <audio id="L09" src="assets/voice/L09.wav" class="clip" data-start="23.45" data-duration="1.472" data-volume="1.135" data-track-index="19"></audio>
+      <audio id="L10" src="assets/voice/L10.wav" class="clip" data-start="25.95" data-duration="1.749" data-volume="1.135" data-track-index="19"></audio>
+
+      <!-- ===== bed + effects (peaks measured via `hyperframes audio`) ===== -->
+      <audio id="bgm" src="assets/bgm/track.wav" class="clip" data-start="0" data-duration="28.681" data-media-start="0.595" data-volume="0.182" data-fade-in="0.4" data-fade-out="1.4" data-track-index="20"></audio>
+      <!-- whooshes on the cuts -->
+      <audio id="w1" src="assets/sfx/whoosh.mp3" class="clip" data-start="2.992" data-duration="0.6" data-volume="0.568" data-track-index="21"></audio>
+      <audio id="w2" src="assets/sfx/whoosh-long.mp3" class="clip" data-start="12.855" data-duration="0.6" data-media-start="2.1" data-volume="0.568" data-track-index="21"></audio>
+      <audio id="w3" src="assets/sfx/whoosh.mp3" class="clip" data-start="23.2" data-duration="0.6" data-volume="0.568" data-track-index="21"></audio>
+      <audio id="w4" src="assets/sfx/whoosh-long.mp3" class="clip" data-start="25.485" data-duration="0.6" data-media-start="2.1" data-volume="0.568" data-track-index="21"></audio>
+      <!-- the backwards-reading arrow gets its own soft sweep -->
+      <audio id="w-arrow" src="assets/sfx/whoosh.mp3" class="clip" data-start="14.821" data-duration="0.6" data-volume="0.397" data-track-index="26"></audio>
+      <!-- impact under the reveal slam -->
+      <audio id="impact" src="assets/sfx/impact.mp3" class="clip" data-start="23.41" data-duration="2.1" data-volume="0.624" data-track-index="23"></audio>
+      <!-- pops: row highlights, the note, the chips -->
+      <audio id="p1" src="assets/sfx/pop.mp3" class="clip" data-start="3.413" data-duration="0.72" data-volume="0.568" data-track-index="24"></audio>
+      <audio id="p2" src="assets/sfx/pop.mp3" class="clip" data-start="5.263" data-duration="0.72" data-volume="0.568" data-track-index="24"></audio>
+      <audio id="p3" src="assets/sfx/pop.mp3" class="clip" data-start="7.563" data-duration="0.72" data-volume="0.568" data-track-index="24"></audio>
+      <audio id="p4" src="assets/sfx/pop.mp3" class="clip" data-start="9.963" data-duration="0.72" data-volume="0.568" data-track-index="24"></audio>
+      <audio id="p5" src="assets/sfx/pop.mp3" class="clip" data-start="11.413" data-duration="0.72" data-volume="0.624" data-track-index="24"></audio>
+      <audio id="p6" src="assets/sfx/pop.mp3" class="clip" data-start="16.213" data-duration="0.72" data-volume="0.568" data-track-index="24"></audio>
+      <audio id="p7" src="assets/sfx/pop.mp3" class="clip" data-start="19.363" data-duration="0.72" data-volume="0.624" data-track-index="24"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
