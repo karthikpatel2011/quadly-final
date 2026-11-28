@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { apiFetch } from '../../lib/api.js';
+import { playPing } from '../../lib/sfx.js';
 import Logo from '../Logo.jsx';
 import './onboarding.css';
 
@@ -215,6 +216,7 @@ export default function OnboardingFlow() {
     })
       .then(() => {
         setSave('saved');
+        playPing(); // the walk into the Home — the flow's biggest dopamine moment
         setTimeout(() => window.location.assign('/app'), 700);
       })
       .catch((err) => {
@@ -387,7 +389,7 @@ export default function OnboardingFlow() {
               <button
                 type="button"
                 className={`ob2-phish__mail is-a${phishPick === 'a' ? ' is-pick' : ''}`}
-                onClick={() => setPhishPick('a')}
+                onClick={() => { playPing(); setPhishPick('a'); }}
               >
                 <span className="ob2-phish__from">security@yourbank-verify.ru</span>
                 <span className="ob2-phish__subj">URGENT — verify your password now</span>
@@ -516,7 +518,7 @@ export default function OnboardingFlow() {
             <div className="ob2-rows" role="radiogroup" aria-label={currentQ.q}>
               {currentQ.options.map((o, oi) => (
                 <button key={o} type="button" role="radio" aria-checked={checkPicks[checkIndex] === oi}
-                  className={`ob2-row${checkPicks[checkIndex] === oi ? ' is-on' : ''}`} onClick={() => setCheckPicks((p) => { const n = [...p]; n[checkIndex] = oi; return n; })}>
+                  className={`ob2-row${checkPicks[checkIndex] === oi ? ' is-on' : ''}`} onClick={() => { playPing(); setCheckPicks((p) => { const n = [...p]; n[checkIndex] = oi; return n; }); }}>
                   <span className="ob2-row__dot" aria-hidden="true" />
                   <span className="ob2-row__text">{o}</span>
                 </button>
