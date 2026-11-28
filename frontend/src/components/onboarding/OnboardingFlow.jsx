@@ -64,40 +64,35 @@ const QUESTIONS = [
 
 const FIELD_BY_STEP = { goal: 'goal', situation: 'situation', knowledge: 'knowledge', role: 'roleInterest' };
 
-// The three tracks — each tab inspects the stack and career trajectory.
-const TOOLS = [
+// The two tracks — both visible on arrival; clicking a card opens its
+// details below. Cybersecurity and AI/ML, learned in one job.
+const TRACKS = [
   {
     id: 'cyber',
+    index: '01',
     name: 'Cybersecurity',
-    tag: 'Defend systems',
+    what: 'Defend systems — judge what’s real in the noise and shut it down.',
+    offer: 'We offer: SOC tickets · incident drills · a verified work record.',
     thesis: 'You work the queue inside a security operations team: alerts come in, you judge what is real, and you shut it down — on the record. The automations you build clear the repeat work; the call stays yours.',
     stack: ['HTTP & Web', 'Networking', 'Linux', 'Python'],
     roles: 'SOC Analyst, Security Engineer',
     outlook: '+33% growth (3.5M+ open roles)',
   },
   {
-    id: 'ai',
-    name: 'AI',
-    tag: 'Direct models',
-    thesis: 'You make the machine useful — wiring context, triggers and checks so repetitive work runs itself. The craft is judgement over the model: direct it, verify it, own the output.',
-    stack: ['Prompting', 'Agents', 'Triggers', 'Python'],
-    roles: 'AI Automation Engineer, AI Ops',
+    id: 'aiml',
+    index: '02',
+    name: 'AI / ML',
+    what: 'Direct models and build the automations that do the busy work.',
+    offer: 'We offer: AI drills · automation builds · the three rules.',
+    thesis: 'You build the automations that run the team — wiring context, triggers and checks so repetitive work runs itself — and learn how models see patterns so you know when they’re wrong. The craft is judgement over the machine.',
+    stack: ['Prompting', 'Agents', 'Data basics', 'Python'],
+    roles: 'AI Automation Engineer, AI Ops, ML Engineer',
     outlook: '+40% demand (WEF fastest-growing)',
   },
-  {
-    id: 'ml',
-    name: 'ML',
-    tag: 'Train models',
-    thesis: 'You teach machines to see patterns — and you learn when they’re wrong. Enough depth to read a model’s output and trust the right things; none of the PhD theatre.',
-    stack: ['Data basics', 'Train vs. test', 'Confidence', 'Python'],
-    roles: 'ML Engineer, Data Scientist',
-    outlook: '+34% growth (WEF fastest-growing)',
-  },
 ];
-
 export default function OnboardingFlow() {
   const [stepIndex, setStepIndex] = useState(0); // 0 = intro screen
-  const [tool, setTool] = useState('cyber'); // cybersecurity leads
+  const [track, setTrack] = useState(null); // both options visible; details open on click
   const [answers, setAnswers] = useState({ goal: '', situation: '', knowledge: '', roleInterest: '' });
   const [save, setSave] = useState('idle'); // idle | saving | saved | error
   const [saveMsg, setSaveMsg] = useState('');
@@ -151,30 +146,34 @@ export default function OnboardingFlow() {
       </p>
 
       <div className="ob2__stage" key={step}>
-        {/* ---- the intro screen: three tracks, inspect before you commit ---- */}
+        {/* ---- the intro screen: both options on arrival, details on click ---- */}
         {step === 'intro' && (
-          <section className="ob2-step" aria-label="The three tracks">
-            <h1 className="ob2__q">Three tools. One job.</h1>
-            <p className="ob2__sub">Choose a track to inspect the stack and career trajectory.</p>
+          <section className="ob2-step" aria-label="The two tracks">
+            <h1 className="ob2__q">Two tracks. One job.</h1>
+            <p className="ob2__sub">
+              Cybersecurity has 3.5M+ open roles worldwide and AI is the
+              fastest-growing skill on record — here, you learn both by doing
+              the job.
+            </p>
 
-            <div className="ob2-tabs" role="tablist" aria-label="The three tracks">
-              {TOOLS.map((t, i) => (
+            <div className="ob2-cards">
+              {TRACKS.map((t) => (
                 <button
                   key={t.id}
                   type="button"
-                  role="tab"
-                  aria-selected={tool === t.id}
-                  className={`ob2-tab${tool === t.id ? ' is-on' : ''}`}
-                  onClick={() => setTool(t.id)}
+                  aria-pressed={track === t.id}
+                  className={`ob2-glass${track === t.id ? ' is-on' : ''}`}
+                  onClick={() => setTrack(track === t.id ? null : t.id)}
                 >
-                  <span className="ob2-tab__prefix">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="ob2-tab__name">{t.name}</span>
-                  <span className="ob2-tab__tag">{t.tag}</span>
+                  <span className="ob2-glass__index">{t.index}</span>
+                  <span className="ob2-glass__name">{t.name}</span>
+                  <span className="ob2-glass__what">{t.what}</span>
+                  <span className="ob2-glass__offer">{t.offer}</span>
                 </button>
               ))}
             </div>
 
-            {TOOLS.filter((t) => t.id === tool).map((t) => (
+            {TRACKS.filter((t) => t.id === track).map((t) => (
               <div className="ob2-detail" role="note" key={t.id}>
                 <div className="ob2-detail__left">
                   <p className="ob2-detail__thesis">{t.thesis}</p>
