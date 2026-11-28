@@ -9,7 +9,7 @@ import './onboarding.css';
    know, and the role that pulls them. Answers save to the real profile
    through POST /api/onboarding; nothing fakes a step. */
 
-const STEPS = ['intro', 'goal', 'situation', 'knowledge', 'role', 'done'];
+const STEPS = ['intro', 'goal', 'situation', 'knowledge', 'role', 'uikit', 'done'];
 
 const QUESTIONS = [
   {
@@ -60,9 +60,16 @@ const QUESTIONS = [
       'Not sure yet — show me',
     ],
   },
+  {
+    id: 'uiKit',
+    step: 'uikit',
+    title: 'Do you want any UI kit?',
+    hint: 'Compulsory — pick one. Yes packages our design system, dashboard and login system as a kit you can reuse.',
+    options: ['Yes — include the UI kit', 'No — just the training'],
+  },
 ];
 
-const FIELD_BY_STEP = { goal: 'goal', situation: 'situation', knowledge: 'knowledge', role: 'roleInterest' };
+const FIELD_BY_STEP = { goal: 'goal', situation: 'situation', knowledge: 'knowledge', role: 'roleInterest', uikit: 'uiKit' };
 
 // The two tracks — kept deliberately simple: the bar opens, you click one,
 // and it says one true sentence about the future.
@@ -75,7 +82,7 @@ export default function OnboardingFlow() {
   const [stepIndex, setStepIndex] = useState(0); // 0 = intro screen
   const [barOpen, setBarOpen] = useState(false);
   const [picked, setPicked] = useState(null);
-  const [answers, setAnswers] = useState({ goal: '', situation: '', knowledge: '', roleInterest: '' });
+  const [answers, setAnswers] = useState({ goal: '', situation: '', knowledge: '', roleInterest: '', uiKit: '' });
   const [save, setSave] = useState('idle'); // idle | saving | saved | error
   const [saveMsg, setSaveMsg] = useState('');
 
@@ -100,7 +107,7 @@ export default function OnboardingFlow() {
     apiFetch('/onboarding', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, ...answers }),
+      body: JSON.stringify({ email, ...answers, uiKit: answers.uiKit === 'Yes — include the UI kit' }),
     })
       .then(() => {
         setSave('saved');
@@ -228,6 +235,12 @@ export default function OnboardingFlow() {
             <p className="ob2__sub">
               Your answers are saved to your profile. Your dashboard opens next —
               it’s a blank slate for now; the work arrives with the next build.
+              {answers.uiKit === 'Yes — include the UI kit' && (
+                <>
+                  {' '}Your UI kit is included — it lives at{' '}
+                  <a className="ob2__kitlink" href="/kit">/kit</a>.
+                </>
+              )}
             </p>
             <p className={`ob2__save ${save === 'error' ? 'is-err' : ''}`}>
               {save === 'saving' && 'Saving…'}

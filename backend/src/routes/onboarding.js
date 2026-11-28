@@ -59,6 +59,8 @@ function profilePatch(b = {}) {
   if (b.situation !== undefined) patch.situation = str(b.situation, 120);
   if (b.knowledge !== undefined) patch.knowledge = str(b.knowledge, 200);
   if (b.roleInterest !== undefined) patch.roleInterest = str(b.roleInterest, 80);
+  // The compulsory onboarding question: do they want the UI kit?
+  if (b.uiKit !== undefined) patch.uiKit = b.uiKit === true;
   return patch;
 }
 
@@ -164,6 +166,12 @@ router.post('/', async (req, res) => {
     practiceTime: patch.practiceTime ?? null,
     targetDate: patch.targetDate ?? null,
     selfRating: patch.selfRating ?? null,
+    // The new onboarding's four answers + the UI-kit choice.
+    goal: patch.goal ?? null,
+    situation: patch.situation ?? null,
+    knowledge: patch.knowledge ?? null,
+    roleInterest: patch.roleInterest ?? null,
+    uiKit: patch.uiKit ?? false,
     // The plan length the student chose (30/60/90). The default covers every
     // request that predates the choice — including API clients from before it.
     planDays: patch.planDays ?? 90,

@@ -309,3 +309,5 @@
   .ob2-tab:first-child { border-top: 0; }
   .ob2-tab.is-on { box-shadow: inset 2px 0 0 0 #38BDF8; }
 }
+
+.ob2__kitlink { color: #38BDF8; text-decoration: underline; text-underline-offset: 3px; }

@@ -18,6 +18,7 @@ import FeaturesPage from './components/marketing/FeaturesPage.jsx';
 import SquadsPage from './components/marketing/SquadsPage.jsx';
 import ContactPage from './components/marketing/ContactPage.jsx';
 import BlogPage from './components/marketing/BlogPage.jsx';
+import KitPage from './components/kit/KitPage.jsx';
 
 const SECTIONS = [
   ['hero', HeroSection],
@@ -80,6 +81,10 @@ export default function App() {
   // The student product: readiness map, daily missions, Circle-to-Ask.
   // Sub-routes (/app/plan, /app/practice/…) render the same dashboard shell,
   // which resolves its own view from the path.
+  if (page === 'kit') {
+    return <KitPage />;
+  }
+
   if (page === 'onboarding') {
     return <OnboardingFlow />;
   }
