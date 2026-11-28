@@ -1,61 +1,114 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-composition-variables='[{"id":"handle","type":"string","label":"Handle","default":"@quadly"}]'>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Quadly Short 02 — If you want a cyber job, stop doing this.</title>
+    <script src="assets/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
+      /* Quadly tokens (frontend/src/styles/tokens.css) mapped for video */
       :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
+        --ground: #000000;               /* --color-page */
+        --surface: #121215;              /* --qs-card */
+        --elevated: #1c1c21;             /* --qs-elevated */
+        --hair: rgba(255, 255, 255, 0.09); /* --qs-elevated-border */
+        --ink: #ffffff;                  /* --color-text */
+        --muted: #a1a1aa;                /* --color-text-muted */
+        --accent: #2078ff;               /* --color-primary */
+        --danger: #f87171;               /* --color-danger */
+        --success: #22c55e;              /* --color-success */
+        --paper: #fafaf9;                /* --landing-paper */
+        --paper-line: #e0e0db;           /* --landing-line-paper */
+        --paper-ink: #0b0b0c;            /* --landing-ink */
+        --paper-muted: #5a5a64;          /* --landing-muted */
+        --font-poster: "Archivo Black", "Poppins", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
       }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
         background: var(--ground);
+        font-family: var(--font-body);
       }
-      #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
+      #grain {
+        position: absolute; inset: 0;
+        background-image: var(--grain);
+        mix-blend-mode: overlay;
+        opacity: 0.09;
+        pointer-events: none;
       }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
+      #vignette {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 90% 78% at 50% 40%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.4) 100%);
+        pointer-events: none;
       }
     </style>
   </head>
   <body>
+    <!--
+      Voiceover is the clock: eight lines (Kokoro af_heart, word timings from
+      `hyperframes transcribe`), each note slams on its anchor word. Cuts stay
+      on the bed's bar grid: 95.1 BPM from media-start 0.595, one bar 2.526 s.
+      Cuts: 3.121 / 10.699 / 18.277 / 23.329 / 25.855 · ends 28.681.
+    -->
     <div
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
+      data-duration="28.681"
+      data-width="1080"
+      data-height="1920"
     >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+      <!-- ===== scenes ===== -->
+      <div id="hook"   data-composition-id="hook"   data-composition-src="compositions/hook.html"   data-start="0"      data-duration="3.121" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="certs"  data-composition-id="certs"  data-composition-src="compositions/certs.html"  data-start="3.121"  data-duration="7.578" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="truth"  data-composition-id="truth"  data-composition-src="compositions/truth.html"  data-start="10.699" data-duration="7.578" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="build"  data-composition-id="build"  data-composition-src="compositions/build.html"  data-start="18.277" data-duration="5.052" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 4"></div>
+      <div id="payoff" data-composition-id="payoff" data-composition-src="compositions/payoff.html" data-start="23.329" data-duration="2.526" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="cta"    data-composition-id="cta"    data-composition-src="compositions/cta.html"    data-start="25.855" data-duration="2.526" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 6"></div>
+      <div id="loop"   data-composition-id="loop"   data-composition-src="compositions/loop.html"   data-start="28.381" data-duration="0.3"   data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 7"></div>
+
+      <!-- ===== treatment overlays ===== -->
+      <div id="vignette" class="clip" data-start="0" data-duration="28.681" data-track-index="12" data-layout-ignore></div>
+      <div id="grain" class="clip" data-start="0" data-duration="28.681" data-track-index="13" data-layout-ignore></div>
+
+      <!-- ===== voiceover (the clock) ===== -->
+      <audio id="L01" src="assets/voice/L01.wav" class="clip" data-start="0.15"  data-duration="2.475" data-volume="1" data-track-index="19"></audio>
+      <audio id="L02" src="assets/voice/L02.wav" class="clip" data-start="3.3"   data-duration="1.365" data-volume="1" data-track-index="19"></audio>
+      <audio id="L03" src="assets/voice/L03.wav" class="clip" data-start="4.95"  data-duration="4.309" data-volume="1" data-track-index="19"></audio>
+      <audio id="L04" src="assets/voice/L04.wav" class="clip" data-start="10.85"  data-duration="2.987" data-volume="1" data-track-index="19"></audio>
+      <audio id="L05" src="assets/voice/L05.wav" class="clip" data-start="14.05"  data-duration="3.797" data-volume="1" data-track-index="19"></audio>
+      <audio id="L06" src="assets/voice/L06.wav" class="clip" data-start="18.4"   data-duration="4.139" data-volume="1" data-track-index="19"></audio>
+      <audio id="L07" src="assets/voice/L07.wav" class="clip" data-start="23.45"  data-duration="1.6"   data-volume="1" data-track-index="19"></audio>
+      <audio id="L08" src="assets/voice/L08.wav" class="clip" data-start="25.95"  data-duration="2.432" data-volume="1" data-track-index="19"></audio>
+
+      <!-- ===== bed + effects (peaks measured via `hyperframes audio`) ===== -->
+      <audio id="bgm" src="assets/bgm/track.wav" class="clip" data-start="0" data-duration="28.681" data-media-start="0.595" data-volume="0.16" data-fade-in="0.4" data-fade-out="1.4" data-track-index="20"></audio>
+      <!-- whooshes on the cuts (short / long rotated) + one for the strike -->
+      <audio id="w1" src="assets/sfx/whoosh.mp3" class="clip" data-start="2.992" data-duration="0.6" data-volume="0.5" data-track-index="21"></audio>
+      <audio id="w2" src="assets/sfx/whoosh-long.mp3" class="clip" data-start="10.329" data-duration="0.6" data-media-start="2.1" data-volume="0.5" data-track-index="21"></audio>
+      <audio id="w3" src="assets/sfx/whoosh.mp3" class="clip" data-start="18.148" data-duration="0.6" data-volume="0.5" data-track-index="21"></audio>
+      <audio id="w4" src="assets/sfx/whoosh.mp3" class="clip" data-start="23.2" data-duration="0.6" data-volume="0.5" data-track-index="21"></audio>
+      <audio id="w5" src="assets/sfx/whoosh-long.mp3" class="clip" data-start="25.485" data-duration="0.6" data-media-start="2.1" data-volume="0.5" data-track-index="21"></audio>
+      <audio id="w-strike" src="assets/sfx/whoosh.mp3" class="clip" data-start="10.771" data-duration="0.6" data-volume="0.4" data-track-index="26"></audio>
+      <!-- impact under the payoff line -->
+      <audio id="impact" src="assets/sfx/impact.mp3" class="clip" data-start="23.46" data-duration="2.1" data-volume="0.55" data-track-index="23"></audio>
+      <!-- pops: cert cards, stamp, counter, build chips -->
+      <audio id="p1" src="assets/sfx/pop.mp3" class="clip" data-start="3.763" data-duration="0.72" data-volume="0.5" data-track-index="24"></audio>
+      <audio id="p2" src="assets/sfx/pop.mp3" class="clip" data-start="4.963" data-duration="0.72" data-volume="0.5" data-track-index="24"></audio>
+      <audio id="p3" src="assets/sfx/pop.mp3" class="clip" data-start="5.963" data-duration="0.72" data-volume="0.5" data-track-index="24"></audio>
+      <audio id="p4" src="assets/sfx/pop.mp3" class="clip" data-start="7.363" data-duration="0.72" data-volume="0.5" data-track-index="24"></audio>
+      <audio id="p5" src="assets/sfx/pop.mp3" class="clip" data-start="9.363" data-duration="0.72" data-volume="0.5" data-track-index="24"></audio>
+      <audio id="p6" src="assets/sfx/pop.mp3" class="clip" data-start="9.613" data-duration="0.72" data-volume="0.55" data-track-index="25"></audio>
+      <audio id="p7" src="assets/sfx/pop.mp3" class="clip" data-start="19.213" data-duration="0.72" data-volume="0.5" data-track-index="24"></audio>
+      <audio id="p8" src="assets/sfx/pop.mp3" class="clip" data-start="20.613" data-duration="0.72" data-volume="0.5" data-track-index="24"></audio>
+      <audio id="p9" src="assets/sfx/pop.mp3" class="clip" data-start="21.793" data-duration="0.72" data-volume="0.5" data-track-index="24"></audio>
     </div>
     <script>
-      const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
-      window.__timelines["main"] = tl;
-      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
     </script>
   </body>
 </html>

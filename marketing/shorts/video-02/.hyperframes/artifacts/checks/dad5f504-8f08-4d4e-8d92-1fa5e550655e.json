@@ -1,0 +1,296 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 8
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 3,
+    "findings": [
+      {
+        "selector": "#truth-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/truth.html",
+        "bbox": {
+          "x": 165.23,
+          "y": 343,
+          "width": 749.54,
+          "height": 192.5
+        },
+        "time": 14.341,
+        "rect": {
+          "left": 165.23,
+          "top": 343,
+          "right": 914.77,
+          "bottom": 535.5,
+          "width": 749.54,
+          "height": 192.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "RECRUITERSCOUNT PROOF.",
+        "message": "<div> \"RECRUITERSCOUNT PROOF.\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.341,
+        "lastSeen": 14.341,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.341
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 7.967,
+        "selector": "#cert-c1 > div:nth-of-type(3)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 274.77,
+          "top": 551.09,
+          "right": 612.73,
+          "bottom": 617.23,
+          "width": 337.96,
+          "height": 66.14
+        },
+        "containerSelector": "#cert-c2",
+        "text": "31 hours · completed",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 3.121,
+          "end": 10.699
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/certs.html",
+        "bbox": {
+          "x": 274.77,
+          "y": 551.09,
+          "width": 337.96,
+          "height": 66.14
+        },
+        "firstSeen": 7.967,
+        "lastSeen": 7.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.967
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 7.967,
+        "selector": "#cert-c2 > div:nth-of-type(3)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 266.77,
+          "top": 671.35,
+          "right": 604.54,
+          "bottom": 731.7,
+          "width": 337.78,
+          "height": 60.35
+        },
+        "containerSelector": "#cert-c3",
+        "text": "42 hours · completed",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.7,
+        "lifetime": {
+          "start": 3.121,
+          "end": 10.699
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/certs.html",
+        "bbox": {
+          "x": 266.77,
+          "y": 671.35,
+          "width": 337.78,
+          "height": 60.35
+        },
+        "firstSeen": 7.967,
+        "lastSeen": 7.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.967
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 7.967,
+        "selector": "#cert-c3 > div:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 266.64,
+          "top": 706.34,
+          "right": 722.97,
+          "bottom": 767.1,
+          "width": 456.33,
+          "height": 60.76
+        },
+        "containerSelector": "#cert-stamp",
+        "text": "CERTIFICATE OF COMPLETION",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.44,
+        "lifetime": {
+          "start": 3.121,
+          "end": 10.699
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/certs.html",
+        "bbox": {
+          "x": 266.64,
+          "y": 706.34,
+          "width": 456.33,
+          "height": 60.76
+        },
+        "firstSeen": 7.967,
+        "lastSeen": 7.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.967
+        ]
+      }
+    ],
+    "duration": 28.681,
+    "samples": [
+      1.593,
+      4.78,
+      7.967,
+      11.154,
+      14.341,
+      17.527,
+      20.714,
+      23.901,
+      27.088
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.593,
+      7.967,
+      14.341,
+      20.714,
+      27.088
+    ],
+    "checked": 23,
+    "passed": 23
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"IF YOU WANT A CYBER JOB…\" (6 words) is on screen 0.28 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "IF YOU WANT A CYBER JOB…",
+        "selector": "#loop-q",
+        "dataAttributes": {},
+        "sourceFile": "compositions/loop.html",
+        "bbox": {
+          "x": 206.31,
+          "y": 370,
+          "width": 667.3800000000001,
+          "height": 165.89
+        },
+        "time": 28.401,
+        "words": 6,
+        "seconds": 0.284,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 28.058,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.182,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.307,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.432,
+            "opacity": 1,
+            "heightPx": 166
+          },
+          {
+            "time": 28.556,
+            "opacity": 1,
+            "heightPx": 166
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 230
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

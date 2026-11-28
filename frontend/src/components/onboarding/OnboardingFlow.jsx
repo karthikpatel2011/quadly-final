@@ -64,35 +64,17 @@ const QUESTIONS = [
 
 const FIELD_BY_STEP = { goal: 'goal', situation: 'situation', knowledge: 'knowledge', role: 'roleInterest' };
 
-// The two tracks — both visible on arrival; clicking a card opens its
-// details below. Cybersecurity and AI/ML, learned in one job.
+// The two tracks — kept deliberately simple: the bar opens, you click one,
+// and it says one true sentence about the future.
 const TRACKS = [
-  {
-    id: 'cyber',
-    index: '01',
-    name: 'Cybersecurity',
-    what: 'Defend systems — judge what’s real in the noise and shut it down.',
-    offer: 'We offer: SOC tickets · incident drills · a verified work record.',
-    thesis: 'You work the queue inside a security operations team: alerts come in, you judge what is real, and you shut it down — on the record. The automations you build clear the repeat work; the call stays yours.',
-    stack: ['HTTP & Web', 'Networking', 'Linux', 'Python'],
-    roles: 'SOC Analyst, Security Engineer',
-    outlook: '+33% growth (3.5M+ open roles)',
-  },
-  {
-    id: 'aiml',
-    index: '02',
-    name: 'AI / ML',
-    what: 'Direct models and build the automations that do the busy work.',
-    offer: 'We offer: AI drills · automation builds · the three rules.',
-    thesis: 'You build the automations that run the team — wiring context, triggers and checks so repetitive work runs itself — and learn how models see patterns so you know when they’re wrong. The craft is judgement over the machine.',
-    stack: ['Prompting', 'Agents', 'Data basics', 'Python'],
-    roles: 'AI Automation Engineer, AI Ops, ML Engineer',
-    outlook: '+40% demand (WEF fastest-growing)',
-  },
+  { id: 'cyber', index: '01', name: 'Cybersecurity', line: 'You defend systems — hunting what’s real in the noise. In the future, that potential only grows.' },
+  { id: 'aiml', index: '02', name: 'AI & ML', line: 'You build automations and testing — so in the future, you have the potential to build AI.' },
 ];
+
 export default function OnboardingFlow() {
   const [stepIndex, setStepIndex] = useState(0); // 0 = intro screen
-  const [track, setTrack] = useState('cyber'); // the lead track starts selected
+  const [barOpen, setBarOpen] = useState(false);
+  const [picked, setPicked] = useState(null);
   const [answers, setAnswers] = useState({ goal: '', situation: '', knowledge: '', roleInterest: '' });
   const [save, setSave] = useState('idle'); // idle | saving | saved | error
   const [saveMsg, setSaveMsg] = useState('');
@@ -146,7 +128,7 @@ export default function OnboardingFlow() {
       </p>
 
       <div className="ob2__stage" key={step}>
-        {/* ---- the intro screen: both options on arrival, details on click ---- */}
+        {/* ---- the intro screen: the bar opens the two tracks ---- */}
         {step === 'intro' && (
           <section className="ob2-step" aria-label="The two tracks">
             <h1 className="ob2__q">Two tracks. One job.</h1>
@@ -156,43 +138,42 @@ export default function OnboardingFlow() {
               the job.
             </p>
 
-            <div className="ob2-cards">
-              {TRACKS.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  aria-pressed={track === t.id}
-                  className={`ob2-track${track === t.id ? ' is-on' : ''}`}
-                  onClick={() => setTrack(t.id)}
-                >
-                  <span className="ob2-track__index">{t.index}</span>
-                  <span className="ob2-track__name">{t.name}</span>
-                  <span className="ob2-track__what">{t.what}</span>
-                  <span className="ob2-track__offer">{t.offer}</span>
-                </button>
-              ))}
-            </div>
+            <div className="ob2-barwrap">
+              <button
+                type="button"
+                className="ob2-bar"
+                aria-expanded={barOpen}
+                onClick={() => setBarOpen(!barOpen)}
+              >
+                <span className="ob2-bar__label">The tracks</span>
+                <span className="ob2-bar__names">Cybersecurity · AI &amp; ML</span>
+                <span className="ob2-bar__toggle" aria-hidden="true">{barOpen ? '−' : '+'}</span>
+              </button>
 
-            {TRACKS.filter((t) => t.id === track).map((t) => (
-              <div className="ob2-detail" role="note" key={t.id}>
-                <div className="ob2-detail__left">
-                  <p className="ob2-detail__thesis">{t.thesis}</p>
-                  <div className="ob2-stack">
-                    {t.stack.map((x) => <span key={x} className="ob2-stack__tag">{x}</span>)}
+              {barOpen && (
+                <div className="ob2-bar__open">
+                  <div className="ob2-tracks">
+                    {TRACKS.map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        aria-pressed={picked === t.id}
+                        className={`ob2-track${picked === t.id ? ' is-on' : ''}`}
+                        onClick={() => setPicked(t.id)}
+                      >
+                        <span className="ob2-track__index">{t.index}</span>
+                        <span className="ob2-track__name">{t.name}</span>
+                      </button>
+                    ))}
                   </div>
+                  {picked && (
+                    <p className="ob2-pickline">
+                      {TRACKS.find((t) => t.id === picked).line}
+                    </p>
+                  )}
                 </div>
-                <div className="ob2-detail__right">
-                  <div className="ob2-kv">
-                    <span className="ob2-kv__k">Target roles</span>
-                    <span className="ob2-kv__v">{t.roles}</span>
-                  </div>
-                  <div className="ob2-kv">
-                    <span className="ob2-kv__k">10-yr outlook</span>
-                    <span className="ob2-kv__v">{t.outlook}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
+              )}
+            </div>
 
             <button type="button" className="ob2-cta" onClick={() => go('goal')}>
               Continue →

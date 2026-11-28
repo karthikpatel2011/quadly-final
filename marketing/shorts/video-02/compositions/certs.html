@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #certs-world { position: absolute; inset: 0; }
+    #certs-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    /* the paper certificates — the only light things in the film */
+    .cert {
+      position: absolute; left: 240px; width: 560px; padding: 26px 30px;
+      background: var(--paper); border: 1px solid var(--paper-line); border-radius: 8px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    }
+    .cert .chead {
+      font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.05em;
+      color: var(--paper-muted);
+    }
+    .cert .cname {
+      margin-top: 12px; font-family: var(--font-body); font-weight: 700;
+      font-size: 34px; line-height: 1.2; color: var(--paper-ink); max-width: 470px;
+    }
+    .cert .cmeta { margin-top: 12px; font-family: var(--font-mono); font-size: 28px; color: var(--paper-muted); }
+    .cert .cseal {
+      position: absolute; right: 26px; top: 26px; width: 44px; height: 44px;
+      border-radius: 999px; border: 3px solid #c9c4ba;
+    }
+    #cert-c1 { top: 430px; }
+    #cert-c2 { top: 560px; }
+    #cert-c3 { top: 690px; }
+    #cert-c4 { top: 820px; }
+    #cert-stamp {
+      position: absolute; left: 500px; top: 706px;
+      font-family: var(--font-body); font-weight: 800; font-size: 28px;
+      letter-spacing: 0.14em; color: var(--danger);
+      border: 3px solid var(--danger); border-radius: 6px;
+      padding: 8px 16px; background: rgba(10, 8, 8, 0.75); white-space: nowrap;
+    }
+    .crow { position: absolute; left: 0; right: 0; top: 1150px; display: flex; justify-content: center; }
+    .counter {
+      font-family: var(--font-mono); font-weight: 600; font-size: 42px;
+      padding: 22px 40px; border-radius: 16px; white-space: nowrap;
+    }
+    #cert-count1 { background: var(--elevated); border: 1px solid var(--hair); color: var(--ink); }
+    #cert-count2 { background: rgba(248, 113, 113, 0.1); border: 2px solid rgba(248, 113, 113, 0.5); color: var(--danger); }
+  </style>
+  <div id="root" data-composition-id="certs" data-width="1080" data-height="1920">
+    <!-- VO: "Collecting certificates." (3.30) then "Another course. Another
+         certificate. Another PDF you'll never open." (4.95). One card lands on
+         each spoken phrase; the counter swaps to the truth at 9.7. -->
+    <div id="certs-world" class="clip" data-start="0" data-duration="7.578">
+      <div id="certs-mark">QUADLY</div>
+
+      <div class="cert" id="cert-c1" data-layout-allow-overlap>
+        <div class="chead">CERTIFICATE OF COMPLETION</div>
+        <div class="cname">Cyber Security Basics</div>
+        <div class="cmeta">31 hours · completed</div>
+        <div class="cseal" data-layout-ignore></div>
+      </div>
+      <div class="cert" id="cert-c2" data-layout-allow-overlap>
+        <div class="chead">CERTIFICATE OF COMPLETION</div>
+        <div class="cname">Ethical Hacking Bootcamp</div>
+        <div class="cmeta">42 hours · completed</div>
+        <div class="cseal" data-layout-ignore></div>
+      </div>
+      <div class="cert" id="cert-c3" data-layout-allow-overlap>
+        <div class="chead">CERTIFICATE OF COMPLETION</div>
+        <div class="cname">Network Defense Fundamentals</div>
+        <div class="cmeta">28 hours · completed</div>
+        <div class="cseal" data-layout-ignore></div>
+      </div>
+      <div class="cert" id="cert-c4" data-layout-allow-overlap>
+        <div class="chead">CERTIFICATE OF COMPLETION</div>
+        <div class="cname">Cloud Security Essentials</div>
+        <div class="cmeta">36 hours · completed</div>
+        <div class="cseal" data-layout-ignore></div>
+      </div>
+
+      <div id="cert-stamp" data-layout-allow-overlap>NEVER OPENED</div>
+
+      <div class="crow">
+        <div class="counter" id="cert-count1">COURSES: 31</div>
+      </div>
+      <div class="crow">
+        <div class="counter" id="cert-count2">CALLBACKS: 0</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the fanned pile
+    gsap.set(["#cert-c1", "#cert-c2", "#cert-c3", "#cert-c4"], {
+      rotation: (i) => [-5, 4, -3, 6][i],
+      transformOrigin: "50% 50%",
+    });
+    // one card per spoken phrase: "certificates" (3.85), "another course"
+    // (5.05), "another certificate" (6.05), one more in the silent tail (9.45)
+    tl.fromTo("#cert-c1", { opacity: 0, y: -40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.73);
+    tl.fromTo("#cert-c2", { opacity: 0, y: -40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 1.93);
+    tl.fromTo("#cert-c3", { opacity: 0, y: -40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 2.93);
+    tl.fromTo("#cert-c4", { opacity: 0, y: -40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 6.33);
+    // "another PDF you'll never open." — the stamp on the pile (abs 7.45)
+    tl.fromTo(
+      "#cert-stamp",
+      { opacity: 0, scale: 1.8 },
+      { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.6)" },
+      4.33
+    );
+    // the counter tells the truth (abs 7.45 and 9.7)
+    tl.fromTo(
+      "#cert-count1",
+      { opacity: 0, y: 26 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
+      4.33
+    );
+    tl.to("#cert-count1", { opacity: 0, duration: 0.14, ease: "power2.in" }, 6.5);
+    tl.fromTo(
+      "#cert-count2",
+      { opacity: 0, scale: 1.4 },
+      { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.8)" },
+      6.58
+    );
+    window.__timelines["certs"] = tl;
+  </script>
+</template>

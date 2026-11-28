@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #truth-world { position: absolute; inset: 0; }
+    #truth-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    /* the dimmed pile as blank paper shapes: it is a backdrop at 0.22 opacity,
+       and the strike and compare text must own the frame above it */
+    #truth-pile { position: absolute; inset: 0; opacity: 0.22; filter: blur(2px); }
+    .shape {
+      position: absolute; left: 240px; width: 560px; height: 250px;
+      background: var(--paper); border: 1px solid var(--paper-line); border-radius: 8px;
+    }
+    .shape .cseal {
+      position: absolute; right: 26px; top: 26px; width: 44px; height: 44px;
+      border-radius: 999px; border: 3px solid #c9c4ba;
+    }
+    #truth-note {
+      position: absolute; left: 60px; right: 60px; top: 345px; text-align: center;
+      font-family: var(--font-poster); font-size: 72px; line-height: 1.05; color: var(--ink);
+    }
+    #truth-note .em { color: var(--danger); }
+    #truth-strike {
+      position: absolute; left: 190px; top: 812px; width: 700px; height: 16px;
+      border-radius: 8px; background: var(--danger); transform-origin: left center;
+    }
+    /* the compare beat: paper vs lab */
+    .duel { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+    #truth-duel1 { top: 560px; }
+    #truth-duel2 { top: 680px; }
+    .duelbox {
+      font-family: var(--font-mono); font-weight: 600; font-size: 38px;
+      padding: 24px 36px; border-radius: 14px; white-space: nowrap;
+    }
+    #duel-a { background: var(--paper); color: var(--paper-ink); }
+    #duel-b { background: var(--elevated); color: var(--ink); border: 2px solid rgba(32, 120, 255, 0.55); }
+    #duel-b .ok { color: var(--success); }
+  </style>
+  <div id="root" data-composition-id="truth" data-width="1080" data-height="1920">
+    <!-- VO: "Recruiters don't count certificates. They count proof." (10.85,
+         scene-local 0.15) — the strike sweeps at "Recruiters", the note slams
+         on "proof" (local 2.87). Then "A certificate says you studied. A home
+         lab says you can do the job." (14.05, local 3.35). -->
+    <div id="truth-world" class="clip" data-start="0" data-duration="7.578">
+      <div id="truth-mark">QUADLY</div>
+
+      <div id="truth-pile" data-layout-allow-overlap>
+        <div class="shape" style="top: 590px; transform: rotate(-5deg);">
+          <div class="cseal"></div>
+        </div>
+        <div class="shape" style="top: 720px; transform: rotate(4deg);">
+          <div class="cseal"></div>
+        </div>
+        <div class="shape" style="top: 850px; transform: rotate(-3deg);">
+          <div class="cseal"></div>
+        </div>
+      </div>
+
+      <div id="truth-note">
+        RECRUITERS<br />COUNT <span class="em">PROOF.</span>
+      </div>
+      <div id="truth-strike"></div>
+
+      <div class="duel" id="truth-duel1">
+        <div class="duelbox" id="duel-a">CERTIFICATE = STUDIED</div>
+      </div>
+      <div class="duel" id="truth-duel2">
+        <div class="duelbox" id="duel-b">HOME LAB = <span class="ok">CAN DO THE JOB</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the strike sweeps on "Recruiters" (local 0.15)
+    tl.fromTo("#truth-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power3.inOut" }, 0.18);
+    // the note slams on the spoken "proof" (local 2.87)
+    tl.fromTo(
+      "#truth-note",
+      { opacity: 0, scale: 1.6, filter: "blur(10px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out" },
+      2.87
+    );
+    // the compare beat arrives with the spoken "says you studied" (local 3.55)
+    // and "A home lab" (local 5.4); the verdict holds above it until 4.5
+    tl.to(["#truth-note", "#truth-strike"], { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in" }, 4.5);
+    tl.fromTo(
+      "#duel-a",
+      { opacity: 0, y: 34 },
+      { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" },
+      3.55
+    );
+    tl.fromTo(
+      "#duel-b",
+      { opacity: 0, y: 34, scale: 1.05 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out" },
+      5.4
+    );
+    window.__timelines["truth"] = tl;
+  </script>
+</template>

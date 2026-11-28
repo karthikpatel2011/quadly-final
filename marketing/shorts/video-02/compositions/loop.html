@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #loop-world { position: absolute; inset: 0; }
+    #loop-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #loop-q {
+      position: absolute; left: 60px; right: 60px; top: 372px; text-align: center;
+      font-family: var(--font-poster); font-size: 78px; line-height: 1.05; color: var(--ink);
+    }
+  </style>
+  <div id="root" data-composition-id="loop" data-width="1080" data-height="1920">
+    <!-- the exact first frame of the hook, held 0.3 s so the replay cuts back
+         into itself and the video loops seamlessly -->
+    <div id="loop-world" class="clip" data-start="0" data-duration="0.3">
+      <div id="loop-mark">QUADLY</div>
+      <div id="loop-q">IF YOU WANT<br />A CYBER JOB&hellip;</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["loop"] = tl;
+  </script>
+</template>

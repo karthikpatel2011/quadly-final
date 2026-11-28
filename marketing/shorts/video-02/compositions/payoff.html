@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #pay-world { position: absolute; inset: 0; }
+    #pay-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #pay-note {
+      position: absolute; left: 60px; right: 60px; top: 500px; text-align: center;
+      font-family: var(--font-poster); font-size: 90px; line-height: 1.05; color: var(--ink);
+    }
+    #pay-note .em { color: var(--accent); }
+    #pay-line {
+      position: absolute; left: 240px; top: 736px; width: 600px; height: 10px;
+      border-radius: 5px; background: var(--accent); transform-origin: left center;
+    }
+  </style>
+  <div id="root" data-composition-id="payoff" data-width="1080" data-height="1920">
+    <!-- VO: "That's what gets you the interview." (23.45, scene-local 0.12) -->
+    <div id="pay-world" class="clip" data-start="0" data-duration="2.526">
+      <div id="pay-mark">QUADLY</div>
+      <div id="pay-note">
+        PROOF GETS<br /><span class="em">INTERVIEWS.</span>
+      </div>
+      <div id="pay-line"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#pay-note",
+      { opacity: 0, scale: 1.6, filter: "blur(10px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.24, ease: "expo.out" },
+      0.12
+    );
+    tl.fromTo("#pay-note", { x: -12 }, { x: 0, duration: 0.36, ease: "elastic.out(1, 0.5)" }, 0.28);
+    tl.fromTo("#pay-line", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 0.55);
+    window.__timelines["payoff"] = tl;
+  </script>
+</template>

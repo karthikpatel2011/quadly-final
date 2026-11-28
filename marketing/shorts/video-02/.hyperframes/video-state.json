@@ -1,0 +1,920 @@
+{
+  "version": 1,
+  "historyId": "891d0a0f-c6fd-466a-8e2e-f4d9492ff681",
+  "currentRevision": "457c5045-c277-4eee-a067-045c8648f13c",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "assets/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "assets/quadly-logo.png": {
+      "hash": "b6ba1ab6fb26f8ac25859df30e527169e2824de31d3d8a022b877c09674edc77",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/b6/b6ba1ab6fb26f8ac25859df30e527169e2824de31d3d8a022b877c09674edc77"
+    },
+    "assets/sfx/impact.mp3": {
+      "hash": "634d5eda5eb7b501aca98393a64f3815eccf24157cd1d95df55aaec1b5000bd7",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/63/634d5eda5eb7b501aca98393a64f3815eccf24157cd1d95df55aaec1b5000bd7"
+    },
+    "assets/sfx/pop.mp3": {
+      "hash": "19ab7193f626ff57fdeef60b45543bac416fcbcec803cfb417abe4b271c1b352",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/19/19ab7193f626ff57fdeef60b45543bac416fcbcec803cfb417abe4b271c1b352"
+    },
+    "assets/sfx/riser.mp3": {
+      "hash": "d2f29d49f27dee7d3b25af22ffe5bebc39390cc5d5fb3b3e1c433499c77f3d1d",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/d2/d2f29d49f27dee7d3b25af22ffe5bebc39390cc5d5fb3b3e1c433499c77f3d1d"
+    },
+    "assets/sfx/whoosh-long.mp3": {
+      "hash": "0a0f3505856fdfa84ac6b86b3c55ccd0ef1eb4ff0907d7b6934002218a73404e",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/0a/0a0f3505856fdfa84ac6b86b3c55ccd0ef1eb4ff0907d7b6934002218a73404e"
+    },
+    "assets/sfx/whoosh.mp3": {
+      "hash": "c2efd9d902a59bf9ec5019035d7deadd17762136896b6e3cb6dd99ea50997a30",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/c2/c2efd9d902a59bf9ec5019035d7deadd17762136896b6e3cb6dd99ea50997a30"
+    },
+    "assets/voice/L01.wav": {
+      "hash": "1140024a7ae0fdd93901f7b88b1f298fc24b35a40da23ccf18740bbd3898de2e",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/11/1140024a7ae0fdd93901f7b88b1f298fc24b35a40da23ccf18740bbd3898de2e"
+    },
+    "assets/voice/L02.wav": {
+      "hash": "bf22fa254d703dab549f48281de2e7d95b60ffa12b8972b65eded0cf815c65d8",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/bf/bf22fa254d703dab549f48281de2e7d95b60ffa12b8972b65eded0cf815c65d8"
+    },
+    "assets/voice/L03.wav": {
+      "hash": "be0a5387bb6642e190a9280fc2992c16e30cc07d9dc04c1662c8bd3291a6bef1",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/be/be0a5387bb6642e190a9280fc2992c16e30cc07d9dc04c1662c8bd3291a6bef1"
+    },
+    "assets/voice/L04.wav": {
+      "hash": "41039cdea664ba6e0c5624be8d605165a3facefeb270ed7d13627b804a5ded69",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/41/41039cdea664ba6e0c5624be8d605165a3facefeb270ed7d13627b804a5ded69"
+    },
+    "assets/voice/L05.wav": {
+      "hash": "54af96390d5d801406ca8b062b5ec50d76d6735bd711b62d5189c5251606ba78",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/54/54af96390d5d801406ca8b062b5ec50d76d6735bd711b62d5189c5251606ba78"
+    },
+    "assets/voice/L06.wav": {
+      "hash": "3413e87304fe52ccc5bc0b6666ce5ae7c0978729b380603bb0666a71aaa10b87",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/34/3413e87304fe52ccc5bc0b6666ce5ae7c0978729b380603bb0666a71aaa10b87"
+    },
+    "assets/voice/L07.wav": {
+      "hash": "df004243d16301ec445d7f300a8a8f0c03a3572644cf983261de249eec8d16f1",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/df/df004243d16301ec445d7f300a8a8f0c03a3572644cf983261de249eec8d16f1"
+    },
+    "assets/voice/L08.wav": {
+      "hash": "55e05402bccc3b69b9fb57af47cda7027f61eba50b1ab1f8fdb2a011b6c4322c",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/55/55e05402bccc3b69b9fb57af47cda7027f61eba50b1ab1f8fdb2a011b6c4322c"
+    },
+    "compositions/build.html": {
+      "hash": "544226c98f417510bc5c4442fea4f9cd49b44ad58e4c877339d304193e12b7ee",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/54/544226c98f417510bc5c4442fea4f9cd49b44ad58e4c877339d304193e12b7ee"
+    },
+    "compositions/certs.html": {
+      "hash": "e9216d2e2107543bcebec411a73e96e987a2509cfce72ced4d054664ae8a7aa0",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/e9/e9216d2e2107543bcebec411a73e96e987a2509cfce72ced4d054664ae8a7aa0"
+    },
+    "compositions/cta.html": {
+      "hash": "07d8a00b48cff107520a088268f5f47151f74558c7366cc05af6adfca56af1a7",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/07/07d8a00b48cff107520a088268f5f47151f74558c7366cc05af6adfca56af1a7"
+    },
+    "compositions/hook.html": {
+      "hash": "d8906af1dc19aa14b76d2217484c8836d334deb0438e091c835d7b508887b15f",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/d8/d8906af1dc19aa14b76d2217484c8836d334deb0438e091c835d7b508887b15f"
+    },
+    "compositions/loop.html": {
+      "hash": "ea650a958c8c7e82850fc2ce3ab3f896bf8d9b4c12c44da501d8bb9aa200ecf3",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/ea/ea650a958c8c7e82850fc2ce3ab3f896bf8d9b4c12c44da501d8bb9aa200ecf3"
+    },
+    "compositions/payoff.html": {
+      "hash": "954b3b92e32d379d55d322ce1c2943325fea29dfeae5db730f51f7513dd7d789",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/95/954b3b92e32d379d55d322ce1c2943325fea29dfeae5db730f51f7513dd7d789"
+    },
+    "compositions/truth.html": {
+      "hash": "75a1a43287d4fb402fb64d82e1cf3392c784acb51789fd236be9e869a460ac2a",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/75/75a1a43287d4fb402fb64d82e1cf3392c784acb51789fd236be9e869a460ac2a"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "f70ba8903805ca1c6542d383e08601329440774dea3d19b18deaed80846895d4",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/f7/f70ba8903805ca1c6542d383e08601329440774dea3d19b18deaed80846895d4"
+    },
+    "meta.json": {
+      "hash": "987abb22511795442a48d65fd6fd46255f1e50cc548557ec45e209d2e4c354b9",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/98/987abb22511795442a48d65fd6fd46255f1e50cc548557ec45e209d2e4c354b9"
+    },
+    "package.json": {
+      "hash": "db0284b940d372c003c54175d06e3804d3badca0d394c00321168772a19020e5",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/db/db0284b940d372c003c54175d06e3804d3badca0d394c00321168772a19020e5"
+    },
+    "assets/bgm/track.wav": {
+      "hash": "d47308ffa4d9a9cca2132311e9c83872948129d87e3543843efb5a190bd13f90",
+      "content": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/d4/d47308ffa4d9a9cca2132311e9c83872948129d87e3543843efb5a190bd13f90"
+    }
+  },
+  "revisions": {
+    "ecd777a5-7ff6-4353-920d-4f1ad7d7ba96": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795825294798,
+      "endedAt": 1795825294807,
+      "files": {
+        "compositions/certs.html": {
+          "before": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/ed/ed36a9cfe3b7ba3d4f417a75d5e8d90a4660194856216a724951a5412d0625c6",
+          "after": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/d4/d42fc9582f29cb184049c83130c340086d3b47792ded2c34a43f665b5d86624a"
+        },
+        "compositions/hook.html": {
+          "before": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/94/945cacfc5eb91272ae73c883dc5e0713faa61dde645596e90cbc09aa767aebaa",
+          "after": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/95/95e0217c7229d025e4a834af47fb8b6ba70d42e6032e94b7dbded7da023953e9"
+        },
+        "compositions/loop.html": {
+          "before": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/0b/0bcc55bf57ea6fa153c53a6b1ea0c5dc08e1fe5fb8cfffdac4e24561bd3f4c3c",
+          "after": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/01/013b305b9dd71e7f62a8efe471a8338127d96b42caf61d6d238cae1258ab91e2"
+        }
+      }
+    },
+    "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795825352254,
+      "endedAt": 1795825352289,
+      "files": {
+        "compositions/certs.html": {
+          "before": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/d4/d42fc9582f29cb184049c83130c340086d3b47792ded2c34a43f665b5d86624a",
+          "after": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/e9/e9216d2e2107543bcebec411a73e96e987a2509cfce72ced4d054664ae8a7aa0"
+        },
+        "compositions/hook.html": {
+          "before": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/95/95e0217c7229d025e4a834af47fb8b6ba70d42e6032e94b7dbded7da023953e9",
+          "after": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/d8/d8906af1dc19aa14b76d2217484c8836d334deb0438e091c835d7b508887b15f"
+        },
+        "compositions/loop.html": {
+          "before": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/01/013b305b9dd71e7f62a8efe471a8338127d96b42caf61d6d238cae1258ab91e2",
+          "after": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/ea/ea650a958c8c7e82850fc2ce3ab3f896bf8d9b4c12c44da501d8bb9aa200ecf3"
+        },
+        "compositions/truth.html": {
+          "before": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/c1/c18e64bf3e275b9f53acded004ec2a43419ce35b24c794117ad1daa297045e81",
+          "after": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/7d/7d7d1990ba8ae7af96d93a281b2b075dc74807b6012bef45a6691569d3906ec2"
+        }
+      }
+    },
+    "457c5045-c277-4eee-a067-045c8648f13c": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795825394227,
+      "endedAt": 1795825394233,
+      "files": {
+        "compositions/truth.html": {
+          "before": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/7d/7d7d1990ba8ae7af96d93a281b2b075dc74807b6012bef45a6691569d3906ec2",
+          "after": "/home/zenith/.cache/hyperframes/history/891d0a0f-c6fd-466a-8e2e-f4d9492ff681/blobs/75/75a1a43287d4fb402fb64d82e1cf3392c784acb51789fd236be9e869a460ac2a"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+      "id": "b75ca393-1a49-4b24-a6ab-2388b8f2989f"
+    },
+    "revisions": {
+      "ecd777a5-7ff6-4353-920d-4f1ad7d7ba96": [
+        {
+          "id": "b57cbc72-a9c1-44a4-b04f-3f2e80ec8ddf",
+          "scope": "project",
+          "report": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/checks/b57cbc72-a9c1-44a4-b04f-3f2e80ec8ddf.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1795825303802,
+          "contentHash": "71196fdee7108db2f56e01bd464111bc25768cb41a09ad6a444dff1e3138bbe9",
+          "revision": "ecd777a5-7ff6-4353-920d-4f1ad7d7ba96",
+          "inputFingerprint": "7dee58ffe2e8d50dc4db87fb3b24a1a67efc602492042fca611fbbf331ec4120",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4": [
+        {
+          "id": "dad5f504-8f08-4d4e-8d92-1fa5e550655e",
+          "scope": "project",
+          "report": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/checks/dad5f504-8f08-4d4e-8d92-1fa5e550655e.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1795825362054,
+          "contentHash": "7d2a2391e609bef21e579d6d03b342b3a54e2bfd8ad2b860705618b3d29f73ff",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "457c5045-c277-4eee-a067-045c8648f13c": [
+        {
+          "id": "b75ca393-1a49-4b24-a6ab-2388b8f2989f",
+          "scope": "project",
+          "report": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/checks/b75ca393-1a49-4b24-a6ab-2388b8f2989f.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1795825404079,
+          "contentHash": "25408ef158a53bf3db70aae993d558aae6caf389591da22b9d351d789c128ddb",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "8842a3fe-27c8-42fb-917e-5e6e0e6d2711",
+        "scope": "project",
+        "report": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/checks/8842a3fe-27c8-42fb-917e-5e6e0e6d2711.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1795825264336,
+        "contentHash": "549ec45220d07d33d92d57bbb4da20856c3bb1a821b8e2b899b5261daff86f7a",
+        "revision": null,
+        "inputFingerprint": "a2931cf01ed54582536e2a12fd20b95725570a45945da8ddc98eeef27603d3fa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+      "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-13"
+    },
+    "revisions": {
+      "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4": [
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-0",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-00-at-0.3s.png",
+          "time": 0.3,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374898,
+          "contentHash": "f75dc47f35f3c5409c91bc7e7044a6bfb3646c9ab6ac563d5f5335aa81b9e0bd",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-1",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-01-at-1.8s.png",
+          "time": 1.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374898,
+          "contentHash": "0e8e3f1c7a521ac7ed4bbbc8b1266ab61c27507e36cabf7034a1348b1b073e59",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-2",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-02-at-4.5s.png",
+          "time": 4.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374899,
+          "contentHash": "c3ffbced684aefdec546f2d9922eb6d2e40b5eeb6b5d292738f297f33101b23e",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-3",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-03-at-6.5s.png",
+          "time": 6.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374899,
+          "contentHash": "397c39930e7379f0e40acc1ea1d0c08c360481a59ea6c00abec5b5e7af345293",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-4",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-04-at-8.9s.png",
+          "time": 8.9,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374899,
+          "contentHash": "d31ae51c4a98231c9ee6e8777ee13b18e65b9db0edd7079ccaaa914b1ab8b4a6",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-5",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-05-at-12.5s.png",
+          "time": 12.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374899,
+          "contentHash": "6a19f1e50fb9234ce057ddf2b18471397764ab7af2915e0a0776bde448cd4d47",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-6",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-06-at-15.5s.png",
+          "time": 15.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374899,
+          "contentHash": "24df33dc3aa169feb883a84886d5205d8c63d438ecf34b6f15f0ae81a7db8eb0",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-7",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-07-at-16.8s.png",
+          "time": 16.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374899,
+          "contentHash": "24517a4681a8c4815e93ab79a0ad1058309cb8aaae2e0eb70cc4eef94d6f6be5",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-8",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-08-at-19.8s.png",
+          "time": 19.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374900,
+          "contentHash": "befafee6d1a592f9620738a914e6fdd78f00321cb0832c8f83cc8b00798e2de6",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-9",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-09-at-22.6s.png",
+          "time": 22.6,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374900,
+          "contentHash": "2cf5027ec65296ae871f4fe0de104da0c0a914929433fc5cd7a6622d4d7beb7e",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-10",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-10-at-24.5s.png",
+          "time": 24.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374900,
+          "contentHash": "015369b99b1fec56c22b6f98b201ee86356174a50e2289f2c9db10f762222e0d",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-11",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-11-at-27.2s.png",
+          "time": 27.2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374900,
+          "contentHash": "0a8711fab453233ecfc6be8c1d1929ce1625602c8daa8b6c6687e8c873c06a75",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-12",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-12-at-28.5s.png",
+          "time": 28.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374900,
+          "contentHash": "f75dc47f35f3c5409c91bc7e7044a6bfb3646c9ab6ac563d5f5335aa81b9e0bd",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "e59c1333-8d31-4025-9e85-0c47f93ef309-13",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/7a67c945-cf89-4b95-a60a-c6297fcf09e5/frame-13-at-28.431s.png",
+          "time": 28.431,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825374901,
+          "contentHash": "f75dc47f35f3c5409c91bc7e7044a6bfb3646c9ab6ac563d5f5335aa81b9e0bd",
+          "revision": "ff9cdf49-4b8d-4d16-8697-ffb4ebadf6b4",
+          "inputFingerprint": "f83fd6a5b23c2b7da8f40f2120409d10f8a2a306b8f6491226fb6c5ef510571f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "457c5045-c277-4eee-a067-045c8648f13c": [
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-0",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-00-at-0.3s.png",
+          "time": 0.3,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415854,
+          "contentHash": "f75dc47f35f3c5409c91bc7e7044a6bfb3646c9ab6ac563d5f5335aa81b9e0bd",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-1",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-01-at-1.8s.png",
+          "time": 1.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415855,
+          "contentHash": "0e8e3f1c7a521ac7ed4bbbc8b1266ab61c27507e36cabf7034a1348b1b073e59",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-2",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-02-at-4.5s.png",
+          "time": 4.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415855,
+          "contentHash": "c3ffbced684aefdec546f2d9922eb6d2e40b5eeb6b5d292738f297f33101b23e",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-3",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-03-at-6.5s.png",
+          "time": 6.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415855,
+          "contentHash": "397c39930e7379f0e40acc1ea1d0c08c360481a59ea6c00abec5b5e7af345293",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-4",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-04-at-8.9s.png",
+          "time": 8.9,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415856,
+          "contentHash": "d31ae51c4a98231c9ee6e8777ee13b18e65b9db0edd7079ccaaa914b1ab8b4a6",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-5",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-05-at-12.5s.png",
+          "time": 12.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415856,
+          "contentHash": "6a19f1e50fb9234ce057ddf2b18471397764ab7af2915e0a0776bde448cd4d47",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-6",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-06-at-15.5s.png",
+          "time": 15.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415857,
+          "contentHash": "24df33dc3aa169feb883a84886d5205d8c63d438ecf34b6f15f0ae81a7db8eb0",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-7",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-07-at-16.8s.png",
+          "time": 16.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415857,
+          "contentHash": "24517a4681a8c4815e93ab79a0ad1058309cb8aaae2e0eb70cc4eef94d6f6be5",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-8",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-08-at-19.8s.png",
+          "time": 19.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415857,
+          "contentHash": "befafee6d1a592f9620738a914e6fdd78f00321cb0832c8f83cc8b00798e2de6",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-9",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-09-at-22.6s.png",
+          "time": 22.6,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415857,
+          "contentHash": "2cf5027ec65296ae871f4fe0de104da0c0a914929433fc5cd7a6622d4d7beb7e",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-10",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-10-at-24.5s.png",
+          "time": 24.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415858,
+          "contentHash": "015369b99b1fec56c22b6f98b201ee86356174a50e2289f2c9db10f762222e0d",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-11",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-11-at-27.2s.png",
+          "time": 27.2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415858,
+          "contentHash": "0a8711fab453233ecfc6be8c1d1929ce1625602c8daa8b6c6687e8c873c06a75",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-12",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-12-at-28.5s.png",
+          "time": 28.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415858,
+          "contentHash": "f75dc47f35f3c5409c91bc7e7044a6bfb3646c9ab6ac563d5f5335aa81b9e0bd",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "10ef5a5c-dba6-4f82-8069-86fa8b3ee0f9-13",
+          "image": "/home/zenith/Documents/quadly final/marketing/shorts/video-02/.hyperframes/artifacts/snapshots/d671f1bf-7b30-4006-a9b3-7238428c1daa/frame-13-at-28.431s.png",
+          "time": 28.431,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795825415858,
+          "contentHash": "f75dc47f35f3c5409c91bc7e7044a6bfb3646c9ab6ac563d5f5335aa81b9e0bd",
+          "revision": "457c5045-c277-4eee-a067-045c8648f13c",
+          "inputFingerprint": "e2637299aaead8ca38be5330376bec5e687d80d4efe5183b8d07d5ed57500f3f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  }
+}

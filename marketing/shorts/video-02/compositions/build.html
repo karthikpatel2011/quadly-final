@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #build-world { position: absolute; inset: 0; }
+    #build-mark {
+      position: absolute; left: 0; right: 0; top: 302px; text-align: center;
+      font-family: var(--font-body); font-weight: 600; font-size: 28px;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--muted);
+    }
+    #build-title {
+      position: absolute; left: 60px; right: 60px; top: 372px; text-align: center;
+      font-family: var(--font-poster); font-size: 84px; color: var(--ink);
+    }
+    #build-line {
+      position: absolute; left: 250px; top: 474px; width: 560px; height: 8px;
+      border-radius: 4px; background: var(--accent); transform-origin: left center;
+    }
+    .step {
+      position: absolute; left: 190px; width: 700px; padding: 22px 30px;
+      background: var(--surface); border: 1px solid var(--hair); border-radius: 18px;
+      display: flex; align-items: center; gap: 22px;
+    }
+    .step .num {
+      width: 52px; height: 52px; border-radius: 999px; flex: none;
+      background: var(--accent); color: #ffffff;
+      font-family: var(--font-body); font-weight: 800; font-size: 28px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step .txt { font-family: var(--font-body); font-weight: 700; font-size: 40px; color: var(--ink); white-space: nowrap; }
+    #step-1 { top: 560px; }
+    #step-2 { top: 660px; }
+    #step-3 { top: 760px; }
+  </style>
+  <div id="root" data-composition-id="build" data-width="1080" data-height="1920">
+    <!-- VO: "So build proof. Detect a phishing email. Set up a lab. Write it
+         up." (18.40, scene-local 0.12) — one chip per spoken phrase. -->
+    <div id="build-world" class="clip" data-start="0" data-duration="5.052">
+      <div id="build-mark">QUADLY</div>
+      <div id="build-title">BUILD PROOF.</div>
+      <div id="build-line"></div>
+
+      <div class="step" id="step-1">
+        <div class="num" data-layout-ignore>1</div>
+        <div class="txt">DETECT A PHISHING EMAIL</div>
+      </div>
+      <div class="step" id="step-2">
+        <div class="num" data-layout-ignore>2</div>
+        <div class="txt">SET UP A HOME LAB</div>
+      </div>
+      <div class="step" id="step-3">
+        <div class="num" data-layout-ignore>3</div>
+        <div class="txt">WRITE IT UP</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the header lands with the line's first words, "So build proof."
+    tl.fromTo(
+      "#build-title",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" },
+      0.02
+    );
+    tl.fromTo("#build-line", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 0.25);
+    // chips on the spoken phrases: "detect" (1.03), "set up a lab" (2.42),
+    // "write it up" (3.60) — scene-local
+    tl.fromTo("#step-1", { opacity: 0, y: 44, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out" }, 1.03);
+    tl.fromTo("#step-2", { opacity: 0, y: 44, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out" }, 2.42);
+    tl.fromTo("#step-3", { opacity: 0, y: 44, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out" }, 3.6);
+    window.__timelines["build"] = tl;
+  </script>
+</template>

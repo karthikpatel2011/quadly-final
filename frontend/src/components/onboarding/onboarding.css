@@ -53,48 +53,81 @@
   color: #94A3B8;
 }
 
-/* ---- the two tracks — open columns on black, no card fills ---- */
+/* ---- the bar: closed by default, opens the two tracks ---- */
 
-.ob2-cards {
+.ob2-barwrap {
   width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
 }
 
-.ob2-track {
-  position: relative;
+.ob2-bar {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 7px;
-  padding: 22px 24px;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
   background: transparent;
   border: 0;
   cursor: pointer;
   text-align: left;
   font: inherit;
   color: inherit;
-  opacity: 0.45;
-  transition: opacity 0.2s ease;
 }
 
-.ob2-track + .ob2-track {
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+.ob2-bar:hover { background: rgba(255, 255, 255, 0.02); }
+
+.ob2-bar__label {
+  font-family: var(--qd-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}
+
+.ob2-bar__names { font-size: 14px; color: #F8FAFC; }
+
+.ob2-bar__toggle {
+  margin-left: auto;
+  font-family: var(--qd-mono, monospace);
+  font-size: 16px;
+  color: #94A3B8;
+}
+
+.ob2-bar__open {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+  animation: ob2-in 0.25s ease both;
+}
+
+.ob2-tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ob2-track {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px 18px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  opacity: 0.5;
+  transition: opacity 0.2s ease, border-color 0.15s ease;
 }
 
 .ob2-track:hover, .ob2-track.is-on { opacity: 1; }
 
-.ob2-track.is-on::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #38BDF8;
-}
+.ob2-track.is-on { border-color: rgba(56, 189, 248, 0.5); }
 
 .ob2-track__index {
   font-family: var(--qd-mono, monospace);
@@ -107,85 +140,16 @@
 
 .ob2-track__name {
   font-family: var(--font-display, 'Poppins', sans-serif);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: #F8FAFC;
 }
 
-.ob2-track__what {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #F8FAFC;
-}
-
-.ob2-track__offer {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #94A3B8;
-}
-
-/* ---- borderless details: 1.4fr 1fr, 32px gap ---- */
-
-.ob2-detail {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 32px;
-  padding: 30px 4px 8px;
-  animation: ob2-in 0.35s ease both;
-}
-
-.ob2-detail__left { min-width: 0; }
-
-.ob2-detail__thesis {
-  margin: 0 0 18px;
-  font-size: 15px;
-  line-height: 1.75;
-  color: #F8FAFC;
-}
-
-.ob2-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ob2-stack__tag {
-  font-family: var(--qd-mono, monospace);
-  font-size: 11.5px;
-  color: #F8FAFC;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  padding: 6px 11px;
-}
-
-.ob2-detail__right {
-  display: grid;
-  align-content: start;
-}
-
-.ob2-kv {
-  display: grid;
-  gap: 6px;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.ob2-kv:last-child { border-bottom: 0; }
-
-.ob2-kv__k {
-  font-family: var(--qd-mono, monospace);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #94A3B8;
-}
-
-.ob2-kv__v {
+.ob2-pickline {
+  margin: 0;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.65;
   color: #F8FAFC;
 }
 
@@ -282,15 +246,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ob2-step, .ob2-detail { animation: none; }
+  .ob2-step, .ob2-bar__open { animation: none; }
 }
 
 @media (max-width: 720px) {
   .ob2 { padding: 40px 20px 72px; }
   .ob2-tabs { grid-template-columns: 1fr; }
+  .ob2-tracks { grid-template-columns: 1fr; }
   .ob2-tab { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
   .ob2-tab:first-child { border-top: 0; }
   .ob2-tab.is-on { box-shadow: inset 2px 0 0 0 #38BDF8; }
-  .ob2-detail { grid-template-columns: 1fr; gap: 24px; }
-  .ob2-cards { grid-template-columns: 1fr; }
 }
