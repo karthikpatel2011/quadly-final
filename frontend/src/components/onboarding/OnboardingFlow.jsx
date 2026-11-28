@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { gsap } from 'gsap';
 import { apiFetch } from '../../lib/api.js';
 import './onboarding.css';
 
@@ -93,15 +94,35 @@ export default function OnboardingFlow() {
   const steps = useMemo(() => {
     const flow = ['intro'];
     if (picked) {
-      flow.push('goal', 'situation', 'knowledge');
-      if (!knowNothing) pathData.mcqs.forEach((m, i) => flow.push(`gauge-${i}`));
-      flow.push('role', 'uikit', 'done');
+      flow.push('goal', 'situation', 'knowledge', 'role', 'uikit');
+      if (!knowNothing) {
+        flow.push('skill-intro');
+        pathData.mcqs.forEach((m, i) => flow.push(`check-${i}`));
+      }
+      flow.push('done');
     }
     return flow;
   }, [picked, knowNothing, pathData]);
 
   const step = steps[stepIndex] ?? 'intro';
-  const questionTotal = steps.filter((s) => s !== 'intro' && s !== 'done').length;
+  const stageRef = useRef(null);
+
+  // Motion: every step settles in with the same ease — the flow feels alive
+  // without ever getting in the way. Reduced motion gets none of it.
+  useEffect(() => {
+    if (!stageRef.current) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const els = stageRef.current.querySelectorAll('.ob2-step > *');
+    gsap.fromTo(els, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06, clearProps: 'all' });
+    return undefined;
+  }, [step]);
+
+  useEffect(() => {
+    if (!barOpen || !stageRef.current) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    gsap.from(stageRef.current.querySelectorAll('.ob2-bar__open > *'), { opacity: 0, y: -10, duration: 0.35, ease: 'power2.out', stagger: 0.06, clearProps: 'all' });
+    return undefined;
+  }, [barOpen]);
 
   useEffect(() => { document.title = 'Quadly — Setup'; }, []);
 
@@ -163,7 +184,7 @@ export default function OnboardingFlow() {
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- derived ----
-  const gaugeIndex = step.startsWith('gauge-') ? Number(step.split('-')[1]) : -1;
+  const gaugeIndex = step.startsWith('check-') ? Number(step.split('-')[1]) : -1;
   const mcq = gaugeIndex >= 0 && pathData ? pathData.mcqs[gaugeIndex] : null;
   const gaugeScore = pathData?.mcqs.reduce((n, m, i) => n + (gauge[i] === m.answer ? 1 : 0), 0) ?? 0;
   const selectedRole = pathData?.roles.find((r) => r.id === role) || null;
@@ -178,16 +199,17 @@ export default function OnboardingFlow() {
     <main className="ob2">
       <p className="ob2__count">
         {step === 'intro' && 'Before we start'}
-        {step === 'goal' && `Question 1 of ${questionTotal}`}
-        {step === 'situation' && `Question 2 of ${questionTotal}`}
-        {step === 'knowledge' && `Question 3 of ${questionTotal}`}
-        {gaugeIndex >= 0 && `Knowledge check ${gaugeIndex + 1} of ${pathData?.mcqs.length}`}
-        {step === 'role' && `Question ${questionTotal} of ${questionTotal}`}
+        {step === 'goal' && 'Question 1 of 4'}
+        {step === 'situation' && 'Question 2 of 4'}
+        {step === 'knowledge' && 'Question 3 of 4'}
+        {step === 'role' && 'Question 4 of 4'}
         {step === 'uikit' && 'Last thing'}
+        {step === 'skill-intro' && 'The skill check'}
+        {gaugeIndex >= 0 && `Skill check — ${gaugeIndex + 1} of ${pathData?.mcqs.length}`}
         {step === 'done' && 'All set'}
       </p>
 
-      <div className="ob2__stage" key={step}>
+      <div className="ob2__stage" key={step} ref={stageRef}>
         {/* ---- intro: the bar opens the two paths; clicking one enters it ---- */}
         {step === 'intro' && (
           <section className="ob2-step" aria-label="The two tracks">
@@ -291,8 +313,8 @@ export default function OnboardingFlow() {
           <section className="ob2-step" aria-label="What you already know">
             <h1 className="ob2__q">What do you already know?</h1>
             <p className="ob2__sub">
-              {pathData.name} only — be honest. “Nothing yet” is fine; knowing a
-              little just changes where your plan starts.
+              {pathData.name} only — be honest. “Nothing yet” is fine; knowing
+              a little adds a short skill check at the end.
             </p>
             <div className="ob2-rows" role="radiogroup" aria-label="What you already know">
               {pathData.knowledge.map((k) => (
@@ -307,6 +329,21 @@ export default function OnboardingFlow() {
               <button type="button" className="ob2__back" onClick={back}>← Back</button>
               <button type="button" className="ob2__next" disabled={!answers.knowledge} onClick={next}>Next →</button>
             </div>
+          </section>
+        )}
+
+        {/* ---- the skill check: announced, then five quick MCQs ---- */}
+        {step === 'skill-intro' && (
+          <section className="ob2-step" aria-label="The skill check">
+            <h1 className="ob2__q">Now we are going to do a small skill check.</h1>
+            <p className="ob2__sub">
+              Five quick questions on {pathData?.name.toLowerCase()} — no grade,
+              no judgement. It tunes where your personalised plan starts, so you
+              never sit through what you already know.
+            </p>
+            <button type="button" className="ob2-cta" onClick={next}>
+              Start the check →
+            </button>
           </section>
         )}
 
