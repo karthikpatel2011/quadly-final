@@ -394,6 +394,112 @@ const pathsSchema = z.object({
   })).length(3),
 });
 
+// ---------- the adaptive diagnostic: per-area, per-level ----------
+// The student picks the areas they know something about (or types their
+// own topics); the AI builds small MCQs calibrated to exactly those areas
+// and their level. The deterministic bank below carries it when the model
+// is unavailable — same areas, same shape.
+
+const DIAG_BANK = {
+  cyber: {
+    networking: [
+      { q: 'What does DNS do?', options: ['Turns names into IP addresses', 'Encrypts traffic', 'Blocks malware'], answer: 0 },
+      { q: 'Which port does HTTPS use by default?', options: ['443', '22', '21'], answer: 0 },
+      { q: 'What is an IP address?', options: ['A machine address on the network', 'A password', 'A file type'], answer: 0 },
+    ],
+    web: [
+      { q: 'What does HTML define?', options: ['The structure of a page', 'The server', 'Encryption'], answer: 0 },
+      { q: 'Where does JavaScript usually run?', options: ['In the browser', 'On the DNS server', 'In the router'], answer: 0 },
+      { q: 'What is an API?', options: ['A way for two programs to talk', 'A password manager', 'A firewall'], answer: 0 },
+    ],
+    linux: [
+      { q: 'What does ls do in a terminal?', options: ['Lists files in a folder', 'Logs you out', 'Locks the system'], answer: 0 },
+      { q: 'What does sudo mean?', options: ['Run a command as admin', 'A font', 'A protocol'], answer: 0 },
+      { q: 'Where are system logs usually stored?', options: ['/var/log', 'C:/Desktop', 'The BIOS'], answer: 0 },
+    ],
+    scripting: [
+      { q: 'What is a variable?', options: ['A named value that can change', 'A hardcoded constant', 'A type of loop'], answer: 0 },
+      { q: 'What does a for-loop do?', options: ['Repeats work', 'Deletes data', 'Ends a program'], answer: 0 },
+      { q: 'Why is Python common in security?', options: ['Small scripts that check things fast', 'It is the newest OS', 'It cannot run scripts'], answer: 0 },
+    ],
+  },
+  aiml: {
+    prompting: [
+      { q: 'What makes an AI answer useful?', options: ['Context plus a clear ask', 'Longest possible text', 'Asking five things at once'], answer: 0 },
+      { q: 'What should you do with an AI output before using it?', options: ['Verify at least one thing', 'Trust it fully', 'Copy it twice'], answer: 0 },
+    ],
+    python: [
+      { q: 'What is a variable?', options: ['A named value that can change', 'A hardcoded constant', 'A type of loop'], answer: 0 },
+      { q: 'What does a function return?', options: ['A value it produces', 'Nothing ever', 'A password'], answer: 0 },
+    ],
+    data: [
+      { q: 'What is a dataset?', options: ['Organised examples a model learns from', 'A spreadsheet app', 'A type of cable'], answer: 0 },
+      { q: 'Why is bad data a problem?', options: ['Models learn the wrong patterns', 'It crashes the internet', 'Data cannot be bad'], answer: 0 },
+    ],
+    automations: [
+      { q: 'What is an automation trigger?', options: ['An event that starts a workflow', 'A password', 'A firewall rule'], answer: 0 },
+      { q: 'What does an automation action do?', options: ['Performs the step the trigger started', 'Blocks emails', 'Encrypts the CPU'], answer: 0 },
+    ],
+  },
+};
+
+const diagSchema = z.object({
+  questions: z.array(z.object({
+    area: z.string().min(2).max(40),
+    q: z.string().min(5).max(300),
+    options: z.array(z.string().min(1).max(140)).length(3),
+    answer: z.number().int().min(0).max(2),
+  })).min(3).max(8),
+});
+
+// POST /diagnostic — adaptive MCQs for exactly the areas they picked (and
+// the topics they typed). AI-built when the model is up; the bank otherwise.
+router.post('/diagnostic', async (req, res) => {
+  const b = req.body || {};
+  const p = String(b.path || '');
+  if (!DIAG_BANK[p]) return res.status(400).json({ error: 'Pick a track first.' });
+  const areas = Array.isArray(b.areas) ? b.areas.map(String).filter((a) => DIAG_BANK[p][a]).slice(0, 4) : [];
+  const topics = String(b.topics || '').trim().slice(0, 200);
+  if (areas.length === 0 && !topics) {
+    return res.status(400).json({ error: 'Pick at least one area — or type the topics you know.' });
+  }
+  const started = Date.now();
+  let questions = null;
+  let source = 'fallback';
+
+  if (llmAvailable()) {
+    const prompt = [
+      'Build a SHORT diagnostic quiz on the ' + (p === 'aiml' ? 'AI & ML (automation, models)' : 'CYBERSECURITY') + ' track for one student.',
+      'Areas they picked: ' + (areas.join(', ') || 'none') + '. Extra topics they typed: ' + (topics || 'none') + '.',
+      'For EACH area write 2 small multiple-choice questions (exactly 3 options, one correct), calibrated to a total beginner unless their answers clearly say otherwise. If they typed extra topics, add 1-2 questions on those.',
+      'Total: 4 to 6 questions. Tag every question with its area.',
+      'Return ONLY valid JSON - no markdown: {"questions":[{"area":"...","q":"...","options":["...","...","..."],"answer":0}]}',
+    ].join('\n');
+    const raw = await llmComplete(prompt, { maxTokens: 900, timeoutMs: 8000 });
+    if (raw) {
+      const parsed = extractJson(raw);
+      if (parsed) {
+        const checked = diagSchema.safeParse(parsed);
+        if (checked.success) {
+          questions = checked.data.questions;
+          source = 'ai';
+        }
+      }
+    }
+  }
+
+  if (!questions) {
+    questions = [];
+    for (const a of areas) {
+      for (const m of DIAG_BANK[p][a] || []) {
+        questions.push({ area: a, q: m.q, options: m.options, answer: m.answer });
+      }
+    }
+    if (questions.length === 0) questions = FALLBACK_CHECKS[p] || [];
+  }
+  res.json({ ok: true, questions, source, ms: Date.now() - started });
+});
+
 // The 2025 market reality the AI must be honest about: the classic SOC
 // Analyst door is the most crowded entry point in tech, while AI-automation
 // skills are scarce — very few people can build them, so competition there
@@ -433,6 +539,10 @@ router.post('/recommend-paths', async (req, res) => {
     const prompt = [
       'A student finished onboarding for a cybersecurity + AI/ML training platform. Compare 3 paths for them and answer "which one is better" like a direct, honest mentor.',
       facts,
+      'Their diagnostic result: ' + (b.score ?? 0) + ' of ' + (b.of ?? 5) + ' correct'
+        + (Array.isArray(b.strong) && b.strong.length ? ', strong in ' + b.strong.join(', ') : '')
+        + (Array.isArray(b.weak) && b.weak.length ? ', lacking in ' + b.weak.join(', ') : '')
+        + '. Extra topics they typed: ' + (b.topics || 'none') + '.',
       'The 2025 market reality you MUST respect: SOC Analyst is the most crowded entry door in tech (HIGH competition). AI automation skills are scarce (LOW competition) and pay premium. Security + AI Automation is the rarest combo (VERY LOW competition).',
       'Give exactly these 3 paths: SOC Analyst, AI Automation Engineer, Security + AI Automation — each with why it fits THIS student, entry salary (India ₹ LPA + US $), the honest competition level, and the chances in Japan.',
       'Mark exactly one as best:true — the better bet in THIS market for THIS student.',
