@@ -92,7 +92,7 @@ const TRACKS = [
 ];
 export default function OnboardingFlow() {
   const [stepIndex, setStepIndex] = useState(0); // 0 = intro screen
-  const [track, setTrack] = useState(null); // both options visible; details open on click
+  const [track, setTrack] = useState('cyber'); // the lead track starts selected
   const [answers, setAnswers] = useState({ goal: '', situation: '', knowledge: '', roleInterest: '' });
   const [save, setSave] = useState('idle'); // idle | saving | saved | error
   const [saveMsg, setSaveMsg] = useState('');
@@ -162,13 +162,13 @@ export default function OnboardingFlow() {
                   key={t.id}
                   type="button"
                   aria-pressed={track === t.id}
-                  className={`ob2-glass${track === t.id ? ' is-on' : ''}`}
-                  onClick={() => setTrack(track === t.id ? null : t.id)}
+                  className={`ob2-track${track === t.id ? ' is-on' : ''}`}
+                  onClick={() => setTrack(t.id)}
                 >
-                  <span className="ob2-glass__index">{t.index}</span>
-                  <span className="ob2-glass__name">{t.name}</span>
-                  <span className="ob2-glass__what">{t.what}</span>
-                  <span className="ob2-glass__offer">{t.offer}</span>
+                  <span className="ob2-track__index">{t.index}</span>
+                  <span className="ob2-track__name">{t.name}</span>
+                  <span className="ob2-track__what">{t.what}</span>
+                  <span className="ob2-track__offer">{t.offer}</span>
                 </button>
               ))}
             </div>
