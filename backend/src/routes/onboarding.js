@@ -382,50 +382,78 @@ router.post('/generate-questions', async (req, res) => {
   res.json({ ok: true, questions, source, ms: Date.now() - started });
 });
 
-const roleSchemaSafe = roleSchema;
+const pathsSchema = z.object({
+  verdict: z.string().min(20).max(700),
+  paths: z.array(z.object({
+    name: z.string().min(2).max(80),
+    fits: z.string().min(10).max(300),
+    salary: z.string().min(5).max(200),
+    competition: z.enum(['HIGH', 'MEDIUM', 'LOW', 'VERY LOW']),
+    japan: z.string().min(10).max(300),
+    best: z.boolean(),
+  })).length(3),
+});
 
-// POST /select-role — the AI reads everything the student said and picks the
-// ONE role that applies to them, with the picture that lands: salary,
-// opportunities, and the chances in Japan.
-router.post('/select-role', async (req, res) => {
+// The 2025 market reality the AI must be honest about: the classic SOC
+// Analyst door is the most crowded entry point in tech, while AI-automation
+// skills are scarce — very few people can build them, so competition there
+// is thin and the pay is premium.
+const FALLBACK_PATHS = {
+  cyber: {
+    verdict: 'Straight answer: the SOC Analyst door is real, but it is the most crowded entry point in tech — thousands apply for the same L1 seats. The better bet in this market is AI automation: almost nobody can build it, competition is thin, and the pay is higher. The strongest honest route — start the SOC path for fundamentals, build AI automation on the side, and let the combined profile do the talking.',
+    paths: [
+      { name: 'SOC Analyst', fits: 'The standard entry door — you learn by defending, on real alerts.', salary: '₹4–8 LPA entry (India) · $65–95k (US)', competition: 'HIGH', japan: 'Strong — SOCs hire at volume, but so do applicants.', best: false },
+      { name: 'AI Automation Engineer', fits: 'You build the bots that do the boring work — the skill every team is short of.', salary: '₹5–12 LPA entry (India) · $90–140k (US)', competition: 'LOW', japan: 'Strong — mid-DX-push enterprises are hiring builders.', best: true },
+      { name: 'Security + AI Automation', fits: 'The rarest combo — you defend systems AND automate the defence.', salary: '₹6–14 LPA (India) · $100–150k (US)', competition: 'VERY LOW', japan: 'Premium — automation-first SOCs are the newest hires in Japan.', best: false },
+    ],
+  },
+  aiml: {
+    verdict: 'Straight answer: pure ML engineering roles expect degrees and competition is heavy — but AI automation is where a beginner can win fast, because almost nobody can wire AI into real business work. The better bet in this market: build automations first, layer ML depth as you go, and let the security angle double your openings.',
+    paths: [
+      { name: 'AI Automation Engineer', fits: 'You build the workflows companies are desperate to automate — the fastest beginner win.', salary: '₹5–12 LPA entry (India) · $90–140k (US)', competition: 'LOW', japan: 'Strong — mid-DX-push enterprises are hiring builders.', best: true },
+      { name: 'ML Engineer', fits: 'The deeper craft — models, data, evaluation. Slower to enter, stronger ceiling.', salary: '₹6–15 LPA entry (India) · $100–150k (US)', competition: 'MEDIUM', japan: 'Strong — ML hiring outpaces the local supply.', best: false },
+      { name: 'Security + AI Automation', fits: 'The rarest combo — you defend systems AND automate the defence.', salary: '₹6–14 LPA (India) · $100–150k (US)', competition: 'VERY LOW', japan: 'Premium — automation-first SOCs are the newest hires in Japan.', best: false },
+    ],
+  },
+};
+
+// POST /recommend-paths — the AI compares 3 paths against the student's
+// answers and the market, and answers "which one is better" plainly.
+router.post('/recommend-paths', async (req, res) => {
   const b = req.body || {};
   const p = String(b.path || '');
-  if (!FALLBACK_ROLES[p]) {
+  if (!FALLBACK_PATHS[p]) {
     return res.status(400).json({ error: 'Pick a track first.' });
   }
   const facts = trackFacts(b);
-  let role = null;
+  let result = null;
   let source = 'fallback';
 
   if (llmAvailable()) {
     const prompt = [
-      `A beginner training platform just finished onboarding a student. Based on everything they said, select the ONE role that applies to them.`,
+      'A student finished onboarding for a cybersecurity + AI/ML training platform. Compare 3 paths for them and answer "which one is better" like a direct, honest mentor.',
       facts,
-      `Known roles: SOC Analyst, Penetration Tester, Security Engineer, Security + AI Automation (cyber); AI Automation Engineer, ML Engineer, AI Ops Specialist (AI/ML). You may name a better-fitting one.`,
-      `Return ONLY valid JSON — no markdown: {"name":"…","salary":"entry ranges in India (₹ LPA) and the US ($)","market":"one sentence on opportunities and demand","japan":"one sentence on the chances in Japan","why":"one sentence on why this role fits this exact student"}.`,
+      'The 2025 market reality you MUST respect: SOC Analyst is the most crowded entry door in tech (HIGH competition). AI automation skills are scarce (LOW competition) and pay premium. Security + AI Automation is the rarest combo (VERY LOW competition).',
+      'Give exactly these 3 paths: SOC Analyst, AI Automation Engineer, Security + AI Automation — each with why it fits THIS student, entry salary (India ₹ LPA + US $), the honest competition level, and the chances in Japan.',
+      'Mark exactly one as best:true — the better bet in THIS market for THIS student.',
+      'Then "verdict": 2-3 plain sentences answering "which one is better?" directly, naming the winner and the reason.',
+      'Return ONLY valid JSON — no markdown: {"verdict":"…","paths":[{"name":"…","fits":"…","salary":"…","competition":"HIGH|MEDIUM|LOW|VERY LOW","japan":"…","best":true|false}]} with exactly 3 paths.',
     ].join('\n');
-    const raw = await llmComplete(prompt, { maxTokens: 500, timeoutMs: 8000 });
+    const raw = await llmComplete(prompt, { maxTokens: 700, timeoutMs: 8000 });
     if (raw) {
       const parsed = extractJson(raw);
       if (parsed) {
-        const checked = roleSchemaSafe.safeParse(parsed);
+        const checked = pathsSchema.safeParse(parsed);
         if (checked.success) {
-          role = checked.data;
+          result = checked.data;
           source = 'ai';
         }
       }
     }
   }
 
-  if (!role) {
-    const knownScripting = /script|python|automat/i.test(b.knowledge || '');
-    const base = FALLBACK_ROLES[p];
-    role = knownScripting && p === 'cyber'
-      ? { name: 'Security + AI Automation', salary: '₹6–14 LPA (India) · $100–150k (US)', market: 'The rarest combo — teams need people who can automate the SOC.', japan: 'Premium — automation-first SOCs are the newest hires in Japan.', why: 'You already script — automating security work is your fastest lane.' }
-      : base;
-  }
-
-  res.json({ ok: true, role, source, ms: Date.now() - (req.body?._started || 0) });
+  if (!result) result = FALLBACK_PATHS[p];
+  res.json({ ok: true, ...result, source, ms: Date.now() - (req.body?._started || 0) });
 });
 
 export default router;

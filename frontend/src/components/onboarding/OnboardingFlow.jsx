@@ -3,16 +3,15 @@ import { gsap } from 'gsap';
 import { apiFetch } from '../../lib/api.js';
 import './onboarding.css';
 
-/* The AI onboarding. The intro bar opens the two tracks; clicking a track
-   enters THAT track's flow: goal → situation → knowledge → the AI builds a
-   personalised 5-question skill check in real time (spinner while it works,
-   hard 10s budget server-side) → the AI selects the role that applies to
-   the student, with the salary/market/Japan picture → done.
-   Everything runs through the configured LLM; a deterministic engine takes
-   over instantly when the model is unavailable. */
+/* The path-based AI onboarding. The intro bar opens the two tracks; clicking
+   a track shows its one-line future + Start, and enters THAT track's flow:
+   goal → situation → knowledge (path-only) → the AI builds a personalised
+   5-question skill check in real time (spinner, hard 10s budget) → the AI
+   compares 3 paths against the market and answers "which one is better" →
+   done. The dashboard gates on onboarding: no completed setup, no entry. */
 
 // The goal + knowledge option lists are static UI content; the skill-check
-// questions and the role come from the AI endpoint per student.
+// questions and the 3-path comparison come from the AI endpoint per student.
 const PATH_OPTIONS = {
   cyber: {
     goals: ['Get hired in security', 'Getting freelance side income', 'Grow into a security engineer role', 'Just exploring for now'],
@@ -32,43 +31,41 @@ const TRACKS = [
 export default function OnboardingFlow() {
   const [stepIndex, setStepIndex] = useState(0); // 0 = intro screen
   const [barOpen, setBarOpen] = useState(false);
-  const [picked, setPicked] = useState(null);
+  const [picked, setPicked] = useState(null); // 'cyber' | 'aiml' once the bar choice is made
   const [answers, setAnswers] = useState({ goal: '', situation: '', knowledge: '' });
   const [check, setCheck] = useState(null); // { questions, source } — built by the AI
   const [checkPicks, setCheckPicks] = useState([]); // chosen indices per question
   const [checkBusy, setCheckBusy] = useState(false);
   const [checkErr, setCheckErr] = useState('');
-  const [aiRole, setAiRole] = useState(null); // { role: { name, salary, market, japan, why }, source }
-  const [roleBusy, setRoleBusy] = useState(false);
-  const [roleErr, setRoleErr] = useState('');
+  const [aiPaths, setAiPaths] = useState(null); // { verdict, paths: [3], source }
+  const [pathsBusy, setPathsBusy] = useState(false);
+  const [pathsErr, setPathsErr] = useState('');
   const [save, setSave] = useState('idle');
   const [saveMsg, setSaveMsg] = useState('');
   const stageRef = useRef(null);
 
-  const pathData = picked ? TRACKS.find((t) => t.id === picked) : null;
+  const pickedTrack = picked ? TRACKS.find((t) => t.id === picked) : null;
   const options = picked ? PATH_OPTIONS[picked] : null;
 
-  // The step list is dynamic: the AI builds 5 questions, so five skill steps
-  // exist once they are generated.
-  const steps = useMemo(() => {
-    const flow = ['intro'];
-    if (picked) {
-      flow.push('goal', 'situation', 'knowledge', 'genq');
-      const n = check?.questions?.length || 5;
-      for (let i = 0; i < n; i++) flow.push(`skill-${i}`);
-      flow.push('genrole', 'role', 'done');
-    }
-    return flow;
-  }, [picked, check]);
+  // The step list is STABLE the moment a track is picked — it never rebuilds,
+  // so no setStepIndex can ever slide against a different list. The five
+  // checks always run: the AI calibrates them to the knowledge level.
+  const steps = useMemo(() => (
+    picked
+      ? ['intro', 'goal', 'situation', 'knowledge', 'genq',
+         'check-0', 'check-1', 'check-2', 'check-3', 'check-4',
+         'genpaths', 'paths', 'done']
+      : ['intro']
+  ), [picked]);
 
   const step = steps[stepIndex] ?? 'intro';
-  const skillIndex = step.startsWith('skill-') ? Number(step.split('-')[1]) : -1;
-  const currentQ = check?.questions?.[skillIndex] ?? null;
-  const questionTotal = 4 + (check?.questions?.length || 5); // 4 questions + the skill check
+  const checkIndex = step.startsWith('check-') ? Number(step.split('-')[1]) : -1;
+  const currentQ = check?.questions?.[checkIndex] ?? null;
 
   useEffect(() => { document.title = 'Quadly — Setup'; }, []);
 
-  // Motion: every step settles in; reduced motion gets none of it.
+  // Motion: every step settles in; the bar open slides; reduced motion gets
+  // none of it.
   useEffect(() => {
     if (!stageRef.current) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -116,28 +113,33 @@ export default function OnboardingFlow() {
     })
       .then((res) => {
         setCheck({ questions: res.questions, source: res.source });
-        setStepIndex(steps.indexOf('skill-0'));
+        setStepIndex(steps.indexOf('check-0'));
       })
       .catch((err) => setCheckErr(err.message || 'The questions didn’t build — go back and try again.'))
       .finally(() => setCheckBusy(false));
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // The AI reads everything and selects the role that applies.
+  // The AI reads everything, compares the 3 paths against the market, and
+  // answers "which one is better" — the best one starts preselected.
   useEffect(() => {
-    if (step !== 'genrole' || aiRole || roleBusy) return;
-    setRoleBusy(true);
-    apiFetch('/onboarding/select-role', {
+    if (step !== 'genpaths' || aiPaths || pathsBusy) return;
+    setPathsBusy(true);
+    apiFetch('/onboarding/recommend-paths', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ path: picked, ...answers }),
     })
       .then((res) => {
-        setAiRole(res);
-        setStepIndex(steps.indexOf('role'));
+        setAiPaths(res);
+        const best = res.paths.find((p) => p.best);
+        if (best) setRolePick(best.name);
+        setStepIndex(steps.indexOf('paths'));
       })
-      .catch((err) => setRoleErr(err.message || 'The role didn’t come through — go back and try again.'))
-      .finally(() => setRoleBusy(false));
+      .catch((err) => setPathsErr(err.message || 'The comparison didn’t come through — go back and try again.'))
+      .finally(() => setPathsBusy(false));
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const [rolePick, setRolePick] = useState(null); // the chosen path name
 
   function submit() {
     if (save === 'saving') return;
@@ -156,7 +158,7 @@ export default function OnboardingFlow() {
         situation: answers.situation,
         knowledge: answers.knowledge,
         gauge: { score, of },
-        roleInterest: aiRole?.role?.name || 'Not set',
+        roleInterest: rolePick || aiPaths?.paths.find((p) => p.best)?.name || 'Not set',
         checkSource: check?.source || 'fallback',
       }),
     })
@@ -174,13 +176,9 @@ export default function OnboardingFlow() {
     if (step === 'done' && save === 'idle') submit();
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const Spinner = ({ label }) => (
-    <div className="ob2-loading" role="status" aria-live="polite">
-      <span className="ob2-spinner" aria-hidden="true" />
-      <p className="ob2-loading__label">{label}</p>
-      <p className="ob2-loading__note">Real time — usually a few seconds, never more than ten.</p>
-    </div>
-  );
+  // ---- derived ----
+  const checkTotal = check?.questions?.length || 5;
+  const score = (check?.questions || []).reduce((n, q, i) => n + (checkPicks[i] === q.answer ? 1 : 0), 0);
 
   return (
     <main className="ob2">
@@ -189,14 +187,14 @@ export default function OnboardingFlow() {
         {step === 'goal' && 'Question 1 of 4'}
         {step === 'situation' && 'Question 2 of 4'}
         {step === 'knowledge' && 'Question 3 of 4'}
-        {skillIndex >= 0 && `Skill check — ${skillIndex + 1} of ${check?.questions?.length || 5}`}
+        {checkIndex >= 0 && `Skill check — ${checkIndex + 1} of ${checkTotal}`}
         {step === 'genq' && 'Creating your questions'}
-        {step === 'genrole' && 'Reading your answers'}
-        {step === 'role' && 'The role that applies to you'}
+        {step === 'genpaths' && 'Reading the market for you'}
+        {step === 'paths' && 'The 3 paths'}
         {step === 'done' && 'All set'}
       </p>
 
-      <div className="ob2__stage" key={stepIndex} ref={stageRef}>
+      <div className="ob2__stage" key={step} ref={stageRef}>
         {/* ---- intro: the bar opens the two paths; clicking one enters it ---- */}
         {step === 'intro' && (
           <section className="ob2-step" aria-label="The two tracks">
@@ -240,7 +238,7 @@ export default function OnboardingFlow() {
                       <p className="ob2-pickline">
                         {TRACKS.find((t) => t.id === picked).line}
                       </p>
-                      <button type="button" className="ob2-cta" onClick={() => next()}>
+                      <button type="button" className="ob2-cta" onClick={() => go('goal')}>
                         Start the {TRACKS.find((t) => t.id === picked).name} track →
                       </button>
                     </>
@@ -252,11 +250,11 @@ export default function OnboardingFlow() {
         )}
 
         {/* ---- Q1: goal (path-aware) ---- */}
-        {step === 'goal' && pathData && (
+        {step === 'goal' && options && (
           <section className="ob2-step" aria-label="Your goal">
             <h1 className="ob2__q">What’s your goal?</h1>
             <p className="ob2__sub">
-              On the {pathData.name} track — pick the one that’s most true.
+              On the {pickedTrack?.name} track — pick the one that’s most true.
             </p>
             <div className="ob2-rows" role="radiogroup" aria-label="Your goal">
               {options.goals.map((g) => (
@@ -296,19 +294,19 @@ export default function OnboardingFlow() {
         )}
 
         {/* ---- Q3: knowledge, strictly relevant to the path ---- */}
-        {step === 'knowledge' && pathData && (
+        {step === 'knowledge' && options && (
           <section className="ob2-step" aria-label="What you already know">
             <h1 className="ob2__q">What do you already know?</h1>
             <p className="ob2__sub">
-              {pathData.name} only — be honest. The AI uses this to build your
-              skill check at exactly the right level.
+              {pickedTrack?.name} only — be honest. The AI calibrates your skill
+              check to exactly this level.
             </p>
             <div className="ob2-rows" role="radiogroup" aria-label="What you already know">
-              {['Nothing yet — start from zero', 'A little HTML / web basics', 'Some networking', 'I know some scripting'].map((o) => (
-                <button key={o} type="button" role="radio" aria-checked={answers.knowledge === o}
-                  className={`ob2-row${answers.knowledge === o ? ' is-on' : ''}`} onClick={() => setAnswers((a) => ({ ...a, knowledge: o }))}>
+              {options.knowledge.map((k) => (
+                <button key={k} type="button" role="radio" aria-checked={answers.knowledge === k}
+                  className={`ob2-row${answers.knowledge === k ? ' is-on' : ''}`} onClick={() => setAnswers((a) => ({ ...a, knowledge: k }))}>
                   <span className="ob2-row__dot" aria-hidden="true" />
-                  <span className="ob2-row__text">{o}</span>
+                  <span className="ob2-row__text">{k}</span>
                 </button>
               ))}
             </div>
@@ -323,23 +321,27 @@ export default function OnboardingFlow() {
         {step === 'genq' && (
           <section className="ob2-step" aria-label="Creating your questions">
             <h1 className="ob2__q">Now we are going to do a small skill check.</h1>
-            <Spinner label="Just wait while we are creating the questions — personalised to your answers." />
+            <div className="ob2-loading" role="status" aria-live="polite">
+              <span className="ob2-spinner" aria-hidden="true" />
+              <p className="ob2-loading__label">Just wait while we are creating the questions — personalised to your answers.</p>
+              <p className="ob2-loading__note">Real time — usually a few seconds, never more than ten.</p>
+            </div>
             {checkErr ? <p className="ob2__save is-err" role="alert">{checkErr}</p> : null}
           </section>
         )}
 
         {/* ---- the AI-built skill check ---- */}
-        {skillIndex >= 0 && currentQ && (
+        {checkIndex >= 0 && currentQ && (
           <section className="ob2-step" aria-label={currentQ.q}>
             <h1 className="ob2__q">{currentQ.q}</h1>
             <p className="ob2__sub">
-              Question {skillIndex + 1} of {check.questions.length}
-              {check.source === 'ai' ? ' · built for you' : ''}
+              Question {checkIndex + 1} of {checkTotal}
+              {check?.source === 'ai' ? ' · built for you' : ''}
             </p>
             <div className="ob2-rows" role="radiogroup" aria-label={currentQ.q}>
               {currentQ.options.map((o, oi) => (
-                <button key={o} type="button" role="radio" aria-checked={checkPicks[skillIndex] === oi}
-                  className={`ob2-row${checkPicks[skillIndex] === oi ? ' is-on' : ''}`} onClick={() => setCheckPicks((p) => { const n = [...p]; n[skillIndex] = oi; return n; })}>
+                <button key={o} type="button" role="radio" aria-checked={checkPicks[checkIndex] === oi}
+                  className={`ob2-row${checkPicks[checkIndex] === oi ? ' is-on' : ''}`} onClick={() => setCheckPicks((p) => { const n = [...p]; n[checkIndex] = oi; return n; })}>
                   <span className="ob2-row__dot" aria-hidden="true" />
                   <span className="ob2-row__text">{o}</span>
                 </button>
@@ -347,42 +349,51 @@ export default function OnboardingFlow() {
             </div>
             <div className="ob2__nav">
               <button type="button" className="ob2__back" onClick={back}>← Back</button>
-              <button type="button" className="ob2__next" disabled={checkPicks[skillIndex] === undefined} onClick={next}>Next →</button>
+              <button type="button" className="ob2__next" disabled={checkPicks[checkIndex] === undefined} onClick={next}>Next →</button>
             </div>
           </section>
         )}
 
-        {/* ---- the AI selects the role ---- */}
-        {step === 'genrole' && (
-          <section className="ob2-step" aria-label="Selecting your role">
-            <h1 className="ob2__q">Reading everything you told us.</h1>
-            <Spinner label="Selecting the role that applies to you — based on your goal, your situation, and what you already know." />
-            {roleErr ? <p className="ob2__save is-err" role="alert">{roleErr}</p> : null}
+        {/* ---- the AI reads the market: 3 paths + the verdict ---- */}
+        {step === 'genpaths' && (
+          <section className="ob2-step" aria-label="Comparing the paths">
+            <h1 className="ob2__q">Reading the market for you.</h1>
+            <div className="ob2-loading" role="status" aria-live="polite">
+              <span className="ob2-spinner" aria-hidden="true" />
+              <p className="ob2-loading__label">Comparing the 3 paths against your answers — and against how crowded each one is right now.</p>
+            </div>
+            {pathsErr ? <p className="ob2__save is-err" role="alert">{pathsErr}</p> : null}
           </section>
         )}
 
-        {/* ---- the role that applies ---- */}
-        {step === 'role' && aiRole && (
-          <section className="ob2-step" aria-label="The role that applies to you">
-            <h1 className="ob2__q">{aiRole.role.name}</h1>
-            <p className="ob2__sub">{aiRole.role.why}</p>
+        {/* ---- the 3 paths + the verdict: which one is better ---- */}
+        {step === 'paths' && aiPaths && (
+          <section className="ob2-step" aria-label="The three paths">
+            <h1 className="ob2__q">Three paths. One honest answer.</h1>
+            <p className="ob2__sub">{aiPaths.verdict}</p>
 
-            <div className="ob2-dopamine" role="note">
-              <p className="ob2-dopamine__kicker">The real picture</p>
-              <div className="ob2-dopamine__grid">
-                <div className="ob2-kv">
-                  <span className="ob2-kv__k">Salary range</span>
-                  <span className="ob2-kv__v">{aiRole.role.salary}</span>
-                </div>
-                <div className="ob2-kv">
-                  <span className="ob2-kv__k">Opportunities</span>
-                  <span className="ob2-kv__v">{aiRole.role.market}</span>
-                </div>
-                <div className="ob2-kv">
-                  <span className="ob2-kv__k">Chances in Japan</span>
-                  <span className="ob2-kv__v">{aiRole.role.japan}</span>
-                </div>
-              </div>
+            <div className="ob2-paths" role="radiogroup" aria-label="The three paths">
+              {aiPaths.paths.map((p) => (
+                <button
+                  key={p.name}
+                  type="button"
+                  role="radio"
+                  aria-checked={rolePick === p.name}
+                  className={`ob2-path${rolePick === p.name ? ' is-on' : ''}${p.best ? ' is-best' : ''}`}
+                  onClick={() => setRolePick(p.name)}
+                >
+                  <span className="ob2-path__top">
+                    <span className="ob2-path__name">{p.name}</span>
+                    {p.best && <span className="ob2-path__best">Better in this market</span>}
+                  </span>
+                  <span className="ob2-path__fits">{p.fits}</span>
+                  <span className="ob2-path__stats">
+                    <span className="ob2-path__stat"><b>Salary</b>{p.salary}</span>
+                    <span className={`ob2-path__stat ob2-path__comp is-${p.name.replace(/[^a-z]/gi, '').toLowerCase()}`}><b>Competition</b>{p.competition}</span>
+                  </span>
+                  <span className="ob2-path__japan">Japan — {p.japan}</span>
+                </button>
+              ))}
             </div>
 
             <div className="ob2__nav">
@@ -397,9 +408,9 @@ export default function OnboardingFlow() {
           <section className="ob2-step" aria-label="All set">
             <h1 className="ob2__q">You’re in.</h1>
             <p className="ob2__sub">
-              Everything is saved to your profile on the {pathData?.name} track.
-              Your knowledge check ({(check?.questions || []).length ? `${(check?.questions || []).reduce((n, q, i) => n + (checkPicks[i] === q.answer ? 1 : 0), 0)}/${check.questions.length}` : '—'})
-              tunes where your personalised plan starts.
+              Everything is saved to your profile on the {pickedTrack?.name} track.
+              Your skill check ({score}/{checkTotal}) tunes where your personalised
+              plan starts.
             </p>
             <p className={`ob2__save ${save === 'error' ? 'is-err' : ''}`}>
               {save === 'saving' && 'Saving…'}

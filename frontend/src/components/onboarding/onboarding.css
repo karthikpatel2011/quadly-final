@@ -409,3 +409,106 @@
   font-size: 11px;
   color: #94A3B8;
 }
+
+/* ---- the three paths — honest comparison cards ---- */
+
+.ob2-paths {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+.ob2-path {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  opacity: 0.75;
+  transition: border-color 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.ob2-path:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  opacity: 1;
+}
+
+.ob2-path.is-on {
+  border-color: rgba(56, 189, 248, 0.5);
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ob2-path.is-best {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.ob2-path__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ob2-path__name {
+  font-family: var(--font-display, 'Poppins', sans-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.ob2-path__best {
+  font-family: var(--qd-mono, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.ob2-path__fits {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #F8FAFC;
+}
+
+.ob2-path__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.ob2-path__stat {
+  display: grid;
+  gap: 2px;
+  font-size: 12.5px;
+  color: #F8FAFC;
+}
+
+.ob2-path__stat b {
+  font-family: var(--qd-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}
+
+.ob2-path__comp.is-socanalyst b,
+.ob2-path__comp.is-securityengineer b { color: #F87171; }
+.ob2-path__comp.is-aiautomationengineer b { color: #22C55E; }
+.ob2-path__comp.is-securityaiautomation b { color: #38BDF8; }
+.ob2-path__comp.is-mlengineer b { color: #94A3B8; }
+
+.ob2-path__japan {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #94A3B8;
+}
