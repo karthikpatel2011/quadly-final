@@ -3,6 +3,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { markOnboarded, resolveSession, saveProfileDraft } from './auth.js';
 import { ensurePlan } from '../lib/plangenerator.js';
+import { llmAvailable, llmComplete } from '../lib/llm.js';
+import { z } from 'zod';
 import {
   INTEREST_OPTIONS, GOAL_OPTIONS, STAGE_OPTIONS, TIME_OPTIONS,
   cleanList, cleanStage, cleanTime,
@@ -59,8 +61,6 @@ function profilePatch(b = {}) {
   if (b.situation !== undefined) patch.situation = str(b.situation, 120);
   if (b.knowledge !== undefined) patch.knowledge = str(b.knowledge, 200);
   if (b.roleInterest !== undefined) patch.roleInterest = str(b.roleInterest, 80);
-  // The compulsory onboarding question: do they want the UI kit?
-  if (b.uiKit !== undefined) patch.uiKit = b.uiKit === true;
   // The chosen path (cybersecurity or AI/ML) and the knowledge-gauge result —
   // the gauge score is what adjusts where the personalised plan starts.
   if (b.path !== undefined) patch.path = ['cyber', 'aiml'].includes(b.path) ? b.path : null;
@@ -182,7 +182,6 @@ router.post('/', async (req, res) => {
     situation: patch.situation ?? null,
     knowledge: patch.knowledge ?? null,
     roleInterest: patch.roleInterest ?? null,
-    uiKit: patch.uiKit ?? false,
     // The plan length the student chose (30/60/90). The default covers every
     // request that predates the choice — including API clients from before it.
     planDays: patch.planDays ?? 90,
@@ -282,6 +281,151 @@ router.put('/', (req, res) => {
 
   // The saved answers changed → caches refresh on next read.
   res.json({ ok: true, profile });
+});
+
+
+// ---------- the AI layer: personalised questions + the role that fits ----------
+// Everything runs against the configured LLM (LLM_* in backend/.env) with a
+// hard 8-second ceiling — the student's spinner never spins past ~10s. When
+// the model is unavailable or answers nonsense, the deterministic banks
+// below carry the flow instead. Same questions for the same answers.
+
+const FALLBACK_CHECKS = {
+  cyber: [
+    { q: 'A page that looks like your bank asks you to “verify your password”. What is this?', options: ['Phishing', 'A security patch', 'A caching error'], answer: 0 },
+    { q: 'What does two-factor authentication (2FA) add?', options: ['A faster login', 'A second proof of identity beyond the password', 'Encryption at rest'], answer: 1 },
+    { q: 'Which port does HTTPS use by default?', options: ['22', '80', '443'], answer: 2 },
+    { q: 'In a security team, what is a “cheat sheet”?', options: ['A list of leaked passwords', 'A quick-reference doc of commands and checks', 'A type of firewall'], answer: 1 },
+    { q: 'What does SQL injection attack?', options: ['The Wi-Fi driver', 'The GPU', 'A database, through unsanitised input'], answer: 2 },
+  ],
+  aiml: [
+    { q: 'What does “training” a model mean?', options: ['Compiling the code', 'Showing it data so it learns patterns', 'Charging the GPU'], answer: 1 },
+    { q: 'An AI answer sounds confident but is wrong. That is called…', options: ['Overclocking', 'A cache hit', 'A hallucination'], answer: 2 },
+    { q: 'What makes a good prompt?', options: ['The longest text possible', 'Context, a clear ask, and a way to verify', 'Writing it in capitals'], answer: 1 },
+    { q: 'What is an automation “trigger”?', options: ['A firewall rule', 'A password', 'An event that starts a workflow — like a new email'], answer: 2 },
+    { q: 'In ML, what is “ground truth”?', options: ['Verified real data used as the reference', 'A rumour', 'The exit node'], answer: 0 },
+  ],
+};
+
+const FALLBACK_ROLES = {
+  cyber: { name: 'SOC Analyst', salary: '₹4–8 LPA entry (India) · $65–95k (US)', market: '24/7 SOCs hire at volume — the standard entry door into security.', japan: 'Strong — Japan’s security talent shortfall is measured in the tens of thousands.', why: 'Starting from zero, the SOC is the honest door: real alerts, real judgement, built for learning fast.' },
+  aiml: { name: 'AI Automation Engineer', salary: '₹5–12 LPA entry (India) · $90–140k (US)', market: 'Every company is automating something — the builders are scarce.', japan: 'Strong — Japanese enterprises are mid-DX-push and hiring builders.', why: 'You want to build — automations are the fastest way to touch real AI work.' },
+};
+
+function trackFacts({ path, goal, situation, knowledge }) {
+  const t = path === 'aiml' ? 'AI & ML (automation, models, AI tooling)' : 'CYBERSECURITY (defending systems, SOC work)';
+  return `Track: ${t}. Goal: ${goal || 'not stated'}. Current situation: ${situation || 'not stated'}. Already knows: ${knowledge || 'nothing yet'}.`;
+}
+
+function extractJson(text) {
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start === -1 || end <= start) return null;
+  try {
+    return JSON.parse(text.slice(start, end + 1));
+  } catch {
+    return null;
+  }
+}
+
+const questionsSchema = z.object({
+  questions: z.array(z.object({
+    q: z.string().min(5).max(300),
+    options: z.array(z.string().min(1).max(140)).length(3),
+    answer: z.number().int().min(0).max(2),
+  })).length(5),
+});
+
+const roleSchema = z.object({
+  name: z.string().min(2).max(80),
+  salary: z.string().min(5).max(200),
+  market: z.string().min(10).max(300),
+  japan: z.string().min(10).max(300),
+  why: z.string().min(10).max(300),
+});
+
+// POST /generate-questions — the AI writes the 5-question skill check,
+// calibrated to what the student just told us. Same answers → same check.
+router.post('/generate-questions', async (req, res) => {
+  const b = req.body || {};
+  const p = String(b.path || '');
+  if (!FALLBACK_CHECKS[p]) {
+    return res.status(400).json({ error: 'Pick a track first.' });
+  }
+  const started = Date.now();
+  const facts = trackFacts(b);
+  let questions = null;
+  let source = 'fallback';
+
+  if (llmAvailable()) {
+    const prompt = [
+      `You build a 5-question skill check for a beginner training platform. The student is on the ${p === 'aiml' ? 'AI & ML' : 'CYBERSECURITY'} track.`,
+      facts,
+      'Calibrate to what they already know: total beginners get ultra-basic questions (what is phishing, what does 2FA do); people who know some basics get slightly deeper ones (ports, SQL injection, SIEM logs, model training).',
+      'Return ONLY valid JSON — no markdown, no commentary: {"questions":[{"q":"…","options":["…","…","…"],"answer":0}]} with exactly 5 questions.',
+      'Each question: one sentence, exactly 3 options, answer = the index (0-2) of the correct option. Options are short and plausible.',
+    ].join('\n');
+    const raw = await llmComplete(prompt, { maxTokens: 800, timeoutMs: 8000 });
+    if (raw) {
+      const parsed = extractJson(raw);
+      if (parsed) {
+        const checked = questionsSchema.safeParse(parsed);
+        if (checked.success) {
+          questions = checked.data.questions;
+          source = 'ai';
+        }
+      }
+    }
+  }
+
+  if (!questions) questions = FALLBACK_CHECKS[p];
+  res.json({ ok: true, questions, source, ms: Date.now() - started });
+});
+
+const roleSchemaSafe = roleSchema;
+
+// POST /select-role — the AI reads everything the student said and picks the
+// ONE role that applies to them, with the picture that lands: salary,
+// opportunities, and the chances in Japan.
+router.post('/select-role', async (req, res) => {
+  const b = req.body || {};
+  const p = String(b.path || '');
+  if (!FALLBACK_ROLES[p]) {
+    return res.status(400).json({ error: 'Pick a track first.' });
+  }
+  const facts = trackFacts(b);
+  let role = null;
+  let source = 'fallback';
+
+  if (llmAvailable()) {
+    const prompt = [
+      `A beginner training platform just finished onboarding a student. Based on everything they said, select the ONE role that applies to them.`,
+      facts,
+      `Known roles: SOC Analyst, Penetration Tester, Security Engineer, Security + AI Automation (cyber); AI Automation Engineer, ML Engineer, AI Ops Specialist (AI/ML). You may name a better-fitting one.`,
+      `Return ONLY valid JSON — no markdown: {"name":"…","salary":"entry ranges in India (₹ LPA) and the US ($)","market":"one sentence on opportunities and demand","japan":"one sentence on the chances in Japan","why":"one sentence on why this role fits this exact student"}.`,
+    ].join('\n');
+    const raw = await llmComplete(prompt, { maxTokens: 500, timeoutMs: 8000 });
+    if (raw) {
+      const parsed = extractJson(raw);
+      if (parsed) {
+        const checked = roleSchemaSafe.safeParse(parsed);
+        if (checked.success) {
+          role = checked.data;
+          source = 'ai';
+        }
+      }
+    }
+  }
+
+  if (!role) {
+    const knownScripting = /script|python|automat/i.test(b.knowledge || '');
+    const base = FALLBACK_ROLES[p];
+    role = knownScripting && p === 'cyber'
+      ? { name: 'Security + AI Automation', salary: '₹6–14 LPA (India) · $100–150k (US)', market: 'The rarest combo — teams need people who can automate the SOC.', japan: 'Premium — automation-first SOCs are the newest hires in Japan.', why: 'You already script — automating security work is your fastest lane.' }
+      : base;
+  }
+
+  res.json({ ok: true, role, source, ms: Date.now() - (req.body?._started || 0) });
 });
 
 export default router;
