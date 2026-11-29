@@ -4,6 +4,7 @@ import healthRoutes from './routes/health.js';
 import authRoutes from './routes/auth.js';
 import onboardingRoutes from './routes/onboarding.js';
 import pathRoutes from './routes/path.js';
+import benchesRoutes from './routes/benches.js';
 import adminRoutes from './routes/admin.js';
 import ambassadorProgramRoutes from './routes/ambassador-program.js';
 import careersRoutes from './routes/careers.js';
@@ -38,6 +39,7 @@ export function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/onboarding', onboardingRoutes);
   app.use('/api/path', pathRoutes);
+  app.use('/api/benches', benchesRoutes);
   app.use('/api/admin', adminRoutes);
   app.use('/api/ambassadors', ambassadorProgramRoutes);
   app.use('/api/careers', careersRoutes);

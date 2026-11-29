@@ -7,6 +7,7 @@ import Logo from '../Logo.jsx';
 import PlaceholderPage from './PlaceholderPage.jsx';
 import Home from './Home.jsx';
 import LearnPage from './LearnPage.jsx';
+import { PracticeHome, LabsPage, SocShiftPage, IncidentPage, CommandTrainerPage } from './practice/Benches.jsx';
 
 /* Signed-in dashboard shell: a fixed 200px left rail with the seven real
    sections (Home, Learn, Practice, Projects, Community, Jobs, Profile).
@@ -26,7 +27,7 @@ const NAV_ITEMS = [
       { id: 'practice/labs', label: 'Labs', icon: 'code' },
       { id: 'practice/soc-shift', label: 'SOC Shift', icon: 'clock' },
       { id: 'practice/incident-week', label: 'Incident of the Week', icon: 'incident' },
-      { id: 'practice/command-writer', label: 'Command Writer', icon: 'hash' },
+      { id: 'practice/command-writer', label: 'Command Trainer', icon: 'hash' },
     ],
   },
   { id: 'projects', label: 'Projects', icon: 'projects' },
@@ -355,7 +356,14 @@ export default function Dashboard() {
 
       <div className="qd-main">
         <main className="qd-home">
-          {route === 'home' ? <Home /> : route === 'learn' ? <LearnPage /> : <PlaceholderPage label={NAV_LABELS[route]} />}
+          {route === 'home' ? <Home />
+            : route === 'learn' ? <LearnPage />
+            : route === 'practice' ? <PracticeHome goto={(p) => { window.history.pushState({}, '', p); window.dispatchEvent(new PopStateEvent('popstate')); }} />
+            : route === 'practice/labs' ? <LabsPage />
+            : route === 'practice/soc-shift' ? <SocShiftPage />
+            : route === 'practice/incident-week' ? <IncidentPage />
+            : route === 'practice/command-writer' ? <CommandTrainerPage />
+            : <PlaceholderPage label={NAV_LABELS[route]} />}
         </main>
       </div>
       <button

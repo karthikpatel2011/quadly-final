@@ -3,6 +3,7 @@ import { randomUUID, scryptSync, randomBytes, timingSafeEqual } from 'node:crypt
 import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
 import path from 'node:path';
 import { PRACTICE_FILES, dropStudentFromCache } from '../lib/practice/store.js';
+import { USER_DATA_FILES as BENCH_FILES } from '../lib/benches.js';
 
 // Accounts now persist to backend/data/accounts.json (pre-beta store; the
 // documented migration target is Supabase). Passwords are salted + scrypt
@@ -207,6 +208,16 @@ router.delete('/account', (req, res) => {
     if (doc?.students && doc.students[email]) delete doc.students[email];
     return doc;
   });
+  const dropComposite = (doc) => {
+    for (const k of Object.keys(doc)) {
+      if (k.startsWith(email + '::')) delete doc[k];
+      else if (doc[k] && typeof doc[k] === 'object' && !Array.isArray(doc[k]) && doc[k].email === email) delete doc[k];
+    }
+    return doc;
+  };
+  scrubFile('benches-lab-runs.json', dropComposite);
+  scrubFile('benches-shifts.json', dropComposite);
+  for (const file of BENCH_FILES.slice(2)) scrubFile(file, dropKey);
 
   res.json({ ok: true });
 });
@@ -276,6 +287,20 @@ router.put('/account/email', (req, res) => {
     }
     return doc;
   });
+  const moveComposite = (doc) => {
+    for (const k of Object.keys(doc)) {
+      if (k.startsWith(oldEmail + '::')) {
+        doc[k.replace(oldEmail, newEmail)] = doc[k];
+        delete doc[k];
+      } else if (doc[k] && typeof doc[k] === 'object' && !Array.isArray(doc[k]) && doc[k].email === oldEmail) {
+        doc[k].email = newEmail;
+      }
+    }
+    return doc;
+  };
+  scrubFile('benches-lab-runs.json', moveComposite);
+  scrubFile('benches-shifts.json', moveComposite);
+  for (const file of BENCH_FILES.slice(2)) scrubFile(file, moveKey);
   dropStudentFromCache(oldEmail);
 
   res.json({ ok: true, email: newEmail });

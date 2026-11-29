@@ -135,7 +135,6 @@ export default function Stage3D({ models = [], focus = null, onPick = null, heig
     const onUp = (e) => {
       const down = downRef.current;
       const pickNow = onPickRef.current;
-      console.log('3D up:', JSON.stringify({ hasDown: Boolean(down), hasPick: typeof pickNow, cx: e.clientX, cy: e.clientY, ring: ring.visible }));
       downRef.current = null;
       if (!down || !pickNow) return;
       if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 7) return; // it was a drag
