@@ -7,8 +7,8 @@ import {
   findAlert, ALERT_POOL, shiftsStore, saveShifts,
   findIncident, INCIDENTS, incidentRunsStore, saveIncidentRuns,
   allDrills, findDrill, drillAttemptsStore, saveDrillAttempts,
+  THM_TRACK, readStore, writeStore,
 } from '../lib/benches.js';
-import { readStore, writeStore } from '../lib/benches.js';
 import { isoWeek } from '../lib/practice/streak.js';
 
 /* The practice benches — Labs, SOC Shift, Incident of the Week, Command
@@ -44,6 +44,37 @@ function requireUser(req, res) {
 }
 
 const strip = (q) => ({ q: q.q, options: q.options });
+const norm = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+/* ================= TryHackMe track (rooms they host, we order + track) ================= */
+
+const thmStore = () => readStore('benches-thm.json', {});
+const saveThm = (doc) => writeStore('benches-thm.json', doc);
+
+router.get('/thm', (req, res) => {
+  const session = requireUser(req, res);
+  if (!session) return;
+  const done = thmStore()[session.email] || {};
+  res.json({
+    ok: true,
+    track: THM_TRACK.map((t) => ({ ...t, done: Boolean(done[t.key]) })),
+    doneCount: THM_TRACK.filter((t) => done[t.key]).length,
+  });
+});
+
+router.post('/thm/:key/done', (req, res) => {
+  const session = requireUser(req, res);
+  if (!session) return;
+  const entry = THM_TRACK.find((t) => t.key === req.params.key);
+  if (!entry) return res.status(404).json({ error: 'No such room on the track.' });
+  const store = thmStore();
+  const done = store[session.email] || {};
+  if (req.body?.done === false) delete done[req.params.key];
+  else done[req.params.key] = new Date().toISOString();
+  store[session.email] = done;
+  saveThm(store);
+  res.json({ ok: true, done: Boolean(done[req.params.key]), doneCount: THM_TRACK.filter((t) => done[t.key]).length, of: THM_TRACK.length });
+});
 
 /* ================= Labs ================= */
 
@@ -211,7 +242,8 @@ router.post('/soc/shift/start', (req, res) => {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  const picked = shuffled.slice(0, Math.min(10, Math.max(8, shuffled.length)));
+  const picked = shuffled.slice(0, Math.min(10, Math.max(8, shuffled.length)))
+    .sort((a, b) => a.difficulty - b.difficulty); // the shift starts easy and climbs
   const shifts = shiftsStore();
   const shiftId = `${session.email}::${Date.now()}`;
   shifts[shiftId] = {
@@ -226,7 +258,10 @@ router.post('/soc/shift/start', (req, res) => {
     ok: true,
     shiftId,
     minutes: 25,
-    alerts: picked.map(({ id, difficulty, title, evidence }) => ({ id, difficulty, title, evidence })),
+    alerts: picked.map(({ id, difficulty, title, evidence, action }) => ({
+      id, difficulty, title, evidence,
+      action: action ? { kind: action.kind, prompt: action.prompt } : null, // the accept list stays here
+    })),
   });
 });
 
@@ -235,6 +270,7 @@ const answerSchema = z.object({
   verdict: z.enum(['tp', 'fp']),
   severity: z.enum(['low', 'medium', 'high', 'critical']),
   note: z.string().max(300).optional(),
+  answer: z.string().max(60).optional(), // the investigation step — checked server-side
 });
 
 // The call is recorded, not scored — scoring waits for the finish.
@@ -249,8 +285,16 @@ router.post('/soc/shift/:id/answer', (req, res) => {
   if (!shift || shift.email !== session.email) return res.status(403).json({ error: 'That shift is not yours.' });
   if (shift.status !== 'running') return res.status(409).json({ error: 'That shift is already finished.' });
   if (!shift.alertIds.includes(parsed.data.alertId)) return res.status(400).json({ error: 'That alert is not in this shift.' });
+  const alert = findAlert(parsed.data.alertId);
+  // the investigation step: find the IOC in the evidence, type it here
+  if (alert?.action) {
+    const given = norm(parsed.data.answer || '');
+    if (!alert.action.accept.some((a) => norm(a) === given)) {
+      return res.status(400).json({ error: 'The investigation answer is off — read the evidence again and retry.' });
+    }
+  }
   shift.answers = shift.answers.filter((a) => a.alertId !== parsed.data.alertId);
-  shift.answers.push({ ...parsed.data, ms: Date.now() - Date.parse(shift.startedAt) });
+  shift.answers.push({ ...parsed.data, actionOk: alert?.action ? true : null, ms: Date.now() - Date.parse(shift.startedAt) });
   saveShifts(shifts);
   res.json({ ok: true, answered: shift.answers.length, of: shift.alertIds.length });
 });
@@ -280,6 +324,7 @@ router.post('/soc/shift/:id/finish', (req, res) => {
       severity: alert.severity,
       correct,
       sevOk,
+      actionOk: alert.action ? (mine ? mine.actionOk === true : false) : null,
       explanation: alert.explanation,
     };
   });

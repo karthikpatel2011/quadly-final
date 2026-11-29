@@ -33,20 +33,23 @@ export function LabsPage() {
   const [result, setResult] = useState(null);
   const [runs, setRuns] = useState([]);
   const [pathSteps, setPathSteps] = useState([]);
+  const [thm, setThm] = useState(null); // the TryHackMe serial track
   const currentStepRef = useRef(null);
 
   const load = useCallback(async () => {
     setPhase('loading');
     try {
       const qs = new URLSearchParams(Object.entries(filters).filter(([, v]) => v)).toString();
-      const [res, mine, path] = await Promise.all([
+      const [res, mine, path, thmRes] = await Promise.all([
         apiFetch('/benches/labs' + (qs ? '?' + qs : ''), { headers: authHeaders() }),
         apiFetch('/benches/runs/mine', { headers: authHeaders() }).catch(() => null),
         apiFetch('/path', { headers: authHeaders() }).catch(() => null),
+        apiFetch('/benches/thm', { headers: authHeaders() }).catch(() => null),
       ]);
       setLabs(res.labs);
       setRuns(mine?.runs || []);
       setPathSteps(path?.steps || []);
+      setThm(thmRes && thmRes.ok ? thmRes : null);
       currentStepRef.current = path?.current?.id || null;
       setPhase('ready');
     } catch {
@@ -55,6 +58,13 @@ export function LabsPage() {
   }, [filters]);
 
   useEffect(() => { load(); }, [load]);
+
+  const markThm = async (key, done) => {
+    try {
+      const res = await apiFetch(`/benches/thm/${key}/done`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ done }) });
+      setThm((t) => (t ? { ...t, doneCount: res.doneCount, track: t.track.map((x) => (x.key === key ? { ...x, done: res.done } : x)) } : t));
+    } catch { /* the checkbox is honest next load */ }
+  };
 
   const startLab = async (id) => {
     setPhase('loading');
@@ -144,7 +154,7 @@ export function LabsPage() {
       <header className="bn-head">
         <div>
           <h1 className="bn-head__title">Labs</h1>
-          <p className="bn-head__sub">Small cases, server-checked. Anyone can start any lab.</p>
+          <p className="bn-head__sub">The real rooms live on TryHackMe — here they are, in order. Play zone below runs here.</p>
         </div>
         <div className="bn-filters">
           <select value={filters.skill} onChange={(e) => setFilters((f) => ({ ...f, skill: e.target.value }))} aria-label="Topic">
@@ -161,6 +171,33 @@ export function LabsPage() {
           </select>
         </div>
       </header>
+
+      {thm && (
+        <section className="bn-panel">
+          <h3 className="bn-panel__head">TryHackMe — the serial track <span className="bn-track__count">{thm.doneCount} of {thm.track.length} done</span></h3>
+          <p className="bn-brief">Rooms you open on tryhackme.com — tick them here as you finish. In order, easy to job-ready.</p>
+          <ol className="bn-thm">
+            {thm.track.map((t) => (
+              <li key={t.key} className={`bn-thm__row${t.done ? ' is-done' : ''}`}>
+                <button
+                  type="button"
+                  className={`bn-thm__check${t.done ? ' is-done' : ''}`}
+                  aria-label={t.done ? `Mark ${t.title} not done` : `Mark ${t.title} done`}
+                  onClick={() => markThm(t.key, !t.done)}
+                >
+                  {t.done ? <Icon name="check" size={12} /> : t.n}
+                </button>
+                <span className="bn-thm__title">{t.title}</span>
+                <span className="bn-thm__meta">{t.topic} · {t.difficulty}</span>
+                {t.stepTag && pathSteps.some((s2) => s2.id === t.stepTag) && <Chip color={null}><span className="bn-chip--path">Part of your path</span></Chip>}
+                <a className="bn-thm__open" href={t.url} target="_blank" rel="noreferrer">Open ↗</a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <h3 className="bn-panel__head bn-zone">Play zone — quick cases that run right here</h3>
       <div className="bn-grid">
         {labs.map((l) => (
           <button key={l.id} type="button" className="bn-lab" onClick={() => startLab(l.id)}>
@@ -188,11 +225,13 @@ export function LabsPage() {
 /* ================= SOC Shift ================= */
 
 export function SocShiftPage() {
+  const goto = (path) => { window.history.pushState({}, '', path); window.dispatchEvent(new PopStateEvent('popstate')); };
   const [shift, setShift] = useState(null); // {shiftId, alerts}
   const [idx, setIdx] = useState(0);
   const [verdict, setVerdict] = useState(null);
   const [severity, setSeverity] = useState('medium');
   const [note, setNote] = useState('');
+  const [invAnswer, setInvAnswer] = useState('');
   const [summary, setSummary] = useState(null);
   const [mine, setMine] = useState([]);
   const [phase, setPhase] = useState('idle'); // idle | running | summary
@@ -215,15 +254,16 @@ export function SocShiftPage() {
     }
   };
 
-  const answer = async (escalate = false) => {
+  const answer = async (escalate = false, invAnswer = '') => {
     const alert = shift.alerts[idx];
     try {
-      const res = await apiFetch(`/benches/soc/shift/${shift.shiftId}/answer`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ alertId: alert.id, verdict: verdict || 'tp', severity, note, escalated: escalate }) });
+      const res = await apiFetch(`/benches/soc/shift/${shift.shiftId}/answer`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ alertId: alert.id, verdict: verdict || 'tp', severity, note, escalated: escalate, answer: invAnswer || undefined }) });
       if (idx < shift.alerts.length - 1) {
         setIdx(idx + 1);
         setVerdict(null);
         setSeverity('medium');
         setNote('');
+        setInvAnswer('');
       } else {
         const fin = await apiFetch(`/benches/soc/shift/${shift.shiftId}/finish`, { method: 'POST', headers: authHeaders() });
         setSummary(fin);
@@ -278,14 +318,26 @@ export function SocShiftPage() {
             )}
           </section>
           <aside className="bn-shift__decide" aria-label="Your call">
+            {alert.action && (
+              <div className="bn-investigate">
+                <p className="bn-investigate__prompt">{alert.action.prompt}</p>
+                <input
+                  className="bn-note"
+                  value={invAnswer}
+                  placeholder="From the evidence…"
+                  onChange={(e) => setInvAnswer(e.target.value)}
+                  aria-label="Investigation answer"
+                />
+              </div>
+            )}
             <button type="button" className={`bn-verdict${verdict === 'tp' ? ' is-on' : ''}`} onClick={() => setVerdict('tp')}>True positive</button>
             <button type="button" className={`bn-verdict${verdict === 'fp' ? ' is-on' : ''}`} onClick={() => setVerdict('fp')}>False positive</button>
             <select value={severity} onChange={(e) => setSeverity(e.target.value)} aria-label="Severity">
               <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option>
             </select>
             <textarea className="bn-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Short note (optional)" maxLength={300} rows={3} />
-            <button type="button" className="qs-cta" disabled={!verdict} onClick={() => answer(false)}>{idx < shift.alerts.length - 1 ? 'Log the call →' : 'Finish the shift'}</button>
-            <button type="button" className="bn-ghostbtn" disabled={!verdict} onClick={() => answer(true)}>Escalate instead</button>
+            <button type="button" className="qs-cta" disabled={!verdict || (Boolean(alert.action) && !invAnswer.trim())} onClick={() => answer(false, invAnswer.trim())}>{idx < shift.alerts.length - 1 ? 'Log the call →' : 'Finish the shift'}</button>
+            <button type="button" className="bn-ghostbtn" disabled={!verdict || (Boolean(alert.action) && !invAnswer.trim())} onClick={() => answer(true, invAnswer.trim())}>Escalate instead</button>
             {error && <p className="bn-error" role="alert">{error}</p>}
           </aside>
         </div>
@@ -301,10 +353,25 @@ export function SocShiftPage() {
           <p className="bn-head__sub">A queue of 8-10 alerts. Read the evidence, make the call. 20-30 minutes.</p>
         </div>
       </header>
+
       <section className="bn-panel">
+        <h3 className="bn-panel__head">What is a SOC shift?</h3>
+        <p className="bn-brief">
+          SOC means <b>defending</b> — you sit on the wall and watch. A shift is your
+          stint on duty: alerts arrive one by one, and for each you read the evidence,
+          decide <b>real attack or false alarm</b>, grade how bad it is, and write down why.
+          Miss one real attack and someone pays; cry wolf on everything and nobody trusts you.
+          That judgement, repeated calmly, is the whole job.
+        </p>
+        <p className="bn-brief">
+          On the Attacker (Pentest) path? This bench teaches you what the other side looks
+          like — knowing the defender's queue makes your attacks smarter. If you'd rather
+          switch lanes, you can —{' '}
+          <button type="button" className="bn-linkbtn" onClick={() => goto('/app/learn/choose-path')}>change your path here</button>.
+        </p>
         <h3 className="bn-panel__head">Start a shift</h3>
         <div className="bn-opts">
-          <button type="button" className="bn-opt" onClick={() => start(null)}>Mixed queue</button>
+          <button type="button" className="bn-opt" onClick={() => start(null)}>Mixed queue — starts easy, climbs</button>
           <button type="button" className="bn-opt" onClick={() => start(1)}>Easy</button>
           <button type="button" className="bn-opt" onClick={() => start(2)}>Medium</button>
           <button type="button" className="bn-opt" onClick={() => start(3)}>Hard</button>

@@ -219,3 +219,43 @@
 .bn-chip--medium { color: #ffb454; }
 .bn-chip--hard { color: var(--color-danger); }
 .bn-chip--path { color: var(--qs-accent-hi, var(--qs-accent)); }
+
+/* the TryHackMe serial track */
+.bn-track__count { margin-left: 10px; font-size: 11px; font-weight: 600; color: var(--qs-text-2); }
+.bn-thm { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; width: 100%; }
+.bn-thm__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--qs-elevated);
+}
+.bn-thm__row.is-done { opacity: 0.75; }
+.bn-thm__check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--qs-elevated-border);
+  background: var(--qs-card);
+  color: var(--qs-text-2);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.bn-thm__check:hover { border-color: var(--qs-accent); }
+.bn-thm__check.is-done { background: rgba(47, 210, 125, 0.16); border-color: rgba(47, 210, 125, 0.5); color: var(--color-success); }
+.bn-thm__title { flex: 1; min-width: 0; font-size: 13px; font-weight: 500; color: var(--qd-text); }
+.bn-thm__row.is-done .bn-thm__title { color: var(--qs-text-2); text-decoration: line-through; }
+.bn-thm__meta { flex: none; font-size: 11px; color: var(--qs-text-2); }
+.bn-thm__open { flex: none; font-size: 12px; font-weight: 600; color: var(--qs-accent); text-decoration: none; }
+.bn-thm__open:hover { text-decoration: underline; }
+.bn-zone { margin: 6px 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--qs-text-2); }
+.bn-linkbtn { border: none; background: transparent; color: var(--qs-accent); font-family: var(--font-body); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0; }
+.bn-linkbtn:hover { text-decoration: underline; }
+.bn-investigate { display: grid; gap: 6px; padding-bottom: 4px; border-bottom: 1px dashed var(--qs-elevated-border); margin-bottom: 4px; }
+.bn-investigate__prompt { margin: 0; font-size: 12px; font-weight: 600; color: var(--qs-accent); }
