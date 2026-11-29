@@ -42,6 +42,7 @@ const ROUTES = new Set(Object.keys(NAV_LABELS));
 
 function routeFromLocation() {
   const sub = window.location.pathname.replace(/\/+$/, '').replace(/^\/app\/?/, '');
+  if (sub === 'learn' || sub.startsWith('learn/')) return 'learn'; // the path + its step pages
   return ROUTES.has(sub) ? sub : 'home';
 }
 

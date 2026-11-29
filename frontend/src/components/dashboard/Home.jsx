@@ -34,12 +34,6 @@ function helloFor(hour) {
   return 'Up late';
 }
 
-// "24 Nov" — the short UTC date used across plan captions.
-function fmtDay(iso) {
-  if (!iso || !Number.isFinite(Date.parse(iso))) return '';
-  return new Date(`${String(iso).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-}
-
 const CAT_ICON = {
   learn: 'code',
   interview: 'mics',
@@ -72,67 +66,6 @@ function MissionRow({ mission }) {
     <li className={`qs-row${mission.done ? ' is-done' : ''}`}>
       <div className="qs-row__go qs-row__go--flat" title={mission.detail || mission.title}>{inner}</div>
     </li>
-  );
-}
-
-// The streak flame — filled, lit, hoverable. Hover (or focus) flickers it
-// and shows the honest streak facts in a glass tooltip.
-function StreakBadge({ streak, freezesLeft }) {
-  const lit = streak > 0;
-  return (
-    <div
-      className={`qs-streak${lit ? ' is-lit' : ''}`}
-      tabIndex={0}
-      aria-label={lit
-        ? `${streak}-day streak, kept by finished work. ${freezesLeft} weekly freeze${freezesLeft === 1 ? '' : 's'} left.`
-        : 'No streak yet — finish one task today to light it.'}
-    >
-      <span className="qs-streak__flame" aria-hidden="true">
-        <Icon name="flame" size={18} filled />
-      </span>
-      <span className="qs-streak__num">{streak}</span>
-      <span className="qs-streak__label">{lit ? 'day streak' : 'one task lights it'}</span>
-      <span className="qs-streak__tip" role="tooltip">
-        {lit
-          ? `Kept by finished work · ${freezesLeft} weekly freeze${freezesLeft === 1 ? '' : 's'} left`
-          : 'Finish one verified task today to light it.'}
-      </span>
-    </div>
-  );
-}
-
-// Frost button — the freeze's ice-blue pill, straight CSS (no component lib).
-function FrostButton({ busy, onFreeze }) {
-  return (
-    <button type="button" disabled={busy} onClick={onFreeze} className="qs-frostbtn">
-      <Icon name="snowflake" size={13} /> {busy ? 'Freezing…' : 'Freeze today'}
-    </button>
-  );
-}
-
-// Manual streak freeze — frost blue, one every 7 days, only on days with no
-// verified work yet. Rules live in POST /api/dashboard/freeze, never here.
-function FreezeControl({ frozenToday, canFreeze, countedToday, busy, error, onFreeze }) {
-  if (frozenToday) {
-    return (
-      <span className="qs-freeze qs-freeze--on">
-        <Icon name="snowflake" size={13} /> Frozen today — streak safe
-      </span>
-    );
-  }
-  if (countedToday) return null; // work already counts; a freeze would do nothing
-  if (canFreeze) {
-    return (
-      <>
-        <FrostButton busy={busy} onFreeze={onFreeze} />
-        {error && <span className="qs-freeze__error" role="alert">{error}</span>}
-      </>
-    );
-  }
-  return (
-    <span className="qs-freeze qs-freeze--off">
-      <Icon name="snowflake" size={13} /> One freeze every 7 days
-    </span>
   );
 }
 
@@ -180,12 +113,12 @@ function WeekChart({ activity, todayDate }) {
 
 /* The plan ring — the same circle as always: the percent inside is the
    plan's day-count progress, and below it, only "Day X of Y". */
-function PlanRing({ plan }) {
-  const pct = Math.min(100, Math.round(((plan.dayNumber || 1) / (plan.totalDays || 60)) * 100));
+function PlanRing({ pct: pctIn, caption }) {
+  const pct = Math.min(100, Math.max(0, pctIn || 0));
   const r = 40;
   const c = 2 * Math.PI * r;
   return (
-    <div className="qs-ring" role="img" aria-label={`Day ${plan.dayNumber} of ${plan.totalDays} — ${pct}% through your plan.`}>
+    <div className="qs-ring" role="img" aria-label={`${caption} — ${pct}% through the path.`}>
       <div className="qs-ring__disc">
         <svg viewBox="0 0 100 100" className="qs-ring__svg">
           <defs>
@@ -207,9 +140,7 @@ function PlanRing({ plan }) {
         </svg>
         <div className="qs-ring__core"><b>{pct}%</b></div>
       </div>
-      <p className="qs-ring__caption">
-        Day {plan.dayNumber} of {plan.totalDays}
-      </p>
+      <p className="qs-ring__caption">{caption}</p>
     </div>
   );
 }
@@ -368,8 +299,7 @@ function Heatmap({ activity, todayDate }) {
 export default function Home() {
   const [phase, setPhase] = useState('loading'); // loading | ready | error
   const [data, setData] = useState(null);
-  const [freezeBusy, setFreezeBusy] = useState(false);
-  const [freezeError, setFreezeError] = useState(null);
+  const [pathP, setPathP] = useState(null); // GET /path — step numbers, no days
   const ctrlRef = useRef(null);
   const mainRef = useRef(null);
 
@@ -378,10 +308,14 @@ export default function Home() {
     const ctrl = new AbortController();
     ctrlRef.current = ctrl;
     setPhase('loading');
-    apiFetch('/home', { headers: authHeaders(), signal: ctrl.signal })
-      .then((home) => {
+    Promise.all([
+      apiFetch('/home', { headers: authHeaders(), signal: ctrl.signal }),
+      apiFetch('/path', { headers: authHeaders(), signal: ctrl.signal }).catch(() => null),
+    ])
+      .then(([home, path]) => {
         if (ctrl.signal.aborted) return;
         setData(home);
+        setPathP(path && path.ok ? path : null);
         setPhase('ready');
       })
       .catch((err) => {
@@ -410,24 +344,6 @@ export default function Home() {
     }, mainRef);
     return () => ctx.revert();
   }, [phase]);
-
-  const freezeToday = useCallback(() => {
-    setFreezeBusy(true);
-    setFreezeError(null);
-    apiFetch('/dashboard/freeze', { method: 'POST', headers: authHeaders() })
-      .then(() => {
-        setFreezeBusy(false);
-        load(); // re-fetch the honest state — the engine recomputes the streak
-      })
-      .catch((err) => {
-        setFreezeBusy(false);
-        if (err.message.includes('401') || /Not signed in/i.test(err.message)) {
-          window.location.assign('/join');
-          return;
-        }
-        setFreezeError(err.message || 'Could not freeze — try again.');
-      });
-  }, [load]);
 
   // Completing the puzzle is recorded once per drop; the card already shows
   // the solved state locally, the server keeps it honest for next visit.
@@ -499,17 +415,6 @@ export default function Home() {
           {avatarNum > 0 && (
             <img className="qs-greet__photo" src={`/avatars/${avatarNum.padStart(2, '0')}.webp`} alt="" />
           )}
-          {t && <StreakBadge streak={t.streak} freezesLeft={t.freezesLeft ?? 1} />}
-          {t && (
-            <FreezeControl
-              frozenToday={t.frozenToday}
-              canFreeze={t.canFreeze}
-              countedToday={(t.doneCount || 0) > 0}
-              busy={freezeBusy}
-              error={freezeError}
-              onFreeze={freezeToday}
-            />
-          )}
         </div>
       </header>
 
@@ -533,12 +438,11 @@ export default function Home() {
               </div>
             )}
             {t && (
-              <div className="qs-act qs-act--best" aria-label="Your streak">
+              <div className="qs-act qs-act--best" aria-label="This week's goal">
                 <p className="qs-act__bestnum">
-                  <span className="qs-act__flame" aria-hidden="true"><Icon name="flame" size={22} filled /></span>
-                  {t.bestStreak ?? t.streak}
+                  {t?.plan?.thisWeek?.done ?? 0}<span className="qs-act__count-dim"> / {t?.plan?.thisWeek?.total ?? 0}</span>
                 </p>
-                <p className="qs-act__label">highest streak</p>
+                <p className="qs-act__label">this week's goal</p>
               </div>
             )}
             <div className="qs-act qs-act--next" aria-label="Next steps">
@@ -569,7 +473,7 @@ export default function Home() {
           <section className="qs-card" aria-label="From your plan">
             <header className="qs-card__head">
               <h3 className="qs-card__title">From your plan</h3>
-              <span className="qs-card__meta">{t?.plan ? `Day ${t.plan.dayNumber} of ${t.plan.totalDays} · ends ${fmtDay(t.plan.endsAt)}` : ''}</span>
+              <span className="qs-card__meta">{pathP?.current ? `Step ${pathP.current.n} of ${pathP.progress.total}` : ''}</span>
             </header>
 
             {t && !t.hasPlan ? (
@@ -587,7 +491,7 @@ export default function Home() {
               <>
                 <p className="qs-brief">
                   {t?.plan
-                    ? `Day ${t.plan.dayNumber} of ${t.plan.totalDays} — ${t.plan.theme || 'today’s work'}. ${t.total} task${t.total === 1 ? '' : 's'} on your plate today.`
+                    ? `${t.plan.theme || 'Today’s work'} — ${t.total} task${t.total === 1 ? '' : 's'} on your plate today.`
                     : `${t?.total ?? 0} task${t?.total === 1 ? '' : 's'} on your plate today.`}
                 </p>
                 <ul className="qs-rows">
@@ -616,7 +520,10 @@ export default function Home() {
               <header className="qs-card__head">
                 <h3 className="qs-card__title">Your plan</h3>
               </header>
-              <PlanRing plan={t.plan} />
+              <PlanRing
+                pct={pathP?.progress.pct ?? 0}
+                caption={pathP?.current ? `Step ${pathP.current.n} of ${pathP.progress.total}` : 'The Path'}
+              />
             </section>
           )}
 

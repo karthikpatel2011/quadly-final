@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { resolveSession, updateAccount } from './auth.js';
 import {
   TRACKS, pathView, stepById, stepPayload, testBankFor,
-  passNeeded, testOutIds, markDone,
+  passNeeded, testOutIds, markDone, TESTOUT_AREAS,
 } from '../lib/thepath.js';
 import { DIAG_BANK } from './onboarding.js';
 
@@ -231,6 +231,50 @@ router.post('/connect-thm', (req, res) => {
     return account.pathState;
   });
   res.json({ ok: true, thm: username, ...pathView(session.account) });
+});
+
+// GET /testout/:id — the area bank for a step you might already know.
+// Unlike tests, test-out works on any not-done step: knowing it early is
+// exactly what skips it.
+router.get('/testout/:id', (req, res) => {
+  const session = requireUser(req, res);
+  if (!session) return;
+  const step = stepById(req.params.id);
+  const area = step && TESTOUT_AREAS[step.id];
+  if (!area) return res.status(404).json({ error: 'This step has no test-out.' });
+  const questions = ((DIAG_BANK.cyber || {})[area] || []).map((q) => ({ q: q.q, options: q.options, area }));
+  res.json({ ok: true, step: step.id, title: step.title, need: passNeeded(questions.length), questions });
+});
+
+// POST /testout/:id — grade it. Pass marks just this step done; fail shows
+// the same short review as a test.
+router.post('/testout/:id', (req, res) => {
+  const session = requireUser(req, res);
+  if (!session) return;
+  const step = stepById(req.params.id);
+  const area = step && TESTOUT_AREAS[step.id];
+  if (!area) return res.status(404).json({ error: 'This step has no test-out.' });
+  const view = pathView(session.account);
+  const viewStep = view.steps.find((s) => s.id === step.id);
+  if (!viewStep || viewStep.done) return res.status(409).json({ error: 'That step is already done.' });
+  const bank = ((DIAG_BANK.cyber || {})[area] || []);
+  const picks = Array.isArray(req.body?.picks) ? req.body.picks.map((p) => Number(p)) : [];
+  if (picks.length !== bank.length) return res.status(400).json({ error: `Answer all ${bank.length} questions.` });
+  const need = passNeeded(bank.length);
+  const review = bank.map((q, i) => ({
+    q: q.q, picked: q.options[picks[i]] ?? null, correct: picks[i] === q.answer, correctOption: q.options[q.answer], area,
+  }));
+  const score = review.filter((r) => r.correct).length;
+  if (score < need) {
+    return res.json({ ok: true, passed: false, score, of: bank.length, need, review });
+  }
+  updateAccount(session.email, (account) => {
+    markDone(account, step.id);
+    account.pathState.tests = account.pathState.tests || {};
+    account.pathState.tests[step.id] = { score, of: bank.length, passed: true, testedOut: true };
+    return account.pathState;
+  });
+  res.json({ ok: true, passed: true, score, of: bank.length, ...pathView(session.account) });
 });
 
 // GET /recap — the coming-back line: where you left off, in one sentence.

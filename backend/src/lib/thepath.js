@@ -117,6 +117,25 @@ export const PATH = [
 
 const BY_ID = new Map(PATH.map((s) => [s.id, s]));
 
+// Time estimates per kind — the honest "what's inside and how long" line.
+const KIND_MINUTES = { setup: 3, lesson: 10, lab: 20, drill: 10, test: 5, project: 45, shift: 30, choice: 2, milestone: 30 };
+
+// Steps that can be tested out of individually, and the diagnostic area
+// whose bank grades them.
+export const TESTOUT_AREAS = {
+  'how-internet': 'networking',
+  'ip-ports': 'networking',
+  'dns-dhcp': 'networking',
+  'tcp-udp': 'networking',
+  'linux-basics': 'linux',
+  'linux-permissions': 'linux',
+  'command-trainer': 'scripting',
+};
+
+export function stepMinutes(step) {
+  return step.minutes || KIND_MINUTES[step.kind] || 10;
+}
+
 export const BANKS = {
   'skill-check': null, // built from the onboarding diagnostic bank — see testBankFor
   'networking-test': null,
@@ -189,7 +208,9 @@ export function pathView(account) {
       title: s.title,
       detail: s.detail || null,
       recommends: s.recommends || null,
+      minutes: stepMinutes(s),
       testable: s.kind === 'test',
+      testOutable: Boolean(TESTOUT_AREAS[s.id]),
       done: isDone,
       testOut: testOut.has(s.id),
       current: current === s.id,
@@ -211,7 +232,7 @@ export function pathView(account) {
     laneName,
     stages: STAGES,
     steps,
-    current: current ? stepById(current) : null,
+    current: current ? steps.find((x) => x.id === current) : null,
     progress: { done: doneCount, total, pct: total ? Math.round((doneCount / total) * 100) : 0 },
     thm: st.thm || null,
     recap,
@@ -220,12 +241,20 @@ export function pathView(account) {
   };
 }
 
-// Everything a step's page needs to interact: the question bank (answers
-// stripped — grading is server-side) or the interaction kind.
+// Everything a step's page needs to interact: the kind, the time estimate,
+// and (when it applies) the diagnostic area that grades its test-out.
 export function stepPayload(account, stepId) {
   const step = stepById(stepId);
   if (!step) return null;
-  return { id: step.id, kind: step.kind, title: step.title, detail: step.detail || null, recommends: step.recommends || null };
+  return {
+    id: step.id,
+    kind: step.kind,
+    title: step.title,
+    detail: step.detail || null,
+    recommends: step.recommends || null,
+    minutes: stepMinutes(step),
+    testOutArea: TESTOUT_AREAS[step.id] || null,
+  };
 }
 
 // Server-side bank for a test step. The skill check draws one question from
