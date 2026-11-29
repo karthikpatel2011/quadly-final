@@ -220,9 +220,12 @@ router.post('/connect-thm', (req, res) => {
   if (!isCurrent(session.account, 'connect-thm')) {
     return res.status(409).json({ error: 'Finish the earlier steps first.' });
   }
-  const username = String(req.body?.username || '').trim();
+  // Accept a pasted profile link — tryhackme.com/p/<name> — or a bare name.
+  const raw = String(req.body?.username || '').trim();
+  const fromUrl = /tryhackme\.com\/(?:p\/|profile\/)?@?([a-zA-Z0-9_-]{3,20})/i.exec(raw);
+  const username = fromUrl ? fromUrl[1] : raw;
   if (!/^[a-zA-Z0-9_-]{3,20}$/.test(username)) {
-    return res.status(400).json({ error: 'Enter your TryHackMe username (3–20 letters, numbers, - or _).' });
+    return res.status(400).json({ error: 'Paste your TryHackMe profile link (tryhackme.com/p/name) or type your username — 3–20 letters, numbers, - or _.' });
   }
   updateAccount(session.email, (account) => {
     account.pathState = account.pathState || { done: [], tests: {} };

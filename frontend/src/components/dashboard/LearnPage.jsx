@@ -157,14 +157,26 @@ function ThmBody({ onApplied, onError }) {
   const [busy, setBusy] = useState(false);
   return (
     <div className="lp-connect">
-      <label className="lp-connect__label" htmlFor="lp-thm">Your TryHackMe username</label>
+      <p className="lp-connect__signup">
+        New to TryHackMe?{' '}
+        <a href="https://tryhackme.com/signup" target="_blank" rel="noreferrer">
+          Create a free account <Icon name="external" size={12} />
+        </a>{' '}
+        — it takes two minutes and the free rooms are enough for this path.
+      </p>
+      <ol className="lp-howto">
+        <li>Create your free account on <b>tryhackme.com</b>.</li>
+        <li>Tap your avatar (top right) and open your <b>public profile</b>.</li>
+        <li>Copy the link from the address bar — it looks like <code>tryhackme.com/p/yourname</code> — and paste it below.</li>
+      </ol>
+      <label className="lp-connect__label" htmlFor="lp-thm">Paste your profile link, or type your username</label>
       <div className="lp-connect__row">
         <input
           id="lp-thm"
           className="lp-connect__input"
           value={thm}
-          maxLength={20}
-          placeholder="tryhackme.com/p/… your username"
+          maxLength={120}
+          placeholder="tryhackme.com/p/yourname — paste it right here"
           onChange={(e) => setThm(e.target.value)}
         />
         <button
@@ -295,8 +307,8 @@ function StepPage({ stepId, onBack, onOpenStep }) {
         <p className="lp-sec__body">{step.detail || 'The lesson text lands with the content pass — what you’ll read, watch, and try here is being written for this exact step.'}</p>
       </section>
 
-      {/* DO — the lab / drill slot */}
-      {step.kind !== 'test' && (
+      {/* DO — the lab / drill slot (setup and choice steps have no lab) */}
+      {step.kind !== 'test' && step.kind !== 'setup' && step.kind !== 'choice' && (
         <section className="lp-sec" aria-label="Do">
           <h2 className="lp-sec__head"><span className="lp-sec__tag">Do</span> Hands-on</h2>
           {step.id === 'spot-phish' ? (
