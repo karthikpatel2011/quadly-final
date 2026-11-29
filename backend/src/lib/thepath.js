@@ -275,4 +275,15 @@ export function markDone(account, stepId) {
   st.done = Array.isArray(st.done) ? st.done : [];
   if (!st.done.includes(stepId)) st.done.push(stepId);
   st.updatedAt = new Date().toISOString();
+
+  // The same verified-work map the Home week chart, heatmap, and streak read
+  // — a finished path step is finished work, so the bars go up. The
+  // 'path:' namespace can never collide with a plan task id.
+  const today = new Date().toISOString().slice(0, 10);
+  account.dashboard = account.dashboard || { done: {}, chat: [] };
+  const dash = account.dashboard;
+  dash.done = dash.done || {};
+  dash.done[today] = Array.isArray(dash.done[today]) ? dash.done[today] : [];
+  const activityId = `path:${stepId}`;
+  if (!dash.done[today].includes(activityId)) dash.done[today].push(activityId);
 }

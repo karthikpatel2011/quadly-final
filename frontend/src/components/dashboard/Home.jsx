@@ -34,38 +34,64 @@ function helloFor(hour) {
   return 'Up late';
 }
 
-const CAT_ICON = {
-  learn: 'code',
-  interview: 'mics',
-  network: 'squad',
-  ship: 'launch',
-  apply: 'target',
-  drill: 'zap',
-  build: 'code',
-  read: 'syllabus',
-};
-
-/* A plan task as a short row: 40px circular icon, the title, and the right
-   anchor — a minutes capsule, or the green check once it's verified. Rows are
-   flat until the section that completes them is built — never a dead link. */
-function MissionRow({ mission }) {
-  const inner = (
-    <>
-      <span className={`qs-row__ic qs-row__ic--${mission.category}`}><Icon name={CAT_ICON[mission.category] || 'code'} size={18} /></span>
-      <span className="qs-row__body">
-        <span className="qs-row__title">{mission.title}</span>
-      </span>
-      {mission.done ? (
-        <span className="qs-row__check"><Icon name="check" size={14} /></span>
-      ) : (
-        <span className="qs-row__badge">{mission.minutes ? `${mission.minutes}m` : mission.categoryLabel}</span>
-      )}
-    </>
-  );
+// The streak flame — filled, lit, hoverable. Hover (or focus) flickers it
+// and shows the honest streak facts in a glass tooltip.
+function StreakBadge({ streak, freezesLeft }) {
+  const lit = streak > 0;
   return (
-    <li className={`qs-row${mission.done ? ' is-done' : ''}`}>
-      <div className="qs-row__go qs-row__go--flat" title={mission.detail || mission.title}>{inner}</div>
-    </li>
+    <div
+      className={`qs-streak${lit ? ' is-lit' : ''}`}
+      tabIndex={0}
+      aria-label={lit
+        ? `${streak}-day streak, kept by finished work. ${freezesLeft} weekly freeze${freezesLeft === 1 ? '' : 's'} left.`
+        : 'No streak yet — finish one task today to light it.'}
+    >
+      <span className="qs-streak__flame" aria-hidden="true">
+        <Icon name="flame" size={18} filled />
+      </span>
+      <span className="qs-streak__num">{streak}</span>
+      <span className="qs-streak__label">{lit ? 'day streak' : 'one task lights it'}</span>
+      <span className="qs-streak__tip" role="tooltip">
+        {lit
+          ? `Kept by finished work · ${freezesLeft} weekly freeze${freezesLeft === 1 ? '' : 's'} left`
+          : 'Finish one verified task today to light it.'}
+      </span>
+    </div>
+  );
+}
+
+// Frost button — the freeze's ice-blue pill, straight CSS (no component lib).
+function FrostButton({ busy, onFreeze }) {
+  return (
+    <button type="button" disabled={busy} onClick={onFreeze} className="qs-frostbtn">
+      <Icon name="snowflake" size={13} /> {busy ? 'Freezing…' : 'Freeze today'}
+    </button>
+  );
+}
+
+// Manual streak freeze — frost blue, one every 7 days, only on days with no
+// verified work yet. Rules live in POST /api/dashboard/freeze, never here.
+function FreezeControl({ frozenToday, canFreeze, countedToday, busy, error, onFreeze }) {
+  if (frozenToday) {
+    return (
+      <span className="qs-freeze qs-freeze--on">
+        <Icon name="snowflake" size={13} /> Frozen today — streak safe
+      </span>
+    );
+  }
+  if (countedToday) return null; // work already counts; a freeze would do nothing
+  if (canFreeze) {
+    return (
+      <>
+        <FrostButton busy={busy} onFreeze={onFreeze} />
+        {error && <span className="qs-freeze__error" role="alert">{error}</span>}
+      </>
+    );
+  }
+  return (
+    <span className="qs-freeze qs-freeze--off">
+      <Icon name="snowflake" size={13} /> One freeze every 7 days
+    </span>
   );
 }
 
@@ -300,6 +326,8 @@ export default function Home() {
   const [phase, setPhase] = useState('loading'); // loading | ready | error
   const [data, setData] = useState(null);
   const [pathP, setPathP] = useState(null); // GET /path — step numbers, no days
+  const [freezeBusy, setFreezeBusy] = useState(false);
+  const [freezeError, setFreezeError] = useState(null);
   const ctrlRef = useRef(null);
   const mainRef = useRef(null);
 
@@ -344,6 +372,24 @@ export default function Home() {
     }, mainRef);
     return () => ctx.revert();
   }, [phase]);
+
+  const freezeToday = useCallback(() => {
+    setFreezeBusy(true);
+    setFreezeError(null);
+    apiFetch('/dashboard/freeze', { method: 'POST', headers: authHeaders() })
+      .then(() => {
+        setFreezeBusy(false);
+        load(); // re-fetch the honest state — the engine recomputes the streak
+      })
+      .catch((err) => {
+        setFreezeBusy(false);
+        if (err.message.includes('401') || /Not signed in/i.test(err.message)) {
+          window.location.assign('/join');
+          return;
+        }
+        setFreezeError(err.message || 'Could not freeze — try again.');
+      });
+  }, [load]);
 
   // Completing the puzzle is recorded once per drop; the card already shows
   // the solved state locally, the server keeps it honest for next visit.
@@ -415,6 +461,17 @@ export default function Home() {
           {avatarNum > 0 && (
             <img className="qs-greet__photo" src={`/avatars/${avatarNum.padStart(2, '0')}.webp`} alt="" />
           )}
+          {t && <StreakBadge streak={t.streak} freezesLeft={t.freezesLeft ?? 1} />}
+          {t && (
+            <FreezeControl
+              frozenToday={t.frozenToday}
+              canFreeze={t.canFreeze}
+              countedToday={(t.doneCount || 0) > 0}
+              busy={freezeBusy}
+              error={freezeError}
+              onFreeze={freezeToday}
+            />
+          )}
         </div>
       </header>
 
@@ -438,11 +495,12 @@ export default function Home() {
               </div>
             )}
             {t && (
-              <div className="qs-act qs-act--best" aria-label="This week's goal">
+              <div className="qs-act qs-act--best" aria-label="Your highest streak">
                 <p className="qs-act__bestnum">
-                  {t?.plan?.thisWeek?.done ?? 0}<span className="qs-act__count-dim"> / {t?.plan?.thisWeek?.total ?? 0}</span>
+                  <span className="qs-act__flame" aria-hidden="true"><Icon name="flame" size={22} filled /></span>
+                  {t?.bestStreak ?? t?.streak ?? 0}
                 </p>
-                <p className="qs-act__label">this week's goal</p>
+                <p className="qs-act__label">highest streak</p>
               </div>
             )}
             <div className="qs-act qs-act--next" aria-label="Next steps">
@@ -470,43 +528,53 @@ export default function Home() {
             </section>
           )}
 
-          <section className="qs-card" aria-label="From your plan">
+          <section className="qs-card" aria-label="From the path">
             <header className="qs-card__head">
-              <h3 className="qs-card__title">From your plan</h3>
+              <h3 className="qs-card__title">From the path</h3>
               <span className="qs-card__meta">{pathP?.current ? `Step ${pathP.current.n} of ${pathP.progress.total}` : ''}</span>
             </header>
 
-            {t && !t.hasPlan ? (
-              <div className="qd-empty">
-                <p className="qd-empty__title">Your plan is warming up.</p>
-                <p className="qd-muted">
-                  The day’s tasks are generated from your onboarding — reload in a
-                  moment and they’ll be on your plate.
-                </p>
-                <button type="button" className="qs-cta" onClick={load}>
-                  Reload
-                </button>
-              </div>
-            ) : (
+            {pathP && !pathP.finished && pathP.current ? (
               <>
-                <p className="qs-brief">
-                  {t?.plan
-                    ? `${t.plan.theme || 'Today’s work'} — ${t.total} task${t.total === 1 ? '' : 's'} on your plate today.`
-                    : `${t?.total ?? 0} task${t?.total === 1 ? '' : 's'} on your plate today.`}
-                </p>
                 <ul className="qs-rows">
-                  {missions.map((m) => (
-                    <MissionRow key={m.id} mission={m} />
+                  <li className="qs-row">
+                    <button
+                      type="button"
+                      className="qs-row__go"
+                      onClick={() => gotoRoute(`/app/learn/${pathP.current.id}`)}
+                      title={pathP.current.title}
+                    >
+                      <span className="qs-row__ic qs-row__ic--learn"><Icon name="zap" size={18} /></span>
+                      <span className="qs-row__body">
+                        <span className="qs-row__title">{pathP.current.title}</span>
+                        <span className="qs-row__meta">Next up · {pathP.current.minutes} min · Learn</span>
+                      </span>
+                      <span className="qs-row__badge">Start</span>
+                    </button>
+                  </li>
+                  {pathP.steps.filter((x) => x.done).slice(-3).reverse().map((s) => (
+                    <li key={s.id} className="qs-row is-done">
+                      <div className="qs-row__go qs-row__go--flat">
+                        <span className="qs-row__ic qs-row__ic--ok"><Icon name="check" size={16} /></span>
+                        <span className="qs-row__body">
+                          <span className="qs-row__title">{s.title}</span>
+                          <span className="qs-row__meta">{s.testOut ? 'Tested out' : 'Completed'}</span>
+                        </span>
+                        <span className="qs-row__check"><Icon name="check" size={14} /></span>
+                      </div>
+                    </li>
                   ))}
                 </ul>
-                {t && t.total > 0 && (
-                  <p className={`qs-state${allDone ? ' is-done' : ''}`}>
-                    {allDone
-                      ? 'All done for today — the streak is kept by finished work.'
-                      : `${t.minutesLeft} minutes of honest work left today.`}
-                  </p>
-                )}
+                <p className="qs-state">
+                  {pathP.progress.done} of {pathP.progress.total} steps done — finish one, the next opens.
+                </p>
               </>
+            ) : (
+              <div className="qd-empty">
+                <p className="qd-empty__title">{pathP?.finished ? 'The whole path is behind you.' : 'The path is ready when you are.'}</p>
+                <p className="qd-muted">42 steps, six stages, setup to placed — no days, no deadlines.</p>
+                <button type="button" className="qs-cta" onClick={() => gotoRoute('/app/learn')}>Open the path</button>
+              </div>
             )}
           </section>
 
