@@ -34,3 +34,7 @@ const REGISTRY = {
 };
 
 export default REGISTRY;
+
+export function hasLesson(id) {
+  return Boolean(REGISTRY[id]);
+}
