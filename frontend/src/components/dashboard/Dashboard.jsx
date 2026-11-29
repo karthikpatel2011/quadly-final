@@ -5,6 +5,7 @@ import { Icon } from './icons.jsx';
 import './dashboard.css';
 import Logo from '../Logo.jsx';
 import PlaceholderPage from './PlaceholderPage.jsx';
+import Home from './Home.jsx';
 
 /* Signed-in dashboard shell: a fixed 200px left rail with the seven real
    sections (Home, Learn, Practice, Projects, Community, Jobs, Profile).
@@ -351,7 +352,9 @@ export default function Dashboard() {
       )}
 
       <div className="qd-main">
-        <main className="qd-home"><PlaceholderPage label={NAV_LABELS[route]} /></main>
+        <main className="qd-home">
+          {route === 'home' ? <Home /> : <PlaceholderPage label={NAV_LABELS[route]} />}
+        </main>
       </div>
       <button
         type="button"
