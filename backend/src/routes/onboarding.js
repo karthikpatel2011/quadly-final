@@ -443,7 +443,7 @@ const pathsSchema = z.object({
 // and their level. The deterministic bank below carries it when the model
 // is unavailable — same areas, same shape.
 
-const DIAG_BANK = {
+export const DIAG_BANK = {
   cyber: {
     networking: [
       { q: 'What does DNS do?', options: ['Turns names into IP addresses', 'Encrypts traffic', 'Blocks malware'], answer: 0 },

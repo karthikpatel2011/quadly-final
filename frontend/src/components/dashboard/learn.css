@@ -1,0 +1,347 @@
+/* The Path — Learn. Same bento family as Home: pitch-black canvas, charcoal
+   cards, one accent gradient on live state only. No days anywhere. */
+
+@import './home.css';
+
+.lp { max-width: 1480px; padding: 0 24px 40px; }
+.lp-card { border-radius: 16px; background: var(--qs-card); }
+
+/* ---------- header: title + the one progress meter ---------- */
+
+.lp-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 0 18px;
+}
+
+.lp-head__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lp-head__sub { margin: 0; font-size: 12.5px; color: var(--qs-text-2); }
+.lp-head__sub b { color: var(--qd-text); }
+
+.lp-head__meter { display: flex; align-items: center; gap: 12px; }
+
+.lp-head__num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-head__num i { font-style: normal; font-size: 15px; font-weight: 500; color: var(--qs-text-2); }
+
+.lp-head__bar { width: 160px; height: 6px; border-radius: 999px; background: var(--qs-elevated); overflow: hidden; }
+
+.lp-head__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2825C2, #7C79F2);
+  transition: width 400ms ease;
+}
+
+.lp-head__pct { font-size: 12px; color: var(--qs-text-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- the coming-back recap ---------- */
+
+.lp-recap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 11px 16px;
+  border: 1px solid var(--qs-elevated-border);
+  border-radius: 12px;
+  background: var(--qs-elevated);
+  color: var(--qs-text-2);
+  font-size: 13px;
+}
+
+.lp-recap p { margin: 0; }
+.lp-recap b { color: var(--qd-text); }
+.lp-recap svg { flex: none; color: var(--qs-accent); }
+
+/* ---------- stages + steps ---------- */
+
+.lp-stage { margin: 0 0 22px; }
+
+.lp-stage__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 0 4px 10px;
+}
+
+.lp-stage__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.lp-stage__lane { color: var(--qs-accent); font-weight: 600; }
+.lp-stage__blurb { font-size: 12px; color: var(--qs-text-2); }
+
+.lp-steps {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  border-radius: 16px;
+  background: var(--qs-card);
+}
+
+.lp-step__row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--qd-text);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.lp-step__row:hover { background: var(--qs-elevated); }
+.lp-step.is-locked .lp-step__row { color: var(--qs-text-2); opacity: 0.55; cursor: default; }
+.lp-step.is-locked .lp-step__row:hover { background: transparent; }
+
+.lp-step__no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--qs-elevated);
+  color: var(--qs-text-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-step.is-done .lp-step__no { background: rgba(34, 197, 94, 0.16); color: var(--color-success); }
+
+.lp-step.is-current .lp-step__no {
+  background: linear-gradient(135deg, #2825C2, #7C79F2);
+  color: #fff;
+}
+
+.lp-step.is-current .lp-step__row { background: var(--qs-elevated); }
+
+.lp-step__title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.lp-step.is-done .lp-step__title { color: var(--qs-text-2); }
+.lp-step.is-current .lp-step__title { font-weight: 600; }
+.lp-step__title svg { flex: none; color: var(--qs-text-2); }
+
+.lp-step__chip {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--qs-text-2);
+  border: 1px solid var(--qs-elevated-border);
+}
+
+.lp-step__chip.is-out { color: var(--qs-accent); border-color: rgba(124, 121, 242, 0.4); }
+
+.lp-step__kind { flex: none; font-size: 11px; font-weight: 600; color: var(--qs-text-2); }
+.lp-step__kind.is-now {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--qs-stark, #fff);
+  color: #0a0a0f;
+}
+
+/* ---------- the open step body ---------- */
+
+.lp-step__body {
+  margin: 2px 8px 10px 46px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--qs-elevated);
+  border: 1px solid var(--qs-elevated-border);
+}
+
+.lp-step__detail { margin: 0 0 12px; font-size: 13px; line-height: 1.55; color: var(--qs-text-2); }
+.lp-step__fact { margin: 0; font-size: 12.5px; color: var(--color-success); font-weight: 600; }
+
+/* the lane choice — three track cards */
+.lp-choice { display: grid; gap: 8px; }
+
+.lp-track {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+  border: 1px solid var(--qs-elevated-border);
+  border-radius: 11px;
+  background: var(--qs-card);
+  color: var(--qd-text);
+  font-family: var(--font-body);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.lp-track:hover { border-color: var(--qs-accent); }
+.lp-track.is-on { border-color: var(--qs-accent); background: rgba(124, 121, 242, 0.1); }
+.lp-track__name { font-size: 13.5px; font-weight: 600; }
+.lp-track__line { font-size: 12px; color: var(--qs-text-2); }
+.lp-choice .qs-cta { margin-top: 6px; }
+
+/* the TryHackMe connect */
+.lp-connect { display: grid; gap: 8px; }
+.lp-connect__label { font-size: 12px; font-weight: 600; color: var(--qs-text-2); }
+.lp-connect__row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.lp-connect__input {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--qs-elevated-border);
+  background: var(--qs-card);
+  color: var(--qd-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.lp-connect__input:focus-visible { outline: 2px solid var(--qs-accent-hi, var(--qs-accent)); outline-offset: 1px; }
+.lp-connect__note { margin: 0; font-size: 11.5px; color: var(--qs-text-2); }
+
+/* the phishing quick win — two mail cards, the tell, the verdict */
+.lp-phish { display: grid; gap: 10px; }
+.lp-phish__mails { display: grid; gap: 8px; }
+
+.lp-phish__mail {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  border: 1px solid var(--qs-elevated-border);
+  border-radius: 11px;
+  background: var(--qs-card);
+  color: var(--qd-text);
+  font-family: var(--font-body);
+  padding: 11px 13px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.lp-phish__mail:hover { border-color: var(--qs-text-2); }
+.lp-phish__mail.is-pick { border-color: var(--qs-accent); background: rgba(124, 121, 242, 0.1); }
+.lp-phish__from { font-size: 11px; color: var(--qs-text-2); }
+.lp-phish__subj { font-size: 13px; font-weight: 600; }
+.lp-phish__body { font-size: 12px; color: var(--qs-text-2); }
+
+.lp-phish__verdict { margin: 0; font-size: 12.5px; font-weight: 600; }
+.lp-phish__verdict.is-right { color: var(--color-success); }
+.lp-phish__verdict.is-wrong { color: var(--color-danger); }
+
+/* tests — questions, options, the review, the retry */
+.lp-teststart { display: grid; gap: 10px; justify-items: start; }
+.lp-teststart__note { margin: 0; font-size: 12.5px; color: var(--qs-text-2); }
+
+.lp-quiz { display: grid; gap: 16px; }
+.lp-quiz__q { display: grid; gap: 7px; }
+.lp-quiz__qt { margin: 0; font-size: 13.5px; font-weight: 600; }
+.lp-quiz__opts { display: grid; gap: 5px; }
+
+.lp-quiz__opt {
+  text-align: left;
+  border: 1px solid var(--qs-elevated-border);
+  border-radius: 9px;
+  background: var(--qs-card);
+  color: var(--qd-text);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.lp-quiz__opt:hover { border-color: var(--qs-text-2); }
+.lp-quiz__opt.is-on { border-color: var(--qs-accent); background: rgba(124, 121, 242, 0.12); }
+.lp-quiz__opt.is-right { border-color: rgba(34, 197, 94, 0.6); background: rgba(34, 197, 94, 0.12); }
+.lp-quiz__opt.is-wrong { border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.1); }
+
+.lp-quiz__review { margin: 0; font-size: 12px; color: var(--qs-text-2); }
+.lp-quiz__review b { color: var(--color-success); }
+
+.lp-quiz__fail { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--color-danger); }
+
+/* lessons / labs / projects — recommends + the mark */
+.lp-do { display: grid; gap: 10px; justify-items: start; }
+.lp-do__note { margin: 0; font-size: 11.5px; color: var(--qs-text-2); }
+
+.lp-recommends { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lp-recommends__label { font-size: 12px; color: var(--qs-text-2); }
+
+.lp-recommends__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--qs-elevated-border);
+  border-radius: 999px;
+  background: var(--qs-card);
+  color: var(--qd-text);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.lp-recommends__chip:hover { border-color: var(--qs-accent); }
+.lp-recommends__chip svg { color: var(--qs-text-2); }
+
+/* ---------- the end state + errors ---------- */
+
+.lp-done { padding: 26px 4px; }
+.lp-done__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.lp-done__sub { margin: 0; font-size: 13px; color: var(--qs-text-2); }
+
+.lp-error {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+@media (max-width: 760px) {
+  .lp { padding: 0 14px 32px; }
+  .lp-step__body { margin-left: 12px; }
+}
