@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
 import { apiFetch } from '../../lib/api.js';
 import { Icon } from './icons.jsx';
 import './dashboard.css';
@@ -76,6 +77,8 @@ export default function Dashboard() {
   const [menuOpen, setMenuOpen] = useState(false); // mobile rail
   const [route, setRoute] = useState(routeFromLocation);
   const [practiceOpen, setPracticeOpen] = useState(() => routeFromLocation().startsWith('practice'));
+  const navRef = useRef(null);
+  const firstRailPaint = useRef(true);
 
   /* The dashboard request doubles as the auth gate: a 401 means the session
      is gone and the join flow takes over. */
@@ -129,6 +132,37 @@ export default function Dashboard() {
     return () => window.removeEventListener('popstate', sync);
   }, []);
 
+  // The Practice bar unfolds: the bar eases to its height while the four
+  // sub-items drift in with a tiny stagger; folding runs the reverse. The
+  // first paint skips it (deep links open already settled) and reduced
+  // motion gets the instant CSS swap instead.
+  useEffect(() => {
+    if (firstRailPaint.current) {
+      firstRailPaint.current = false;
+      return;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bar = navRef.current?.querySelector('.qd-rail__sub');
+    if (!bar) return;
+    if (practiceOpen) {
+      // fromTo with the measured content height: the CSS baseline already
+      // released the height when data-open flipped, so the start must be
+      // pinned here, not read from the bar.
+      gsap.fromTo(bar, { height: 0, opacity: 0 }, {
+        height: () => bar.scrollHeight, opacity: 1, duration: 0.3, ease: 'power2.out', overwrite: true,
+        onComplete: () => gsap.set(bar, { clearProps: 'height,opacity' }), // hand the open height back to CSS
+      });
+      gsap.fromTo(bar.children, { opacity: 0, x: -8 }, {
+        opacity: 1, x: 0, duration: 0.26, stagger: 0.045, ease: 'power2.out', delay: 0.05, clearProps: 'opacity,transform', overwrite: true,
+      });
+    } else {
+      gsap.to(bar, {
+        height: 0, opacity: 0, duration: 0.24, ease: 'power2.in', overwrite: true,
+        onComplete: () => gsap.set(bar, { clearProps: 'height,opacity' }),
+      });
+    }
+  }, [practiceOpen]);
+
   useEffect(() => {
     if (!menuOpen) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
@@ -147,9 +181,19 @@ export default function Dashboard() {
   };
 
   // Top-level clicks: Practice drills open (click it again to fold), every
-  // other section folds it back. Sub-items keep it open.
+  // other section folds it back. Sub-items keep it open. Before a fold, the
+  // bar's current height is frozen inline — the data-open CSS would snap it
+  // shut the moment the attribute flips, leaving nothing to animate.
+  const foldFreeze = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !practiceOpen) return;
+    const bar = navRef.current?.querySelector('.qd-rail__sub');
+    if (bar) gsap.set(bar, { height: bar.offsetHeight, opacity: 1 });
+  };
+
   const go = (id) => {
-    setPracticeOpen(id === 'practice' || id.startsWith('practice/'));
+    const willOpen = id === 'practice' || id.startsWith('practice/');
+    if (!willOpen) foldFreeze();
+    setPracticeOpen(willOpen);
     navigate(id);
   };
 
@@ -228,7 +272,7 @@ export default function Dashboard() {
     <div className="qd-app" data-qd-theme={theme}>
       <aside className={`qd-rail${menuOpen ? ' is-open' : ''}`}>
         <a className="qd-rail__logo" href="/" aria-label="Quadly home site"><Logo /></a>
-        <nav className="qd-rail__nav" aria-label="Primary">
+        <nav className="qd-rail__nav" aria-label="Primary" ref={navRef}>
           {NAV_ITEMS.map((n) => {
             const kids = n.children || [];
             return (
@@ -240,7 +284,7 @@ export default function Dashboard() {
                   aria-expanded={kids.length > 0 ? practiceOpen : undefined}
                   onClick={() => {
                     if (kids.length === 0) return go(n.id);
-                    if (route === n.id) setPracticeOpen((o) => !o); // second tap folds it
+                    if (route === n.id) { foldFreeze(); setPracticeOpen((o) => !o); } // second tap folds it
                     else go(n.id); // first tap goes inside Practice
                   }}
                 >
@@ -250,8 +294,8 @@ export default function Dashboard() {
                     <span className="qd-rail__chev" aria-hidden="true"><Icon name="chevron" size={14} /></span>
                   )}
                 </button>
-                {kids.length > 0 && practiceOpen && (
-                  <div className="qd-rail__sub">
+                {kids.length > 0 && (
+                  <div className="qd-rail__sub" data-open={practiceOpen} inert={!practiceOpen}>
                     {kids.map((c) => (
                       <button
                         key={c.id}

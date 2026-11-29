@@ -94,7 +94,7 @@
   padding: 10px 16px;
   border-radius: 999px;
   cursor: pointer;
-  transition: color 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
 .qd-rail__item:hover { color: var(--qd-text); }
@@ -106,13 +106,17 @@
 }
 
 /* Practice drill-down: the four sub-items sit one step inside the rail,
-   same pill shape, one step smaller. */
+   same pill shape, one step smaller. The bar itself collapses to zero
+   height when folded (GSAP animates between the two states). */
 .qd-rail__sub {
   display: flex;
   flex-direction: column;
   gap: 2px;
   margin-top: 2px;
+  overflow: hidden;
 }
+
+.qd-rail__sub[data-open='false'] { height: 0; opacity: 0; }
 
 .qd-rail__item--sub {
   padding: 8px 14px 8px 40px;
