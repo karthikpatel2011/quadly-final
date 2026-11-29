@@ -105,6 +105,33 @@
   font-weight: 600;
 }
 
+/* Practice drill-down: the four sub-items sit one step inside the rail,
+   same pill shape, one step smaller. */
+.qd-rail__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.qd-rail__item--sub {
+  padding: 8px 14px 8px 40px;
+  font-size: 13px;
+  line-height: 1.25;
+  align-items: flex-start;
+}
+
+.qd-rail__item--sub .qd-ic { flex: none; margin-top: 1px; }
+
+.qd-rail__chev {
+  margin-left: auto;
+  display: inline-flex;
+  flex: none;
+  transition: transform 150ms ease;
+}
+
+.qd-rail__item[aria-expanded='true'] .qd-rail__chev { transform: rotate(90deg); }
+
 /* The rail footer — theme + account + sign-out (the old top bar's job). */
 .qd-rail__foot {
   margin-top: auto;

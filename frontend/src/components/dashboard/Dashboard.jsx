@@ -5,30 +5,41 @@ import './dashboard.css';
 import Logo from '../Logo.jsx';
 import PlaceholderPage from './PlaceholderPage.jsx';
 
-/* Signed-in dashboard shell, blank-slate edition: a fixed 200px left rail
-   with seven placeholder slots (the pivot enables them one at a time), the
-   theme + sign-out chrome in the rail's foot, and nothing else. Unknown
-   routes fall back to Placeholder 1. The 401 gate stays. */
+/* Signed-in dashboard shell: a fixed 200px left rail with the seven real
+   sections (Home, Learn, Practice, Projects, Community, Jobs, Profile).
+   Practice drills open in the rail to its four sub-items. Views render as
+   labeled placeholders until each section is built; the 401 gate stays. */
 
 const THEME_KEY = 'quadly:theme';
 
 const NAV_ITEMS = [
-  { id: 'placeholder-1', label: 'Placeholder 1', icon: 'home' },
-  { id: 'placeholder-2', label: 'Placeholder 2', icon: 'work' },
-  { id: 'placeholder-3', label: 'Placeholder 3', icon: 'squad' },
-  { id: 'placeholder-4', label: 'Placeholder 4', icon: 'mics' },
-  { id: 'placeholder-5', label: 'Placeholder 5', icon: 'launch' },
-  { id: 'placeholder-6', label: 'Placeholder 6', icon: 'record' },
-  { id: 'placeholder-7', label: 'Placeholder 7', icon: 'lock' },
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'learn', label: 'Learn', icon: 'graduation' },
+  {
+    id: 'practice',
+    label: 'Practice',
+    icon: 'practice',
+    children: [
+      { id: 'practice/labs', label: 'Labs', icon: 'code' },
+      { id: 'practice/soc-shift', label: 'SOC Shift', icon: 'clock' },
+      { id: 'practice/incident-week', label: 'Incident of the Week', icon: 'incident' },
+      { id: 'practice/command-writer', label: 'Command Writer', icon: 'hash' },
+    ],
+  },
+  { id: 'projects', label: 'Projects', icon: 'projects' },
+  { id: 'community', label: 'Community', icon: 'squad' },
+  { id: 'jobs', label: 'Jobs', icon: 'work' },
+  { id: 'profile', label: 'Profile', icon: 'user' },
 ];
 
-const NAV_LABELS = Object.fromEntries(NAV_ITEMS.map((n) => [n.id, n.label]));
+const NAV_LABELS = Object.fromEntries(
+  NAV_ITEMS.flatMap((n) => [[n.id, n.label], ...(n.children || []).map((c) => [c.id, c.label])]),
+);
+const ROUTES = new Set(Object.keys(NAV_LABELS));
 
 function routeFromLocation() {
-  const path = window.location.pathname.replace(/\/+$/, '');
-  const sub = path.replace(/^\/app\/?/, '');
-  const hit = NAV_ITEMS.find((n) => n.id === sub);
-  return hit ? hit.id : 'placeholder-1';
+  const sub = window.location.pathname.replace(/\/+$/, '').replace(/^\/app\/?/, '');
+  return ROUTES.has(sub) ? sub : 'home';
 }
 
 function authHeaders() {
@@ -64,6 +75,7 @@ export default function Dashboard() {
   const [theme, setTheme] = useState(() => lsGet(THEME_KEY, 'dark'));
   const [menuOpen, setMenuOpen] = useState(false); // mobile rail
   const [route, setRoute] = useState(routeFromLocation);
+  const [practiceOpen, setPracticeOpen] = useState(() => routeFromLocation().startsWith('practice'));
 
   /* The dashboard request doubles as the auth gate: a 401 means the session
      is gone and the join flow takes over. */
@@ -108,7 +120,11 @@ export default function Dashboard() {
   }, [route]);
 
   useEffect(() => {
-    const sync = () => setRoute(routeFromLocation());
+    const sync = () => {
+      const next = routeFromLocation();
+      setRoute(next);
+      setPracticeOpen(next.startsWith('practice')); // back/forward keeps the fold honest
+    };
     window.addEventListener('popstate', sync);
     return () => window.removeEventListener('popstate', sync);
   }, []);
@@ -121,13 +137,20 @@ export default function Dashboard() {
   }, [menuOpen]);
 
   const navigate = (id) => {
-    const path = `/app/${id}`;
+    const path = id === 'home' ? '/app' : `/app/${id}`;
     if (window.location.pathname.replace(/\/+$/, '') !== path) {
       window.history.pushState({}, '', path);
     }
     setRoute(id);
     setMenuOpen(false);
     window.scrollTo(0, 0);
+  };
+
+  // Top-level clicks: Practice drills open (click it again to fold), every
+  // other section folds it back. Sub-items keep it open.
+  const go = (id) => {
+    setPracticeOpen(id === 'practice' || id.startsWith('practice/'));
+    navigate(id);
   };
 
   const toggleTheme = () => {
@@ -206,18 +229,46 @@ export default function Dashboard() {
       <aside className={`qd-rail${menuOpen ? ' is-open' : ''}`}>
         <a className="qd-rail__logo" href="/" aria-label="Quadly home site"><Logo /></a>
         <nav className="qd-rail__nav" aria-label="Primary">
-          {NAV_ITEMS.map((n) => (
-            <button
-              key={n.id}
-              type="button"
-              className={`qd-rail__item${route === n.id ? ' is-on' : ''}`}
-              aria-current={route === n.id ? 'page' : undefined}
-              onClick={() => navigate(n.id)}
-            >
-              <Icon name={n.icon} size={18} />
-              <span>{n.label}</span>
-            </button>
-          ))}
+          {NAV_ITEMS.map((n) => {
+            const kids = n.children || [];
+            return (
+              <div key={n.id} className="qd-rail__group">
+                <button
+                  type="button"
+                  className={`qd-rail__item${route === n.id ? ' is-on' : ''}`}
+                  aria-current={route === n.id ? 'page' : undefined}
+                  aria-expanded={kids.length > 0 ? practiceOpen : undefined}
+                  onClick={() => {
+                    if (kids.length === 0) return go(n.id);
+                    if (route === n.id) setPracticeOpen((o) => !o); // second tap folds it
+                    else go(n.id); // first tap goes inside Practice
+                  }}
+                >
+                  <Icon name={n.icon} size={18} />
+                  <span>{n.label}</span>
+                  {kids.length > 0 && (
+                    <span className="qd-rail__chev" aria-hidden="true"><Icon name="chevron" size={14} /></span>
+                  )}
+                </button>
+                {kids.length > 0 && practiceOpen && (
+                  <div className="qd-rail__sub">
+                    {kids.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        className={`qd-rail__item qd-rail__item--sub${route === c.id ? ' is-on' : ''}`}
+                        aria-current={route === c.id ? 'page' : undefined}
+                        onClick={() => go(c.id)}
+                      >
+                        <Icon name={c.icon} size={15} />
+                        <span>{c.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </nav>
 
         {/* The rail foot carries the only live chrome left: theme + sign-out. */}
