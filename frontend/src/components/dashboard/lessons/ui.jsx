@@ -4,6 +4,8 @@ import { Icon } from '../icons.jsx';
 import PacketJourney3D from './visuals/PacketJourney3D.jsx';
 import TerminalSim from './visuals/TerminalSim.jsx';
 import REGISTRY, { hasLesson } from './registry.js';
+import Player from './Player.jsx';
+import { SCREENS, hasScreens } from './screens/index.js';
 
 /* The lesson renderer — EXPERIENCE FIRST. If a lesson has a hero (the
    playable 3D world or the live terminal), that leads the screen and the
@@ -230,6 +232,17 @@ export default function LessonBody({ id }) {
   }, [loader]);
 
   if (!loader || !mod) return null;
+
+  // The micro-screen player owns lessons that have a screens script —
+  // one picture, one line, one action; the old data becomes the depth.
+  if (hasScreens(id)) {
+    const reading = (
+      <>
+        {mod.sections.map((s, i) => <Section key={i} s={s} />)}
+      </>
+    );
+    return <Player screens={SCREENS[id].screens} more={reading} />;
+  }
 
   // The hero: the 3D tour if this lesson flies, the live terminal if it types.
   const heroFlow = mod.sections.find((s) => s.kind === 'flow' && s.visual && VISUALS[s.visual]);
