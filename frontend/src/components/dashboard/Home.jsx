@@ -558,7 +558,7 @@ export default function Home() {
                         <span className="qs-row__ic qs-row__ic--ok"><Icon name="check" size={16} /></span>
                         <span className="qs-row__body">
                           <span className="qs-row__title">{s.title}</span>
-                          <span className="qs-row__meta">{s.testOut ? 'Tested out' : 'Completed'}</span>
+                          <span className="qs-row__meta">{s.id === 'connect-thm' && pathP.thm ? `Connected ${pathP.thm}` : s.testOut ? 'Tested out' : 'Completed'}</span>
                         </span>
                         <span className="qs-row__check"><Icon name="check" size={14} /></span>
                       </div>

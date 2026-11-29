@@ -541,3 +541,9 @@
   padding: 1px 6px;
   border-radius: 6px;
 }
+
+/* the connected confirmation — who they linked, with the profile link */
+.lp-complete__connected { margin: 0; font-size: 13px; color: var(--qs-text-2); }
+.lp-complete__connected b { color: var(--qd-text); }
+.lp-complete__connected a, .lp-step__fact a { color: var(--qs-accent); font-weight: 600; text-decoration: none; }
+.lp-complete__connected a:hover, .lp-step__fact a:hover { text-decoration: underline; }

@@ -271,6 +271,11 @@ function StepPage({ stepId, onBack, onOpenStep }) {
           <span className="lp-complete__check"><Icon name="check" size={22} /></span>
           <h1 className="lp-complete__title">Step complete.</h1>
           <p className="lp-complete__sub">{step.title}{nextStep ? <> — <b>{nextStep.title}</b> is open.</> : ' The whole path is behind you.'}</p>
+          {step.id === 'connect-thm' && view?.thm && (
+            <p className="lp-complete__connected">
+              Connected as <b>{view.thm}</b> · <a href={`https://tryhackme.com/p/${view.thm}`} target="_blank" rel="noreferrer">view profile</a>
+            </p>
+          )}
           {nextStep ? (
             <div className="lp-complete__row">
               <button type="button" className="qs-cta" onClick={() => onOpenStep(nextStep.id)}>
@@ -379,6 +384,10 @@ function StepPage({ stepId, onBack, onOpenStep }) {
             <summary>Test out of this step</summary>
             <Quiz fetchPath={`/path/testout/${stepId}`} submitPath={`/path/testout/${stepId}`} onPass={(res) => { applyView(res); setDone(true); }} onError={setError} />
           </details>
+        ) : step.id === 'connect-thm' && view?.thm ? (
+          <p className="lp-step__fact">
+            Connected as <b>{view.thm}</b> · <a href={`https://tryhackme.com/p/${view.thm}`} target="_blank" rel="noreferrer">view profile</a>
+          </p>
         ) : (
           <p className="lp-sec__body">{viewStep?.done ? 'Done.' : 'Locked — the earlier steps open this.'}</p>
         )}
