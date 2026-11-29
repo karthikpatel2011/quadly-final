@@ -1,56 +1,87 @@
-/* How the internet works — one packet's little journey, felt. */
+/* How the internet works — teach → guide → quiz.
+   First two machines talk (show), then you point, the packet appears,
+   and only then the questions. */
+
 export default {
   screens: [
+    // TEACH — two machines talking, nothing to fail
     {
       v: 'stage',
+      talk: true,
       models: [
-        { m: 'laptop', x: -2, name: 'laptop' },
-        { m: 'router', x: 1.6, name: 'router' },
+        { m: 'laptop', x: -2.2, name: 'laptop', label: 'You' },
+        { m: 'server', x: 2.2, name: 'server', label: 'A machine far away' },
       ],
-      line: 'Your message breaks into packets. Start here.',
-      act: { kind: 'tap3d', pick: 'laptop', hint: 'Tap your laptop.' },
+      line: 'Two machines want to talk.',
     },
+    // GUIDE — the glow points, any tap counts
     {
       v: 'stage',
+      talk: true,
       models: [
-        { m: 'laptop', x: -2.2, name: 'laptop' },
-        { m: 'router', x: -0.6, z: 0.6, s: 0.85, name: 'router' },
-        { m: 'cloud', x: 1.8, name: 'cloud' },
+        { m: 'laptop', x: -2.2, name: 'laptop', label: 'You' },
+        { m: 'server', x: 2.2, name: 'server', label: 'A machine far away' },
       ],
-      line: 'It hops through the internet.',
-      act: { kind: 'tap3d', pick: 'cloud', hint: 'Tap where your packet goes next.' },
+      line: 'Yours speaks first.',
+      act: { kind: 'point', pick: 'laptop', hint: 'Tap the glowing machine.' },
     },
+    // TEACH — the packet shows itself, riding between them
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'laptop', x: -2.2, name: 'laptop', label: 'You' },
+        { m: 'router', x: 1.6, name: 'packet', label: 'a packet' },
+      ],
+      line: 'Your words ride in a packet.',
+    },
+    // GUIDE — point the travelling packet
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'laptop', x: -2.2, name: 'laptop', label: 'You' },
+        { m: 'router', x: 1.6, name: 'packet', label: 'a packet' },
+      ],
+      line: 'The packet hops toward its address.',
+      act: { kind: 'point', pick: 'packet', hint: 'Tap the glowing packet.' },
+    },
+    // QUIZ — on the packet just shown
     {
       v: 'choose',
-      options: ['Many computers, linked', 'One giant computer', 'A cable to the moon'],
+      options: ['A packet', 'A password', 'A cookie'],
       ok: 0,
-      line: 'The internet is just linked computers.',
+      line: 'That envelope is called a…',
     },
+    // TEACH — the server answers back
     {
       v: 'stage',
+      talk: true,
       models: [
-        { m: 'laptop', x: -2, name: 'laptop' },
-        { m: 'server-rack', x: 2, name: 'server' },
+        { m: 'laptop', x: -2.2, name: 'laptop', label: 'Client · asks' },
+        { m: 'server', x: 2.2, name: 'server', label: 'Server · answers' },
       ],
-      focus: 'server',
-      line: 'A server answers.',
+      line: 'You ask. The server answers.',
     },
+    // QUIZ — match the roles just labelled
+    {
+      v: 'match',
+      pairs: [['Asks first', 'Client'], ['Answers back', 'Server']],
+      line: 'Match the two roles.',
+    },
+    // QUIZ
     {
       v: 'choose',
-      options: ['A server asks, you answer', 'Your laptop asks, a server answers', 'Nobody asks, nobody answers'],
-      ok: 1,
+      options: ['Your laptop asks, a server answers', 'A server asks, you answer', 'Nobody asks, nobody answers'],
+      ok: 0,
       line: 'So who asks, who answers?',
     },
-    {
-      v: 'type',
-      accept: ['packet', 'a packet'],
-      line: 'A small addressed chunk is called a…?',
-    },
+    // QUIZ — remember
     {
       v: 'choose',
-      options: ['One giant file', 'Paper letters', 'Small packets'],
-      ok: 2,
-      line: 'So the internet moves…',
+      options: ['Small packets', 'One giant file', 'Longer cables'],
+      ok: 0,
+      line: 'Remember: the internet moves in…',
     },
   ],
 };

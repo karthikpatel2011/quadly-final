@@ -1,18 +1,52 @@
-/* SQLi, XSS and broken auth — input turning into code. */
+/* SQLi, XSS and broken auth — teach → guide → quiz.
+   First the machines show input turning into code (show), then the glow
+   traces where it lands (guide), and only then the questions. */
+
 export default {
   screens: [
+    // TEACH — input arrives; nothing to fail yet
     {
-      v: 'choose',
-      options: ['A string, ignored', 'Just data', 'Code'],
-      ok: 2,
-      line: 'SQLi: your input is treated as…',
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'laptop', x: -2, name: 'laptop', label: 'Your input goes in' },
+        { m: 'database', x: 1.6, name: 'database', z: 0.4, label: 'The database' },
+      ],
+      line: "Input becomes code? That's the bug.",
     },
+    // TEACH — the injection idea, slowly
     {
-      v: 'choose',
-      options: ["Someone else's browser", 'Your terminal', 'The database'],
-      ok: 0,
-      line: 'XSS runs in…',
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'laptop', x: -2, name: 'laptop', label: 'Your input goes in' },
+        { m: 'database', x: 1.6, name: 'database', z: 0.4, label: 'The database' },
+      ],
+      line: 'One stray quote changes everything.',
     },
+    // GUIDE — the database glows; any tap counts
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'laptop', x: -2, name: 'laptop', label: 'Your input goes in' },
+        { m: 'database', x: 1.6, name: 'database', z: 0.4, label: 'The database' },
+      ],
+      line: 'The database runs what it receives.',
+      act: { kind: 'point', pick: 'database', hint: 'Tap the glowing database.' },
+    },
+    // GUIDE — the input glows
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'laptop', x: -2, name: 'laptop', label: 'Your input goes in' },
+        { m: 'database', x: 1.6, name: 'database', z: 0.4, label: 'The database' },
+      ],
+      line: 'Query, browser, login — three doors for input.',
+      act: { kind: 'point', pick: 'laptop', hint: 'Tap the glowing laptop.' },
+    },
+    // QUIZ — the three homes, just named above
     {
       v: 'match',
       pairs: [
@@ -22,20 +56,22 @@ export default {
       ],
       line: 'Each bug has a home.',
     },
-    {
-      v: 'stage',
-      models: [
-        { m: 'laptop', x: -2, name: 'laptop' },
-        { m: 'database', x: 1.6, name: 'database', z: 0.4 },
-      ],
-      line: 'The database answers everything.',
-      act: { kind: 'tap3d', pick: 'database', hint: 'Tap the one that answers.' },
-    },
+    // QUIZ — the fix, on the idea just shown
     {
       v: 'choose',
       options: ['String gluing', 'Parameterised queries', 'Hiding errors'],
       ok: 1,
       line: 'The fix for SQLi is…',
+    },
+    // REMEMBER — carry this out the door
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'laptop', x: -2, name: 'laptop', label: 'Your input goes in' },
+        { m: 'database', x: 1.6, name: 'database', z: 0.4, label: 'The database' },
+      ],
+      line: 'Never trust input. Test only with permission.',
     },
   ],
 };

@@ -1,37 +1,73 @@
-/* IAM and access — who can do what, and how keys escape. */
+/* IAM and access — teach → guide → quiz.
+   First the guard shows itself, then the rule and the leak,
+   and only then the questions. */
+
 export default {
   screens: [
-    {
-      v: 'choose',
-      options: ['who can do what', 'where servers live', 'what resources cost'],
-      ok: 0,
-      line: 'IAM decides one thing:',
-    },
-    {
-      v: 'match',
-      pairs: [['admin role', 'full control'], ['read-only role', 'look, no touch'], ['no role', 'no entry']],
-      line: 'Match the role to its reach.',
-    },
-    {
-      v: 'type',
-      accept: ['least privilege', 'least-privilege', 'the principle of least privilege', 'principle of least privilege', 'polp'],
-      line: 'Give only needed access. Name the rule.',
-    },
+    // TEACH — the guard appears, no failing possible
     {
       v: 'stage',
+      talk: true,
       models: [
-        { m: 'database', x: -1.5, name: 'db' },
-        { m: 'laptop', x: 1.5, name: 'laptop' },
+        { m: 'database', x: 0, name: 'db', label: 'Who gets in?' },
       ],
-      line: 'Access keys leak into GitHub.',
-      act: { kind: 'tap3d', pick: 'db', hint: 'Tap the exposed data.' },
+      line: 'IAM decides who gets in.',
     },
+    // GUIDE — the glow points, tapping it is impossible to fail
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'database', x: 0, name: 'db', label: 'Who gets in?' },
+      ],
+      line: 'The guard checks every knock.',
+      act: { kind: 'point', pick: 'db', hint: 'Tap the glowing database.' },
+    },
+    // TEACH — the rule, in plain sight
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'database', x: -2, name: 'db', label: 'Who gets in?' },
+        { m: 'laptop', x: 2, name: 'laptop', label: 'Just reads' },
+      ],
+      line: 'Give the smallest access that works.',
+    },
+    // QUIZ — on the rule just shown
     {
       v: 'choose',
-      options: ['Ignore it — nobody noticed', 'Email the attacker back', 'Rotate it immediately'],
-      ok: 2,
-      line: 'A key just leaked. You…',
+      options: ['least privilege', 'full trust', 'open access'],
+      ok: 0,
+      line: 'That rule is called…',
     },
+    // GUIDE — the leak, pointed
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'database', x: -2, name: 'db', label: 'Who gets in?' },
+        { m: 'laptop', x: 2, name: 'laptop', label: 'Keys in the code' },
+      ],
+      line: 'Access keys leak into GitHub.',
+      act: { kind: 'point', pick: 'laptop', hint: 'Tap the leaking laptop.' },
+    },
+    // QUIZ — typed, on the leak just shown
+    {
+      v: 'type',
+      accept: ['access keys', 'keys', 'api keys', 'secret keys', 'aws keys', 'credentials'],
+      line: 'What leaks into GitHub?',
+    },
+    // TEACH — root gets a name
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'database', x: -2, name: 'db', label: 'Root — master key' },
+        { m: 'laptop', x: 2, name: 'laptop', label: 'Daily login' },
+      ],
+      line: 'Root unlocks everything. Park it.',
+    },
+    // QUIZ
     {
       v: 'choose',
       options: ['your everyday login', 'the master key — park it', 'a free trial'],

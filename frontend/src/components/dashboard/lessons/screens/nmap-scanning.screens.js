@@ -1,21 +1,41 @@
-/* Nmap scanning — one picture, one line, one action per screen. */
+/* Nmap scanning — teach → guide → quiz.
+   First the scanner knocks and doors answer (show, talk), the doors game,
+   then the guard and the law — and only then the questions. */
+
 export default {
   screens: [
+    // TEACH — show the scanner facing the target, no failing possible
     {
       v: 'stage',
+      talk: true,
       models: [
-        { m: 'laptop', x: -2, name: 'laptop' },
-        { m: 'server', x: 2, name: 'server' },
+        { m: 'laptop', x: -2, name: 'laptop', label: 'The scanner' },
+        { m: 'server', x: 2, name: 'srv', label: 'The target' },
       ],
       line: 'Knock every door first.',
-      act: { kind: 'tap3d', pick: 'laptop', hint: 'Tap your machine doing the knocking.' },
     },
+    // GUIDE — the glow points, tapping it is impossible to fail
     {
-      v: 'choose',
-      options: ['Hidden files', 'Open ports', 'Router admin password'],
-      ok: 1,
-      line: 'Nmap knocks on 65,000 doors. What comes back?',
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'laptop', x: -2, name: 'laptop', label: 'The scanner' },
+        { m: 'server', x: 2, name: 'srv', label: 'The target' },
+      ],
+      line: 'Nmap knocks; every reply reveals a door.',
+      act: { kind: 'point', pick: 'laptop', hint: 'Tap the glowing scanner.' },
     },
+    // TEACH — the target wears numbered doors
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'laptop', x: -2, name: 'laptop', label: 'The scanner' },
+        { m: 'server', x: 2, name: 'srv', label: ':22 · :80 · :443' },
+      ],
+      line: 'Open doors answer. Closed ones stay silent.',
+    },
+    // QUIZ-ACTION — the doors game, on the doors just shown
     {
       v: 'doors',
       doors: [
@@ -26,31 +46,42 @@ export default {
       line: 'Which door is the web?',
       act: { kind: 'tap', pick: '80' },
     },
+    // QUIZ — on the replies just seen
+    {
+      v: 'choose',
+      options: ['Hidden files', 'Open ports', 'Router admin password'],
+      ok: 1,
+      line: 'Nmap knocks on 65,000 doors. What comes back?',
+    },
+    // QUIZ — recall the tool by typing it
+    {
+      v: 'type',
+      accept: ['nmap'],
+      line: 'The scanner behind all of this. Type its name.',
+    },
+    // GUIDE — the guard glows
+    {
+      v: 'stage',
+      models: [
+        { m: 'firewall', x: -1.4, name: 'fw', label: 'The guard' },
+        { m: 'server-rack', x: 1.6, name: 'rack', label: 'Hidden doors' },
+      ],
+      line: 'Some doors hide behind this guard.',
+      act: { kind: 'point', pick: 'fw', hint: 'Tap the glowing guard.' },
+    },
+    // QUIZ — on the law of scanning
     {
       v: 'choose',
       options: ['Encouraged by companies', 'A great portfolio piece', 'Illegal without permission'],
       ok: 2,
       line: 'You scan a random website at 2 AM.',
     },
-    {
-      v: 'type',
-      accept: ['nmap'],
-      line: 'The scanner behind all this — type its name.',
-    },
-    {
-      v: 'stage',
-      models: [
-        { m: 'firewall', x: -1.4, name: 'fw' },
-        { m: 'server-rack', x: 1.6, name: 'rack' },
-      ],
-      line: 'Some doors hide behind this guard.',
-      act: { kind: 'tap3d', pick: 'fw', hint: 'Tap the guard.' },
-    },
+    // REMEMBER — permission comes first
     {
       v: 'choose',
       options: ['Written permission', 'The scan itself', 'A report'],
       ok: 0,
-      line: 'Client hires you to scan. What comes first?',
+      line: 'A client hires you to scan. First?',
     },
   ],
 };

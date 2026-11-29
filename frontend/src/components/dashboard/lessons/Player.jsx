@@ -173,13 +173,20 @@ function Translate({ onOk }) {
 function Stage({ s, onOk }) {
   const [picked, setPicked] = useState(null);
   const act = s.act;
+  const isPoint = act && act.kind === 'point';
   const needsTap = act && act.kind === 'tap3d';
   return (
     <div className="scr-stage">
       <Stage3D
         models={s.models}
-        focus={act && act.kind === 'tap3d' ? (picked || act.pick) : (s.focus || null)}
-        onPick={needsTap ? (name) => {
+        talk={s.talk || false}
+        point={isPoint ? act.pick : null}
+        focus={needsTap ? (picked || act.pick) : (s.focus || null)}
+        onPick={(isPoint || needsTap) ? (name) => {
+          if (isPoint) {
+            onOk(); // guided — the glow is the lesson, any tap counts
+            return;
+          }
           setPicked(name);
           if (name === act.pick) onOk();
         } : null}
@@ -187,6 +194,7 @@ function Stage({ s, onOk }) {
       {needsTap && !picked && <p className="scr-stage__hint">{act.hint || 'Tap the right machine.'}</p>}
       {needsTap && picked && picked !== act.pick && <p className="scr-stage__hint is-no">Not that one — try again.</p>}
       {needsTap && picked === act.pick && <p className="scr-stage__hint is-ok">Yes — that's it.</p>}
+ {isPoint && <p className="scr-stage__hint">{act.hint || 'Tap the glowing one.'}</p>}
     </div>
   );
 }

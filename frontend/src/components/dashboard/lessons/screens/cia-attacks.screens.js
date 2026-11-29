@@ -1,55 +1,62 @@
-/* CIA triad — one picture, one line, one action per screen. */
+/* CIA triad — teach → guide → quiz.
+   First the vault and its three promises (show), the letters (guide),
+   then one attacker, many attacks — and only then the questions. */
+
 export default {
   screens: [
+    // TEACH — show the vault, no failing possible
+    {
+      v: 'stage',
+      models: [
+        { m: 'database', x: 0, name: 'db', label: 'Secret data' },
+      ],
+      line: 'Every company keeps three promises.',
+    },
+    // GUIDE — the glow points, tapping it is impossible to fail
+    {
+      v: 'stage',
+      models: [
+        { m: 'database', x: 0, name: 'db', label: 'Secret data' },
+      ],
+      line: 'Keep data secret, correct, and up.',
+      act: { kind: 'point', pick: 'db', hint: 'Tap the glowing vault.' },
+    },
+    // QUIZ — on the ideas just shown
     {
       v: 'match',
-      pairs: [
-        ['Database leaked online', 'Confidentiality'],
-        ['Marks changed on portal', 'Integrity'],
-        ['Site down on result day', 'Availability'],
-      ],
-      line: "You're on the job. Match the damage.",
+      pairs: [['C', 'Confidentiality'], ['I', 'Integrity'], ['A', 'Availability']],
+      line: 'Match each letter to its promise.',
     },
+    // TEACH + GUIDE — one attacker, many attacks
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'attacker', x: -2, name: 'atk', label: 'One laptop, many attacks' },
+        { m: 'server', x: 2, name: 'srv', label: 'The target' },
+      ],
+      line: 'One laptop can knock a million doors.',
+      act: { kind: 'point', pick: 'atk', hint: 'Tap the glowing attacker.' },
+    },
+    // QUIZ — on the flood just shown
     {
       v: 'choose',
       options: ['Confidentiality', 'Integrity', 'Availability'],
       ok: 2,
-      line: 'Ten thousand laptops knock at once. What broke?',
+      line: 'A million knocks at once. What broke?',
     },
-    {
-      v: 'stage',
-      models: [
-        { m: 'attacker', x: -2, name: 'attacker' },
-        { m: 'server', x: 2, name: 'server' },
-      ],
-      line: 'One laptop, many attacks.',
-      act: { kind: 'tap3d', pick: 'attacker', hint: 'Tap the source of the attacks.' },
-    },
+    // QUIZ
     {
       v: 'choose',
       options: ['the firewall', 'the human', 'the database'],
       ok: 1,
       line: "Most attacks don't break code. They trick…",
     },
+    // REMEMBER — recall the third pillar by typing it
     {
       v: 'type',
       accept: ['availability'],
-      line: 'C and I held. Name the third pillar.',
-    },
-    {
-      v: 'stage',
-      models: [
-        { m: 'database', x: -1.5, name: 'db' },
-        { m: 'attacker', x: 1.5, name: 'attacker' },
-      ],
-      line: 'The leak started here.',
-      act: { kind: 'tap3d', pick: 'db', hint: 'Tap where the leak began.' },
-    },
-    {
-      v: 'choose',
-      options: ['Tailgating into the lab', 'SQL injection', 'Port scanning'],
-      ok: 0,
-      line: 'Which attack needs no computer skills at all?',
+      line: 'Confidentiality and integrity held. Name the third.',
     },
   ],
 };

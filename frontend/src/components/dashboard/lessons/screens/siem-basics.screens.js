@@ -1,32 +1,59 @@
-/* SIEM basics — hundreds of machines, one room, your queue. */
+/* SIEM basics — teach → guide → quiz.
+   First the machines talking (show), then the room that listens (guide),
+   then verdicts and the queue — and only then the questions. */
+
 export default {
   screens: [
+    // TEACH — four machines, all writing the same kind of lines
     {
       v: 'stage',
+      talk: true,
       models: [
-        { m: 'server-rack', x: -1.8, name: 'rack' },
-        { m: 'router', x: 0, z: 1, s: 0.9, name: 'router' },
-        { m: 'switch', x: 1.8, name: 'switch' },
-        { m: 'cloud', x: 0, z: -1.4, s: 0.9, name: 'cloud' },
+        { m: 'server-rack', x: -1.8, name: 'rack', label: 'logs' },
+        { m: 'router', x: -0.6, name: 'router', label: 'logs' },
+        { m: 'switch', x: 0.6, name: 'switch', label: 'logs' },
+        { m: 'cloud', x: 1.8, name: 'cloud', label: 'logs' },
       ],
-      line: 'Hundreds of machines, one room.',
-      act: { kind: 'tap3d', pick: 'rack', hint: 'Tap the room where it all lands.' },
+      line: 'Logs arrive from everywhere.',
     },
+    // GUIDE — the glow points, tapping it is impossible to fail
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'server-rack', x: -1.8, name: 'rack', label: 'logs' },
+        { m: 'router', x: -0.6, name: 'router', label: 'logs' },
+        { m: 'switch', x: 0.6, name: 'switch', label: 'logs' },
+        { m: 'cloud', x: 1.8, name: 'cloud', label: 'logs' },
+      ],
+      line: 'They all land in one room.',
+      act: { kind: 'point', pick: 'rack', hint: 'Tap the glowing machine.' },
+    },
+    // TEACH — even the intruder writes into the diary
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'attacker', x: -2, name: 'intruder', label: 'An intruder' },
+        { m: 'server-rack', x: 1.8, name: 'rack', label: 'logs' },
+      ],
+      line: 'Even an intruder leaves diary entries.',
+    },
+    // QUIZ — on what was just shown
     {
       v: 'choose',
-      options: ['Only antivirus hits', 'Logs from everywhere', 'Nothing — it deletes them'],
+      options: ['Log lines', 'Private letters', 'Nothing at all'],
+      ok: 0,
+      line: 'His failed logins become…',
+    },
+    // QUIZ
+    {
+      v: 'choose',
+      options: ['Only antivirus hits', 'All those logs', 'Nothing — it deletes them'],
       ok: 1,
       line: 'A SIEM collects…',
     },
-    {
-      v: 'stage',
-      models: [
-        { m: 'attacker', x: -2, name: 'intruder' },
-        { m: 'server-rack', x: 1.8, name: 'rack' },
-      ],
-      line: 'Even an intruder leaves diary entries.',
-      act: { kind: 'tap3d', pick: 'intruder', hint: 'Tap who writes lines into the logs.' },
-    },
+    // QUIZ
     {
       v: 'match',
       pairs: [
@@ -36,16 +63,12 @@ export default {
       ],
       line: 'Every alert gets a verdict.',
     },
+    // QUIZ
     {
       v: 'choose',
       options: ['Grocery lists', 'Meeting invites', 'Alerts'],
       ok: 2,
       line: 'Your shift queue fills with…',
-    },
-    {
-      v: 'type',
-      accept: ['splunk', 'elk', 'sentinel', 'elastic', 'qradar', 'wazuh'],
-      line: 'Name one SIEM tool you know.',
     },
   ],
 };

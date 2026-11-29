@@ -1,53 +1,64 @@
-/* Windows basics — the desktop, UAC, built-in tools, and phishing. One picture, one line, one action per screen. */
+/* Windows basics — teach → guide → quiz.
+   First the office PC shows itself (show), then the glow points it out
+   (guide), and only then tools, phishing, and the terminal get tested. */
+
 export default {
   screens: [
+    // TEACH — show the office machine, no failing possible
     {
       v: 'stage',
       models: [
-        { m: 'pc-tower', x: 0, name: 'office-tower' },
+        { m: 'pc-tower', x: 0, name: 'office-tower', label: 'Most offices' },
       ],
       line: 'Offices run on Windows.',
-      act: { kind: 'tap3d', pick: 'office-tower', hint: 'Tap the PC tower.' },
     },
+    // GUIDE — the glow points, tapping it is impossible to fail
     {
-      v: 'choose',
-      options: ['CAPTCHA', 'UAC', 'Firewall'],
-      ok: 1,
-      line: 'That "are you sure?" popup is called:',
+      v: 'stage',
+      models: [
+        { m: 'pc-tower', x: 0, name: 'office-tower', label: 'Most offices' },
+      ],
+      line: 'Windows is the brain inside.',
+      act: { kind: 'point', pick: 'office-tower', hint: 'Tap the glowing machine.' },
     },
+    // TEACH — show the phishing scene before asking about it
+    {
+      v: 'stage',
+      talk: true,
+      models: [
+        { m: 'attacker', x: -1.5, name: 'stranger', label: 'A stranger' },
+        { m: 'pc-tower', x: 1.5, name: 'office-tower', label: 'An office PC' },
+      ],
+      line: 'Phishing arrives as fake, urgent email.',
+    },
+    // TEACH — the terminal works the same way
+    {
+      v: 'terminal',
+      tasks: ['whoami', 'pwd'],
+      line: 'Same idea: commands in, answers out.',
+    },
+    // QUIZ-ACTION — on the tools behind the screen
     {
       v: 'match',
       pairs: [
         ['Event Viewer', 'shows logs'],
         ['Task Manager', 'shows processes'],
-        ['Registry', 'stores settings'],
+        ['UAC', 'the are-you-sure popup'],
       ],
-      line: 'Match each Windows tool to its job.',
+      line: 'Match each tool to its job.',
     },
-    {
-      v: 'type',
-      accept: ['cmd', 'cmd.exe'],
-      line: 'Type the name of Windows\' terminal.',
-    },
-    {
-      v: 'terminal',
-      tasks: ['whoami', 'ipconfig'],
-      line: 'Same idea: commands in, answers out.',
-    },
-    {
-      v: 'stage',
-      models: [
-        { m: 'attacker', x: -1.5, name: 'stranger' },
-        { m: 'pc-tower', x: 1.5, name: 'office-tower' },
-      ],
-      line: 'Phishing arrives as fake, urgent email.',
-      act: { kind: 'tap3d', pick: 'stranger', hint: 'Tap the attacker.' },
-    },
+    // QUIZ — on the scene just shown
     {
       v: 'choose',
       options: ['Mac owners', 'Linux users', 'Windows users'],
       ok: 2,
       line: 'Phishing scams target which users the most?',
+    },
+    // QUIZ — on the terminal just used
+    {
+      v: 'type',
+      accept: ['cmd', 'cmd.exe'],
+      line: 'Type the name of Windows\' terminal.',
     },
   ],
 };
