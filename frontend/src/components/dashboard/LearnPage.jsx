@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../lib/api.js';
 import { Icon } from './icons.jsx';
+import LessonBody, { hasLesson } from './lessons/ui.jsx';
 import './learn.css';
 
 /* The Path — Learn. One screen, one job: "where am I, and what's next?"
@@ -34,9 +35,9 @@ const PHISH_MAILS = {
   b: { from: 'no-reply@yourbank.com', subj: 'Your monthly statement is ready', body: 'Your statement for this month is available in the app. We never ask for your password by email.' },
 };
 
-/* ---- shared quiz: the graded tests and the per-step test-out ---- */
+/* ---- shared quiz: one question at a time, explanations after grading ---- */
 function Quiz({ fetchPath, submitPath, onPass, onError }) {
-  const [quiz, setQuiz] = useState(null); // {questions, need, picks, review}
+  const [quiz, setQuiz] = useState(null); // {questions, need, picks, idx, review}
   const [busy, setBusy] = useState(false);
 
   const start = async () => {
@@ -44,12 +45,21 @@ function Quiz({ fetchPath, submitPath, onPass, onError }) {
     onError(null);
     try {
       const res = await apiFetch(fetchPath, { headers: authHeaders() });
-      setQuiz({ questions: res.questions, need: res.need, picks: Array(res.questions.length).fill(-1), review: null });
+      setQuiz({ questions: res.questions, need: res.need, picks: Array(res.questions.length).fill(-1), idx: 0, review: null });
     } catch (err) {
       onError(err.message || 'Could not load the questions.');
     } finally {
       setBusy(false);
     }
+  };
+
+  const pick = (qi, oi) => {
+    setQuiz((q) => {
+      const picks = [...q.picks];
+      picks[qi] = oi;
+      const next = qi < q.questions.length - 1 ? qi + 1 : q.idx;
+      return { ...q, picks, idx: next };
+    });
   };
 
   const submit = async () => {
@@ -60,7 +70,7 @@ function Quiz({ fetchPath, submitPath, onPass, onError }) {
       if (res.passed) {
         onPass(res);
       } else {
-        setQuiz((q) => ({ ...q, review: res.review, need: res.need }));
+        setQuiz((q) => ({ ...q, review: res.review, need: res.need, idx: 0 }));
       }
     } catch (err) {
       onError(err.message || 'Could not grade the answers.');
@@ -76,42 +86,65 @@ function Quiz({ fetchPath, submitPath, onPass, onError }) {
       </button>
     );
   }
+
+  // Graded: walk every question with the correction and the why.
+  if (quiz.review) {
+    const got = quiz.review.filter((r) => r.correct).length;
+    return (
+      <div className="lp-quiz">
+        <p className="lp-quiz__fail" role="alert">
+          {got}/{quiz.questions.length} — you needed {quiz.need}. Here's the short review, then take it again.
+        </p>
+        {quiz.review.map((r, qi) => (
+          <div key={qi} className="lp-quiz__q">
+            <p className="lp-quiz__qt">{qi + 1}. {r.q}</p>
+            <p className={`lp-quiz__verdict ${r.correct ? ' is-ok' : ' is-no'}`}>
+              {r.correct ? '✓ You had it' : `✗ You picked “${r.picked}” — correct: ${r.correctOption}`}
+            </p>
+            {r.why && <p className="lp-quiz__why">{r.why}</p>}
+          </div>
+        ))}
+        <button type="button" className="qs-cta" disabled={busy} onClick={start}>
+          {busy ? 'Loading…' : 'Retry the test'}
+        </button>
+      </div>
+    );
+  }
+
+  const qi = Math.min(quiz.idx, quiz.questions.length - 1);
+  const q = quiz.questions[qi];
+  const allPicked = !quiz.picks.includes(-1);
   return (
     <div className="lp-quiz">
-      {quiz.questions.map((q, qi) => {
-        const rev = quiz.review?.[qi];
-        return (
-          <div key={qi} className="lp-quiz__q">
-            <p className="lp-quiz__qt">{q.q}</p>
-            <div className="lp-quiz__opts" role="radiogroup" aria-label={q.q}>
-              {q.options.map((o, oi) => {
-                const state = !rev ? '' : (o === rev.correctOption ? ' is-right' : (o === rev.picked && !rev.correct ? ' is-wrong' : ''));
-                return (
-                  <button
-                    key={o}
-                    type="button"
-                    role="radio"
-                    aria-checked={quiz.picks[qi] === oi}
-                    className={`lp-quiz__opt${quiz.picks[qi] === oi ? ' is-on' : ''}${state}`}
-                    onClick={() => setQuiz((qq) => ({ ...qq, picks: qq.picks.map((p, i) => (i === qi ? oi : p)) }))}
-                  >
-                    {o}
-                  </button>
-                );
-              })}
-            </div>
-            {rev && !rev.correct && <p className="lp-quiz__review">Correct: <b>{rev.correctOption}</b></p>}
-          </div>
-        );
-      })}
-      {quiz.review && (
-        <p className="lp-quiz__fail" role="alert">
-          {quiz.review.filter((r) => r.correct).length}/{quiz.questions.length} — you needed {quiz.need}. Read the corrections, then take it again.
-        </p>
+      <div className="lp-quiz__prog" aria-label={`Question ${qi + 1} of ${quiz.questions.length}`}>
+        {quiz.questions.map((_, di) => (
+          <span key={di} className={`lp-quiz__dot${di === qi ? ' is-now' : ''}${quiz.picks[di] >= 0 ? ' is-done' : ''}`} />
+        ))}
+        <span className="lp-quiz__count">{qi + 1} of {quiz.questions.length}</span>
+      </div>
+      <div className="lp-quiz__q">
+        <p className="lp-quiz__qt">{q.q}</p>
+        <div className="lp-quiz__opts" role="radiogroup" aria-label={q.q}>
+          {q.options.map((o) => (
+            <button
+              key={o}
+              type="button"
+              role="radio"
+              aria-checked={quiz.picks[qi] === o}
+              className={`lp-quiz__opt${quiz.picks[qi] === q.options.indexOf(o) ? ' is-on' : ''}`}
+              onClick={() => pick(qi, q.options.indexOf(o))}
+            >
+              {o}
+            </button>
+          ))}
+        </div>
+      </div>
+      {allPicked && (
+        <button type="button" className="qs-cta" disabled={busy} onClick={submit}>
+          {busy ? 'Grading…' : 'Submit answers'}
+        </button>
       )}
-      <button type="button" className="qs-cta" disabled={busy || quiz.picks.some((p) => p < 0)} onClick={submit}>
-        {busy ? 'Grading…' : (quiz.review ? 'Retry' : 'Submit answers')}
-      </button>
+      {!allPicked && <p className="lp-quiz__hint">Answer all {quiz.questions.length} — the submit appears at the last one.</p>}
     </div>
   );
 }
@@ -314,10 +347,12 @@ function StepPage({ stepId, onBack, onOpenStep }) {
 
       {error && <p className="lp-error" role="alert">{error}</p>}
 
-      {/* LEARN — the lesson slot (content pass fills this) */}
+      {/* LEARN — the lesson: story, 3D visuals, animated flows, practice */}
       <section className="lp-sec" aria-label="Learn">
-        <h2 className="lp-sec__head"><span className="lp-sec__tag">Learn</span> {step.title}</h2>
-        <p className="lp-sec__body">{step.detail || 'The lesson text lands with the content pass — what you’ll read, watch, and try here is being written for this exact step.'}</p>
+        <h2 className="lp-sec__head"><span className="lp-sec__tag">Learn</span> {step.title} <span className="lp-sec__time">· {step.minutes} min</span></h2>
+        {hasLesson(step.id) ? <LessonBody id={step.id} /> : (
+          <p className="lp-sec__body">{step.detail || 'The lesson text lands with the content pass — what you’ll read, watch, and try here is being written for this exact step.'}</p>
+        )}
       </section>
 
       {/* DO — the lab / drill slot (setup and choice steps have no lab) */}

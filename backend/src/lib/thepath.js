@@ -21,18 +21,18 @@ export const TRACKS = {
 
 // The banks for the test steps. Grading is server-side; GET strips answers.
 const SECURITY_CORE_BANK = [
-  { q: 'The CIA triad stands for…', options: ['Confidentiality, Integrity, Availability', 'Control, Identity, Access', 'Cryptography, Internet, Auth'], answer: 0 },
-  { q: 'Which is the strongest password practice?', options: ['A unique long passphrase per site', 'The same strong password everywhere', 'Your name and birth year'], answer: 0 },
-  { q: 'Hashing differs from encryption because hashing…', options: ['Cannot be reversed', 'Uses a key', 'Is only for photos'], answer: 0 },
-  { q: 'The clearest tell of a phishing mail…', options: ['Urgency plus a lookalike domain', 'A long sentence', 'An attached calendar invite'], answer: 0 },
-  { q: 'Nmap is used to…', options: ['Discover hosts and open ports', 'Encrypt traffic', 'Write reports'], answer: 0 },
+  { q: 'The CIA triad stands for…', options: ['Confidentiality, Integrity, Availability', 'Control, Identity, Access', 'Cryptography, Internet, Auth'], answer: 0, why: 'Every security decision balances Confidentiality, Integrity and Availability — name which one broke and you\'ve half-solved the incident.' },
+  { q: 'Which is the strongest password practice?', options: ['A unique long passphrase per site', 'The same strong password everywhere', 'Your name and birth year'], answer: 0, why: 'Unique per site beats strong-and-reused — one leak must never open two doors.' },
+  { q: 'Hashing differs from encryption because hashing…', options: ['Cannot be reversed', 'Uses a key', 'Is only for photos'], answer: 0, why: 'Hashing is one-way (verify), encryption is two-way (hide and reveal).' },
+  { q: 'The clearest tell of a phishing mail…', options: ['Urgency plus a lookalike domain', 'A long sentence', 'An attached calendar invite'], answer: 0, why: 'Urgency plus a lookalike domain — pressure you to act before you check.' },
+  { q: 'Nmap is used to…', options: ['Discover hosts and open ports', 'Encrypt traffic', 'Write reports'], answer: 0, why: 'Nmap maps hosts and open ports — the scanner every defender and attacker starts with.' },
 ];
 
 const CLOUD_BANK = [
-  { q: 'In the shared responsibility model, the customer always owns…', options: ['Their data and access config', 'The physical datacenter', 'The hypervisor'], answer: 0 },
-  { q: 'IAM least privilege means…', options: ['Only the access a role needs', 'Admin for everyone', 'No access at all'], answer: 0 },
-  { q: 'A public S3-style bucket with customer data is…', options: ['A misconfiguration', 'Best practice', 'A network attack'], answer: 0 },
-  { q: 'Cloud audit logs should go to…', options: ['A separate, tamper-resistant store', 'The same admin’s laptop', 'Nowhere — they cost money'], answer: 0 },
+  { q: 'In the shared responsibility model, the customer always owns…', options: ['Their data and access config', 'The physical datacenter', 'The hypervisor'], answer: 0, why: 'The cloud provider secures the building; you secure what you put in it — data and config.' },
+  { q: 'IAM least privilege means…', options: ['Only the access a role needs', 'Admin for everyone', 'No access at all'], answer: 0, why: 'Every identity gets the minimum access it needs — nothing more, not even for admins.' },
+  { q: 'A public S3-style bucket with customer data is…', options: ['A misconfiguration', 'Best practice', 'A network attack'], answer: 0, why: 'Misconfiguration — the top cause of cloud breaches, not exotic hacks.' },
+  { q: 'Cloud audit logs should go to…', options: ['A separate, tamper-resistant store', 'The same admin’s laptop', 'Nowhere — they cost money'], answer: 0, why: 'If an attacker controls the box, they control its logs — ship them somewhere they can\'t touch.' },
 ];
 
 export const PATH = [

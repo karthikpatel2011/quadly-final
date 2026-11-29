@@ -151,6 +151,7 @@ router.post('/test/:id', (req, res) => {
     picked: q.options[picks[i]] ?? null,
     correct: picks[i] === q.answer,
     correctOption: q.options[q.answer],
+    why: q.why || null,
     area: q.area || null,
   }));
   const score = review.filter((r) => r.correct).length;
@@ -265,7 +266,7 @@ router.post('/testout/:id', (req, res) => {
   if (picks.length !== bank.length) return res.status(400).json({ error: `Answer all ${bank.length} questions.` });
   const need = passNeeded(bank.length);
   const review = bank.map((q, i) => ({
-    q: q.q, picked: q.options[picks[i]] ?? null, correct: picks[i] === q.answer, correctOption: q.options[q.answer], area,
+    q: q.q, picked: q.options[picks[i]] ?? null, correct: picks[i] === q.answer, correctOption: q.options[q.answer], why: q.why || null, area,
   }));
   const score = review.filter((r) => r.correct).length;
   if (score < need) {

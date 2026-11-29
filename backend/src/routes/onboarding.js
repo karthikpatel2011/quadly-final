@@ -303,7 +303,7 @@ const FALLBACK_CHECKS = {
     { q: 'An AI answer sounds confident but is wrong. That is called…', options: ['Overclocking', 'A cache hit', 'A hallucination'], answer: 2 },
     { q: 'What makes a good prompt?', options: ['The longest text possible', 'Context, a clear ask, and a way to verify', 'Writing it in capitals'], answer: 1 },
     { q: 'What is an automation “trigger”?', options: ['A firewall rule', 'A password', 'An event that starts a workflow — like a new email'], answer: 2 },
-    { q: 'In ML, what is “ground truth”?', options: ['Verified real data used as the reference', 'A rumour', 'The exit node'], answer: 0 },
+    { q: 'In ML, what is “ground truth”?', options: ['Verified real data used as the reference', 'A rumour', 'The exit node'], answer: 0, why: 'HTTPS always answers on port 443 — knowing the common ports is scanner vocabulary.' },
   ],
 };
 
@@ -446,24 +446,24 @@ const pathsSchema = z.object({
 export const DIAG_BANK = {
   cyber: {
     networking: [
-      { q: 'What does DNS do?', options: ['Turns names into IP addresses', 'Encrypts traffic', 'Blocks malware'], answer: 0 },
+      { q: 'What does DNS do?', options: ['Turns names into IP addresses', 'Encrypts traffic', 'Blocks malware'], answer: 0, why: 'DNS is the phone book of the internet — it translates names you remember into IP addresses machines route to.' },
       { q: 'Which port does HTTPS use by default?', options: ['443', '22', '21'], answer: 0 },
-      { q: 'What is an IP address?', options: ['A machine address on the network', 'A password', 'A file type'], answer: 0 },
+      { q: 'What is an IP address?', options: ['A machine address on the network', 'A password', 'A file type'], answer: 0, why: 'An IP address is the machine\'s address on the network — packets carry it as the destination.' },
     ],
     web: [
-      { q: 'What does HTML define?', options: ['The structure of a page', 'The server', 'Encryption'], answer: 0 },
-      { q: 'Where does JavaScript usually run?', options: ['In the browser', 'On the DNS server', 'In the router'], answer: 0 },
-      { q: 'What is an API?', options: ['A way for two programs to talk', 'A password manager', 'A firewall'], answer: 0 },
+      { q: 'What does HTML define?', options: ['The structure of a page', 'The server', 'Encryption'], answer: 0, why: 'HTML is the skeleton of a page — structure first, styling and behaviour come after.' },
+      { q: 'Where does JavaScript usually run?', options: ['In the browser', 'On the DNS server', 'In the router'], answer: 0, why: 'JavaScript is the browser\'s language — it runs on the client, in your tab.' },
+      { q: 'What is an API?', options: ['A way for two programs to talk', 'A password manager', 'A firewall'], answer: 0, why: 'An API is a contract that lets two programs talk — request in, structured answer out.' },
     ],
     linux: [
-      { q: 'What does ls do in a terminal?', options: ['Lists files in a folder', 'Logs you out', 'Locks the system'], answer: 0 },
-      { q: 'What does sudo mean?', options: ['Run a command as admin', 'A font', 'A protocol'], answer: 0 },
-      { q: 'Where are system logs usually stored?', options: ['/var/log', 'C:/Desktop', 'The BIOS'], answer: 0 },
+      { q: 'What does ls do in a terminal?', options: ['Lists files in a folder', 'Logs you out', 'Locks the system'], answer: 0, why: 'ls lists directory contents — the first command on any Linux box.' },
+      { q: 'What does sudo mean?', options: ['Run a command as admin', 'A font', 'A protocol'], answer: 0, why: 'sudo runs one command as the admin (root) — power, and the thing attackers want.' },
+      { q: 'Where are system logs usually stored?', options: ['/var/log', 'C:/Desktop', 'The BIOS'], answer: 0, why: '/var/log is where Linux keeps its memory — logs are the SOC\'s raw material.' },
     ],
     scripting: [
-      { q: 'What is a variable?', options: ['A named value that can change', 'A hardcoded constant', 'A type of loop'], answer: 0 },
-      { q: 'What does a for-loop do?', options: ['Repeats work', 'Deletes data', 'Ends a program'], answer: 0 },
-      { q: 'Why is Python common in security?', options: ['Small scripts that check things fast', 'It is the newest OS', 'It cannot run scripts'], answer: 0 },
+      { q: 'What is a variable?', options: ['A named value that can change', 'A hardcoded constant', 'A type of loop'], answer: 0, why: 'A variable is a named box that holds a value you can change — the first building block of code.' },
+      { q: 'What does a for-loop do?', options: ['Repeats work', 'Deletes data', 'Ends a program'], answer: 0, why: 'A for-loop repeats work so you don\'t — automation starts here.' },
+      { q: 'Why is Python common in security?', options: ['Small scripts that check things fast', 'It is the newest OS', 'It cannot run scripts'], answer: 0, why: 'Security work is glue work — small scripts that check, parse, and react. Python is made for that.' },
     ],
   },
   aiml: {
