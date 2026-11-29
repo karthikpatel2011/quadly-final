@@ -547,3 +547,12 @@
 .lp-complete__connected b { color: var(--qd-text); }
 .lp-complete__connected a, .lp-step__fact a { color: var(--qs-accent); font-weight: 600; text-decoration: none; }
 .lp-complete__connected a:hover, .lp-step__fact a:hover { text-decoration: underline; }
+
+.lp-complete__change {
+  width: 100%;
+  border-top: 1px solid var(--qs-elevated-border);
+  padding-top: 14px;
+  margin-top: 6px;
+  display: grid;
+  gap: 10px;
+}

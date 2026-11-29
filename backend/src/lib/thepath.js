@@ -165,6 +165,21 @@ export function effectiveOrder(track) {
   return PATH.filter((s) => !s.lane || (track && s.lane === track));
 }
 
+// The onboarding already picked a track and the AI named a role — that IS
+// the path choice. SOC is the standard cyber door; pentest and cloud map
+// from the role; an AI/ML-track student only gets a lane if their role was
+// a security one.
+export function laneFromProfile(profile) {
+  const role = `${profile?.roleInterest || ''} ${profile?.target?.role || ''}`;
+  if (/penetrat|pentest|red team|appsec|offensive/i.test(role)) return 'pentest';
+  if (/cloud/i.test(role)) return 'cloud';
+  if (/soc|detection|incident|analyst|defen/i.test(role)) return 'soc';
+  // 'Security + AI Automation' is an automation-first SOC — but only on the
+  // cyber track; an AI/ML-track student picks their lane honestly.
+  if (profile?.path === 'cyber' && /automation/i.test(role)) return 'soc';
+  return profile?.path === 'cyber' ? 'soc' : null;
+}
+
 // Steps already satisfied by real state outside the path: the finished
 // onboarding IS a completed profile.
 function autoDone(account) {
@@ -180,8 +195,10 @@ function autoDone(account) {
 
 export function pathView(account) {
   const st = account.pathState || {};
-  const track = st.track || null;
+  const fromOnboarding = !st.track && laneFromProfile(account.profile || {});
+  const track = st.track || fromOnboarding || null;
   const done = autoDone(account);
+  if (!st.track && track) done.add('choose-path'); // onboarding already answered step 5
   const order = effectiveOrder(track);
 
   // Test-out: foundation steps the skill check skipped are done (and flagged).
@@ -212,6 +229,7 @@ export function pathView(account) {
       testable: s.kind === 'test',
       testOutable: Boolean(TESTOUT_AREAS[s.id]),
       done: isDone,
+      fromOnboarding: s.id === 'choose-path' && Boolean(fromOnboarding),
       testOut: testOut.has(s.id),
       current: current === s.id,
       locked: !isDone && current !== s.id && idx > currentIdx,
@@ -229,6 +247,7 @@ export function pathView(account) {
 
   return {
     track,
+    trackFrom: st.track ? 'chosen' : (track ? 'onboarding' : null),
     laneName,
     stages: STAGES,
     steps,

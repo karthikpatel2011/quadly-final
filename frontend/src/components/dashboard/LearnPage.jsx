@@ -145,7 +145,7 @@ function ChoiceBody({ onApplied, onError, track }) {
           } catch (err) { onError(err.message || 'Could not save the choice.'); } finally { setBusy(false); }
         }}
       >
-        {busy ? 'Choosing…' : 'Lock in this path →'}
+        {busy ? 'Choosing…' : 'Confirm this path →'}
       </button>
     </div>
   );
@@ -276,6 +276,14 @@ function StepPage({ stepId, onBack, onOpenStep }) {
               Connected as <b>{view.thm}</b> · <a href={`https://tryhackme.com/p/${view.thm}`} target="_blank" rel="noreferrer">view profile</a>
             </p>
           )}
+          {step.id === 'choose-path' && view?.track && (
+            <div className="lp-complete__change">
+              <p className="lp-sec__body">
+                Your onboarding put you on the <b>{view.laneName}</b> path — keep it or change it whenever; Stage 3 re-bends around the new lane and finished steps stay finished.
+              </p>
+              <ChoiceBody onApplied={(res) => { applyView(res); }} onError={setError} track={view.track} />
+            </div>
+          )}
           {nextStep ? (
             <div className="lp-complete__row">
               <button type="button" className="qs-cta" onClick={() => onOpenStep(nextStep.id)}>
@@ -388,6 +396,14 @@ function StepPage({ stepId, onBack, onOpenStep }) {
           <p className="lp-step__fact">
             Connected as <b>{view.thm}</b> · <a href={`https://tryhackme.com/p/${view.thm}`} target="_blank" rel="noreferrer">view profile</a>
           </p>
+        ) : step.id === 'choose-path' && view?.track ? (
+          <>
+            <p className="lp-sec__body">
+              This came from your onboarding — you're on the <b>{view.laneName}</b> path.
+              Change it whenever; Stage 3 re-bends around the new lane and everything you finished stays finished.
+            </p>
+            <ChoiceBody onApplied={(res) => { applyView(res); setDone(Boolean(res.steps.find((x) => x.id === 'choose-path')?.done) || true); }} onError={setError} track={view.track} />
+          </>
         ) : (
           <p className="lp-sec__body">{viewStep?.done ? 'Done.' : 'Locked — the earlier steps open this.'}</p>
         )}
@@ -547,7 +563,8 @@ export default function LearnPage() {
                           <span className="lp-step__no">{s.done ? <Icon name="check" size={13} /> : s.n}</span>
                           <span className="lp-step__title">
                             {s.title}
-                            {s.done && !s.testOut && <span className="lp-step__chip">done</span>}
+                            {s.fromOnboarding && <span className="lp-step__chip is-out">from onboarding</span>}
+                            {s.done && !s.testOut && !s.fromOnboarding && <span className="lp-step__chip">done</span>}
                             {s.testOut && <span className="lp-step__chip is-out">tested out</span>}
                           </span>
                           <span className="lp-step__tags">

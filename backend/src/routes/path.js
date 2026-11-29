@@ -90,15 +90,15 @@ router.get('/test/:id', (req, res) => {
   });
 });
 
-// POST /choose — step 5: pick the Stage-3 lane. Changeable later.
+// POST /choose — step 5: pick the Stage-3 lane. Onboarding usually answers
+// this first (the lane is derived and step 5 shows done) — choosing here
+// confirms or changes it, any time. Changing re-scopes Stage 3 forward;
+// completed steps stay completed.
 router.post('/choose', (req, res) => {
   const session = requireUser(req, res);
   if (!session) return;
   const track = String(req.body?.track || '');
   if (!TRACKS[track]) return res.status(400).json({ error: 'Pick Defender (SOC), Attacker (Pentest), or Cloud Security.' });
-  if (!isCurrent(session.account, 'choose-path')) {
-    return res.status(409).json({ error: 'Finish the earlier steps first.' });
-  }
   updateAccount(session.email, (account) => {
     account.pathState = account.pathState || { done: [], tests: {} };
     account.pathState.track = track;
