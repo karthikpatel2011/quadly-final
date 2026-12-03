@@ -49,3 +49,11 @@ companies/kaveri-logistics/repo/
 
 # Court trial artifacts (local only)
 .court/
+
+# pre-launch waitlist + bench runtime stores (member data never enters git)
+backend/data/waitlist.json
+backend/data/benches-lab-runs.json
+backend/data/benches-shifts.json
+backend/data/benches-drill-attempts.json
+backend/data/benches-thm.json
+backend/data/benches-incident-runs.json
