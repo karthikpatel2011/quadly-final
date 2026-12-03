@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import WaitlistApp from './components/waitlist/WaitlistApp.jsx';
+import './components/waitlist/waitlist.css';
 import HeroSection from './components/sections/hero-section.jsx';
 import WorkflowSection from './components/sections/workflow-section.jsx';
 import NarrativeSection from './components/sections/narrative-section.jsx';
@@ -39,7 +41,10 @@ function pageFromLocation() {
   return path || 'home';
 }
 
-export default function App() {
+// The full Quadly product (landing, join, app, admin, marketing pages).
+// Kept verbatim behind the WAITLIST_ONLY gate — the pre-launch App below
+// decides which shell runs.
+function PlatformApp() {
   const [page, setPage] = useState(pageFromLocation);
 
   useEffect(() => {
@@ -140,4 +145,42 @@ export default function App() {
   const list = only ? SECTIONS.filter(([name]) => name === only) : SECTIONS;
 
   return list.map(([name, Section]) => <Section key={name} />);
+}
+
+// Pre-launch boot: the backend owns the single switch (WAITLIST_ONLY in
+// backend/.env, surfaced at /api/health). While true — the default — the
+// only public surface is the waitlist (plus the secret admin route); no
+// login, signup, or product page exists anywhere in the UI. If the health
+// check fails we fail closed: the waitlist stays up, the platform stays
+// hidden.
+function Splash() {
+  return <div className="wl-splash">QUADLY</div>;
+}
+
+export default function App() {
+  const [mode, setMode] = useState(null); // null = still asking the backend
+
+  useEffect(() => {
+    let alive = true;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3000);
+    fetch('/api/health', { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('health failed'))))
+      .then((h) => {
+        if (alive) setMode(h.waitlistOnly ? 'waitlist' : 'platform');
+      })
+      .catch(() => {
+        if (alive) setMode('waitlist');
+      })
+      .finally(() => clearTimeout(timer));
+    return () => {
+      alive = false;
+      ctrl.abort();
+      clearTimeout(timer);
+    };
+  }, []);
+
+  if (mode === null) return <Splash />;
+  if (mode === 'waitlist') return <WaitlistApp />;
+  return <PlatformApp />;
 }

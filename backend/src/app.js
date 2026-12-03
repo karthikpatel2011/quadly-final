@@ -28,6 +28,14 @@ import interviewSessionsRoutes from './routes/interview-sessions.js';
 import homeRoutes from './routes/home.js';
 import personalizeRoutes from './routes/personalize.js';
 import opportunitiesRoutes from './routes/opportunities.js';
+import waitlistRoutes from './routes/waitlist.js';
+
+// Pre-launch switch (backend/.env): WAITLIST_ONLY defaults to TRUE, so a
+// missing setting keeps the platform locked to the waitlist. When true only
+// /api/health and /api/waitlist/* exist — auth, signup, dashboard and every
+// other product endpoint fall through to the /api 404 below. Set it to
+// "false" to bring the full platform back.
+const WAITLIST_ONLY = process.env.WAITLIST_ONLY !== 'false';
 
 export function createApp() {
   const app = express();
@@ -35,6 +43,10 @@ export function createApp() {
   app.use(cors());
   app.use(express.json());
 
+  if (WAITLIST_ONLY) {
+    app.use('/api', healthRoutes);
+    app.use('/api/waitlist', waitlistRoutes);
+  } else {
   app.use('/api', healthRoutes);
   app.use('/api/auth', authRoutes);
   app.use('/api/onboarding', onboardingRoutes);
@@ -58,6 +70,7 @@ export function createApp() {
   app.use('/api', homeRoutes);
   app.use('/api/personalize', personalizeRoutes);
   app.use('/api/opportunities', opportunitiesRoutes);
+  }
 
   // Any /api path no route handled answers as JSON, never an HTML error page
   app.use('/api', (req, res) => {

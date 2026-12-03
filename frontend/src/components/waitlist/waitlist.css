@@ -1,0 +1,448 @@
+/* Pre-launch waitlist — the only public surface while WAITLIST_ONLY is true.
+   Mobile-first, token-driven (frontend/src/styles/tokens.css). */
+
+/* boot splash while the app asks /api/health which mode to run in */
+.wl-splash {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-page);
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--color-text-muted);
+}
+
+/* ---------- page shell ---------- */
+.wl-page {
+  min-height: 100vh;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  padding: 0 20px 64px;
+}
+.wl-shell {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---------- brand bar ---------- */
+.wl-brand {
+  padding: 26px 0 8px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.38em;
+  text-indent: 0.38em;
+  color: var(--color-text);
+}
+
+/* ---------- hero ---------- */
+.wl-hero {
+  text-align: center;
+  padding: 34px 0 8px;
+}
+.wl-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 8.6vw, 52px);
+  line-height: 1.12;
+  margin: 0;
+}
+.wl-hero h1 .proof {
+  color: var(--color-primary);
+}
+.wl-hero p {
+  margin: 14px auto 0;
+  max-width: 46ch;
+  color: var(--color-text-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.wl-count {
+  margin: 20px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-family: var(--qd-mono);
+}
+.wl-count strong {
+  color: var(--color-text);
+}
+
+/* ---------- feature cards ---------- */
+.wl-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 36px 0 8px;
+}
+@media (min-width: 640px) {
+  .wl-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.wl-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 18px 18px 16px;
+}
+.wl-card svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 12px;
+}
+.wl-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+}
+.wl-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- form ---------- */
+.wl-formcard {
+  margin: 32px auto 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  padding: 22px 20px 24px;
+}
+.wl-formcard h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+}
+.wl-formcard > p {
+  margin: 0 0 18px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.wl-field {
+  margin-bottom: 14px;
+}
+.wl-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.wl-field input,
+.wl-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: 16px; /* keeps iOS from zooming on focus */
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-page);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  outline: none;
+}
+.wl-field input:focus,
+.wl-field select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(32, 120, 255, 0.22);
+}
+.wl-field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%),
+    linear-gradient(135deg, var(--color-text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.wl-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 460px) {
+  .wl-row {
+    grid-template-columns: 1fr; /* year+branch stack on small phones */
+  }
+}
+
+/* interest pills */
+.wl-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wl-pills input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.wl-pills span {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.wl-pills input:checked + span {
+  color: #fff;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+.wl-pills input:focus-visible + span {
+  box-shadow: 0 0 0 3px rgba(32, 120, 255, 0.22);
+}
+
+/* honeypot — invisible to humans, attractive to bots */
+.wl-honeypot {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  height: 1px;
+  width: 1px;
+  opacity: 0;
+}
+
+.wl-error {
+  margin: 4px 0 14px;
+  color: var(--color-danger);
+  font-size: 14px;
+}
+.wl-error.wl-note {
+  color: var(--color-text-muted);
+}
+.wl-submit {
+  width: 100%;
+  padding: 15px 18px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: #fff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.wl-submit:hover {
+  background: var(--color-primary-deep);
+}
+.wl-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.wl-fineprint {
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- success screen ---------- */
+.wl-success {
+  text-align: center;
+}
+.wl-success .wl-badge {
+  width: 64px;
+  height: 64px;
+  margin: 6px auto 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 197, 94, 0.14);
+}
+.wl-success h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+}
+.wl-success h2 .num {
+  color: var(--color-success);
+}
+.wl-success p {
+  margin: 0 0 20px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.wl-invite {
+  text-align: left;
+  background: var(--color-page);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 14px 14px 16px;
+}
+.wl-invite .wl-invite-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+.wl-invite .wl-invite-row {
+  display: flex;
+  gap: 8px;
+}
+.wl-invite input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  font-family: var(--qd-mono);
+  font-size: 13px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.wl-invite button {
+  flex: none;
+  padding: 11px 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: #fff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.wl-invite button.copied {
+  background: var(--color-success);
+}
+.wl-invite .wl-invite-hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- footer ---------- */
+.wl-foot {
+  margin-top: 40px;
+  text-align: center;
+  font-family: var(--qd-mono);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- admin ---------- */
+.wl-admin {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+.wl-admin h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  margin: 0 0 22px;
+}
+.wl-admin .wl-gate {
+  max-width: 420px;
+  margin: 60px auto 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  padding: 26px 22px 28px;
+}
+.wl-admin .wl-gate p {
+  margin: 0 0 16px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.wl-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.wl-stat {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 12px 18px;
+  min-width: 130px;
+}
+.wl-stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+.wl-stat span {
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+.wl-adminbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.wl-adminbar button {
+  padding: 9px 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.wl-adminbar button.wl-export {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.wl-tablewrap {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+.wl-admin table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.wl-admin th,
+.wl-admin td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+.wl-admin th {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  position: sticky;
+  top: 0;
+}
+.wl-admin tr:last-child td {
+  border-bottom: none;
+}
+.wl-admin td.wl-mono {
+  font-family: var(--qd-mono);
+  font-size: 12px;
+}
