@@ -68,6 +68,7 @@ export default function WaitlistPage() {
   const [formError, setFormError] = useState('');
   const [joined, setJoined] = useState(null); // server answer on success
   const [count, setCount] = useState(null);
+
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -119,15 +120,13 @@ export default function WaitlistPage() {
   return (
     <main className="wl-page">
       <div className="wl-shell">
-        <div className="wl-brand">QUADLY</div>
+        <div className="wl-brandrow">
+          <div className="wl-brand">QUADLY</div>
+          <a className="wl-home" href="/">← Back to the landing</a>
+        </div>
 
-        <section className="wl-hero">
-          <h1>
-            Resume is dead.
-            <br />
-            <span className="proof">Show your proof.</span>
-          </h1>
-          <p>Build real projects with AI. Get a verified link that gets you hired.</p>
+        <section className="wl-joinhead">
+          <h1>Join the waitlist</h1>
           <div className="wl-count">
             {count === null ? (
               'checking the list…'
@@ -151,7 +150,7 @@ export default function WaitlistPage() {
           ))}
         </section>
 
-        <section className="wl-formcard">
+        <section className="wl-formcard" id="wl-formcard">
           {joined ? (
             <div className="wl-success">
               <div className="wl-badge" aria-hidden="true">

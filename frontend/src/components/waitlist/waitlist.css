@@ -446,3 +446,60 @@
   font-family: var(--qd-mono);
   font-size: 12px;
 }
+
+/* the landing CTAs — brand row + the big hero button */
+.wl-brandrow { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.wl-navcta {
+  border: 1px solid rgba(124, 121, 242, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--qs-accent-hi, #7c79f2);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.wl-navcta:hover { background: rgba(124, 121, 242, 0.12); color: #fff; }
+
+.wl-cta {
+  display: inline-block;
+  margin-top: 26px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2825c2, #7c79f2);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 16px 34px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(40, 37, 194, 0.35);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.wl-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(40, 37, 194, 0.45); }
+.wl-cta:active { transform: translateY(0); }
+
+@media (max-width: 640px) {
+  .wl-cta { width: 100%; }
+}
+
+/* the focused join page — compact head, no billboard */
+.wl-joinhead { display: grid; gap: 10px; justify-items: start; padding: 8px 0 18px; }
+.wl-joinhead h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.wl-home {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--qs-text-2, #9a9aa8);
+  text-decoration: none;
+}
+.wl-home:hover { color: #fff; }
