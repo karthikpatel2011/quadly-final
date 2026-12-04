@@ -1,0 +1,359 @@
+/* The waitlist hero — the 21st.dev WaitlistHero feel, ported to plain CSS
+   + this repo's tokens. Full-screen dark stage, three slow-spinning rings
+   in perspective, content anchored bottom, pill email form, confetti. */
+
+.wlh-page {
+  position: relative;
+  min-height: 100vh;
+  background: #09090b;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+/* ---------- the spinning decorative stage ---------- */
+
+.wlh-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  perspective: 1200px;
+  transform: perspective(1200px) rotateX(15deg);
+  transform-origin: center bottom;
+  overflow: hidden;
+}
+
+.wlh-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(124, 121, 242, 0.35) 0deg 8deg,
+    rgba(124, 121, 242, 0.06) 8deg 22deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 56px), #000 calc(100% - 55px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 56px), #000 calc(100% - 55px));
+}
+
+.wlh-ring--back {
+  width: 1900px;
+  height: 1900px;
+  margin: -950px 0 0 -950px;
+  opacity: 0.5;
+  animation: wlh-spin 70s linear infinite;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 90px), #000 calc(100% - 89px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 90px), #000 calc(100% - 89px));
+}
+
+.wlh-ring--mid {
+  width: 1100px;
+  height: 1100px;
+  margin: -550px 0 0 -550px;
+  opacity: 0.6;
+  animation: wlh-spin-reverse 55s linear infinite;
+}
+
+.wlh-ring--front {
+  width: 760px;
+  height: 760px;
+  margin: -380px 0 0 -380px;
+  opacity: 0.8;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(91, 140, 255, 0.5) 0deg 6deg,
+    rgba(91, 140, 255, 0.08) 6deg 18deg
+  );
+  animation: wlh-spin 42s linear infinite;
+}
+
+@keyframes wlh-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes wlh-spin-reverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.wlh-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, #09090b 10%, rgba(9, 9, 11, 0.82) 42%, transparent 100%);
+}
+
+/* ---------- layout ---------- */
+
+.wlh-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 26px;
+}
+
+.wlh-top { display: flex; align-items: center; justify-content: space-between; }
+.wlh-brand {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: #fff;
+}
+.wlh-home { font-size: 12px; font-weight: 600; color: #9494a5; text-decoration: none; }
+.wlh-home:hover { color: #fff; }
+
+.wlh-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-bottom: 7vh;
+  text-align: center;
+}
+
+.wlh-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2825c2, #7c79f2);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: 0 12px 32px rgba(40, 37, 194, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  margin-bottom: 6px;
+}
+
+.wlh-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 7vw, 64px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.wlh-title__proof {
+  background: linear-gradient(135deg, #7c79f2, #b3b1ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wlh-sub { margin: -4px 0 0; font-size: 16px; font-weight: 500; color: #9494a5; }
+
+.wlh-count { margin: 0; font-size: 12.5px; color: #9494a5; }
+.wlh-count b { color: #d6d6e4; }
+
+/* ---------- the pill form ---------- */
+
+.wlh-formzone { position: relative; width: 100%; max-width: 460px; margin-top: 10px; min-height: 60px; }
+
+.wlh-confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  max-width: 130vw;
+  height: 600px;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.wlh-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.wlh-pill {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 999px;
+  background: #1c1c22;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 44px rgba(0, 0, 0, 0.55);
+  padding: 6px;
+  transition: box-shadow 200ms ease;
+}
+.wlh-pill:focus-within { box-shadow: inset 0 0 0 1px rgba(124, 121, 242, 0.7), 0 18px 44px rgba(0, 0, 0, 0.55); }
+
+.wlh-pill input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  padding: 12px 10px 12px 16px;
+}
+.wlh-pill input::placeholder { color: #6b6b7c; }
+.wlh-pill input:disabled { opacity: 0.6; }
+
+.wlh-pill button {
+  flex: none;
+  border: none;
+  border-radius: 999px;
+  background: #5b8cff;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 26px;
+  cursor: pointer;
+  min-width: 132px;
+  transition: filter 150ms ease, transform 100ms ease;
+}
+.wlh-pill button:hover:not(:disabled) { filter: brightness(1.12); }
+.wlh-pill button:active:not(:disabled) { transform: scale(0.97); }
+.wlh-pill button:disabled { cursor: wait; }
+
+.wlh-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  animation: wlh-rotate 0.8s linear infinite;
+}
+@keyframes wlh-rotate { to { transform: rotate(360deg); } }
+
+.wlh-error { margin: 10px 0 0; font-size: 12.5px; font-weight: 600; color: #ff7b72; }
+
+/* ---------- the success state ---------- */
+
+.wlh-success {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  animation: wlh-pulse 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+    wlh-glow 2s ease-in-out infinite;
+}
+
+.wlh-success__check {
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 3px;
+}
+.wlh-checkmark {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: wlh-draw 0.4s ease-out 0.25s forwards;
+}
+.wlh-success__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(110, 231, 183, 0.8);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  animation: wlh-ringout 0.8s ease-out forwards;
+}
+.wlh-success__ring--late { animation-delay: 0.18s; }
+
+@keyframes wlh-pulse {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.08); }
+  70% { transform: scale(0.96); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes wlh-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+  50% { box-shadow: 0 0 60px rgba(16, 185, 129, 0.75), 0 0 100px rgba(16, 185, 129, 0.4); }
+}
+@keyframes wlh-draw { to { stroke-dashoffset: 0; } }
+@keyframes wlh-ringout {
+  0% { transform: translate(-50%, -50%) scale(0.85); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+}
+
+.wlh-joinedline { margin: 0; font-size: 13.5px; color: #c9c9dc; }
+.wlh-joinedline b { color: #fff; }
+
+.wlh-invite {
+  width: 100%;
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.07);
+  padding: 13px 15px;
+  display: grid;
+  gap: 8px;
+  animation: wlh-rise 0.5s ease 0.55s backwards;
+}
+.wlh-invite__label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: #6ee7b7; }
+.wlh-invite__row { display: flex; gap: 8px; }
+.wlh-invite__row input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  background: rgba(9, 9, 11, 0.7);
+  color: #d6d6e4;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  padding: 9px 12px;
+}
+.wlh-invite__row button {
+  flex: none;
+  border: none;
+  border-radius: 9px;
+  background: #10b981;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 0 16px;
+  cursor: pointer;
+}
+.wlh-invite__row button.copied { background: #059669; }
+.wlh-invite__hint { margin: 0; font-size: 11.5px; color: #9494a5; }
+
+@keyframes wlh-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- footer + reduced motion + mobile ---------- */
+
+.wlh-foot { margin: 0; font-size: 11.5px; color: #6b6b7c; font-family: ui-monospace, monospace; }
+
+@media (max-width: 640px) {
+  .wlh-shell { padding: 18px 18px 22px; }
+  .wlh-pill { flex-direction: column; padding: 8px; gap: 8px; }
+  .wlh-pill input { text-align: center; padding: 13px 12px; }
+  .wlh-pill button { width: 100%; }
+  .wlh-ring--back { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wlh-ring, .wlh-spinner { animation: none; }
+  .wlh-success, .wlh-checkmark, .wlh-success__ring, .wlh-invite { animation: none; }
+  .wlh-checkmark { stroke-dashoffset: 0; }
+}
