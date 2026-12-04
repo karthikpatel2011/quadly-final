@@ -2,9 +2,6 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../../lib/api.js';
 import './waitlist.css';
 
-const GRAD_YEARS = ['2027', '2028', '2029', '2030', '2031', '2032'];
-const BRANCHES = ['CSE', 'IT', 'AI', 'Cybersecurity', 'Other'];
-const INTERESTS = ['Software', 'Cybersecurity', 'AI'];
 
 const FEATURES = [
   {
@@ -42,22 +39,12 @@ const FEATURES = [
 ];
 
 const EMPTY_FORM = {
-  name: '',
   email: '',
-  college: '',
-  gradYear: '',
-  branch: '',
-  interest: '',
 };
 
 function validate(form) {
   const errors = {};
-  if (form.name.trim().length < 2) errors.name = 'Enter your full name.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) errors.email = 'That email doesn’t look right.';
-  if (form.college.trim().length < 2) errors.college = 'Which college are you from?';
-  if (!GRAD_YEARS.includes(form.gradYear)) errors.gradYear = 'Pick your graduation year.';
-  if (!BRANCHES.includes(form.branch)) errors.branch = 'Pick your branch.';
-  if (!INTERESTS.includes(form.interest)) errors.interest = 'Pick what you want to build in.';
   return errors;
 }
 
@@ -191,78 +178,21 @@ export default function WaitlistPage() {
                 aria-hidden="true"
               />
 
-              <div className="wl-field">
-                <label htmlFor="wl-name">Full name</label>
-                <input id="wl-name" type="text" value={form.name} onChange={set('name')} placeholder="Priya Sharma" autoComplete="name" />
-                {errors.name && <div className="wl-error">{errors.name}</div>}
+              <div className="wl-capture">
+                <input
+                  id="wl-email"
+                  type="email"
+                  value={form.email}
+                  onChange={set('email')}
+                  placeholder="you@college.edu"
+                  autoComplete="email"
+                  aria-label="Your email"
+                />
+                <button className="wl-submit" type="submit" disabled={submitting}>
+                  {submitting ? 'Joining…' : 'Join the waitlist'}
+                </button>
               </div>
-
-              <div className="wl-field">
-                <label htmlFor="wl-email">Email</label>
-                <input id="wl-email" type="email" value={form.email} onChange={set('email')} placeholder="you@college.edu" autoComplete="email" />
-                {errors.email && <div className="wl-error">{errors.email}</div>}
-              </div>
-
-              <div className="wl-field">
-                <label htmlFor="wl-college">College</label>
-                <input id="wl-college" type="text" value={form.college} onChange={set('college')} placeholder="Your college name" />
-                {errors.college && <div className="wl-error">{errors.college}</div>}
-              </div>
-
-              <div className="wl-row">
-                <div className="wl-field">
-                  <label htmlFor="wl-year">Graduation year</label>
-                  <select id="wl-year" value={form.gradYear} onChange={set('gradYear')}>
-                    <option value="">Select year</option>
-                    {GRAD_YEARS.map((y) => (
-                      <option key={y} value={y}>
-                        {y}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.gradYear && <div className="wl-error">{errors.gradYear}</div>}
-                </div>
-                <div className="wl-field">
-                  <label htmlFor="wl-branch">Branch</label>
-                  <select id="wl-branch" value={form.branch} onChange={set('branch')}>
-                    <option value="">Select branch</option>
-                    {BRANCHES.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.branch && <div className="wl-error">{errors.branch}</div>}
-                </div>
-              </div>
-
-              <div className="wl-field">
-                <label>What do you want to build in?</label>
-                <div className="wl-pills">
-                  {INTERESTS.map((i) => (
-                    <label key={i} className="wl-pill">
-                      <input
-                        type="radio"
-                        name="wl-interest"
-                        value={i}
-                        checked={form.interest === i}
-                        onChange={() => {
-                          setForm((f) => ({ ...f, interest: i }));
-                          setErrors((prev) => ({ ...prev, interest: undefined }));
-                        }}
-                      />
-                      <span>{i}</span>
-                    </label>
-                  ))}
-                </div>
-                {errors.interest && <div className="wl-error">{errors.interest}</div>}
-              </div>
-
-              {formError && <div className="wl-error">{formError}</div>}
-
-              <button className="wl-submit" type="submit" disabled={submitting}>
-                {submitting ? 'Joining…' : 'Join the waitlist'}
-              </button>
+              {errors.email && <div className="wl-error">{errors.email}</div>}
               <p className="wl-fineprint">Founding member spots are limited. No spam — one launch email, that’s it.</p>
             </form>
           )}

@@ -503,3 +503,44 @@
   text-decoration: none;
 }
 .wl-home:hover { color: #fff; }
+
+/* the one-row email capture — the whole form is one email, that's all */
+.wl-formcard form { width: 100%; }
+.wl-capture {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.wl-capture input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--qs-elevated-border, #2a2a36);
+  background: var(--color-page, #0a0a10);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+.wl-capture input:focus-visible { outline: 2px solid var(--qs-accent, #7c79f2); outline-offset: 1px; }
+.wl-capture .wl-submit {
+  flex: none;
+  width: auto;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2825c2, #7c79f2);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 0 26px;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.wl-capture .wl-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(40, 37, 194, 0.4); }
+.wl-capture .wl-submit:disabled { opacity: 0.6; cursor: wait; }
+
+@media (max-width: 560px) {
+  .wl-capture { flex-direction: column; }
+  .wl-capture .wl-submit { padding: 14px 26px; }
+}

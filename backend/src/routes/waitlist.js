@@ -10,18 +10,20 @@ const router = Router();
 const BRANCHES = ['CSE', 'IT', 'AI', 'Cybersecurity', 'Other'];
 const INTERESTS = ['Software', 'Cybersecurity', 'AI'];
 
+// Email-only join (pre-launch): the rest stays optional so the old admin
+// columns keep working, but the student only ever types one thing.
 const JoinSchema = z.object({
-  name: z.string().trim().min(2, 'Enter your full name.').max(80),
   email: z
     .string()
     .trim()
     .toLowerCase()
     .email('That email doesn’t look right.')
     .max(160),
-  college: z.string().trim().min(2, 'Which college are you from?').max(120),
-  gradYear: z.coerce.number().int().min(2027).max(2033, 'Pick your graduation year.'),
-  branch: z.enum(BRANCHES, { error: 'Pick your branch.' }),
-  interest: z.enum(INTERESTS, { error: 'Pick what you want to build in.' }),
+  name: z.string().trim().max(80).optional().default(''),
+  college: z.string().trim().max(120).optional().default(''),
+  gradYear: z.coerce.number().int().min(2020).max(2040).optional().default(0),
+  branch: z.string().max(40).optional().default('Other'),
+  interest: z.string().max(40).optional().default(''),
   ref: z.string().trim().max(24).optional().default(''),
   company_website: z.string().optional().default(''), // honeypot — humans never fill this
 });
