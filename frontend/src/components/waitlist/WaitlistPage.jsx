@@ -1,7 +1,53 @@
 import { useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../lib/api.js';
+import Logo from '../Logo.jsx';
 import './waitlist.css';
 import './waitlist-hero.css';
+
+// The ecosystem that surrounds the proof — mail, colleges, companies, cloud.
+// Neutral inline icons (no third-party trademarks), orbiting the Quadly logo.
+const ORBIT_ICONS = {
+  mail: (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 7l9 6 9-6" />
+    </svg>
+  ),
+  college: (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M3 9l9-5 9 5-9 5-9-5z" />
+      <path d="M7 11.5V16c0 1 2.2 2.4 5 2.4s5-1.4 5-2.4v-4.5" />
+    </svg>
+  ),
+  company: (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3" y="8" width="18" height="12" rx="2" />
+      <path d="M9 8V6a3 3 0 016 0v2M3 13h18" />
+    </svg>
+  ),
+  cloud: (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M6 18a4 4 0 01-.4-8A6 6 0 0117.6 9a3.5 3.5 0 01.4 7H6z" />
+    </svg>
+  ),
+  code: (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
+    </svg>
+  ),
+  database: (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+      <path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+    </svg>
+  ),
+  shield: (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  ),
+};
 
 /* The pre-launch waitlist hero — the 21st.dev WaitlistHero ported to this
    repo's rules: plain JSX + tokens (no TS, no Tailwind), the decorative
@@ -110,22 +156,48 @@ export default function WaitlistPage() {
 
   return (
     <main className="wlh-page">
-      {/* the spinning stage — three CSS rings, perspective-tilted */}
+      {/* the orbiting ecosystem — mail, colleges, companies, cloud */}
       <div className="wlh-stage" aria-hidden="true">
-        <div className="wlh-ring wlh-ring--back" />
-        <div className="wlh-ring wlh-ring--mid" />
-        <div className="wlh-ring wlh-ring--front" />
+        <div className="wlh-orbit wlh-orbit--back">
+          {[['mail', 0], ['college', 90], ['company', 180], ['cloud', 270]].map(([icon, a]) => (
+            <div key={icon + a} className="wlh-orbit__pos" style={{ '--a': a + 'deg', '--r': '46vmax' }}>
+              <div className="wlh-orbit__steady"><div className="wlh-orbit__spin">
+                <span className="wlh-tile wlh-tile--dim">{ORBIT_ICONS[icon]}</span>
+              </div></div>
+            </div>
+          ))}
+        </div>
+        <div className="wlh-orbit wlh-orbit--mid">
+          {[['database', 30], ['mail', 120], ['code', 210], ['company', 300]].map(([icon, a]) => (
+            <div key={icon + a} className="wlh-orbit__pos" style={{ '--a': a + 'deg', '--r': '30vmax' }}>
+              <div className="wlh-orbit__steady"><div className="wlh-orbit__spin">
+                <span className="wlh-tile">{ORBIT_ICONS[icon]}</span>
+              </div></div>
+            </div>
+          ))}
+        </div>
+        <div className="wlh-orbit wlh-orbit--front">
+          {[['mail', 60], ['college', 180], ['shield', 300]].map(([icon, a]) => (
+            <div key={icon + a} className="wlh-orbit__pos" style={{ '--a': a + 'deg', '--r': '18vmax' }}>
+              <div className="wlh-orbit__steady"><div className="wlh-orbit__spin">
+                <span className="wlh-tile wlh-tile--hot">{ORBIT_ICONS[icon]}</span>
+              </div></div>
+            </div>
+          ))}
+        </div>
       </div>
       <div className="wlh-fade" aria-hidden="true" />
 
       <div className="wlh-shell">
         <div className="wlh-top">
-          <div className="wlh-brand">QUADLY</div>
+          <Logo className="wlh-brandlogo" />
           <a className="wlh-home" href="/">← Back to the landing</a>
         </div>
 
         <div className="wlh-content">
-          <div className="wlh-icon" aria-hidden="true">Q</div>
+          <div className="wlh-icon" aria-hidden="true">
+            <img src="/art/quadly-logo.png" alt="" />
+          </div>
 
           <h1 className="wlh-title">
             Resume is dead.
