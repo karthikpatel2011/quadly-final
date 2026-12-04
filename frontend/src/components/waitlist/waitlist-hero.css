@@ -51,17 +51,16 @@
 .wlh-tile {
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
-  margin: -29px 0 0 -29px;
-  border-radius: 15px;
-  background: #141419;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #b9b9cc;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
 }
-.wlh-tile--dim { opacity: 0.5; }
-.wlh-tile--hot { color: #8fb0ff; border-color: rgba(124, 121, 242, 0.4); background: #101018; }
+.wlh-tile--dim { opacity: 0.55; }
+.wlh-tile--hot { border-color: rgba(124, 121, 242, 0.5); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 26px rgba(124, 121, 242, 0.28); }
 
 .wlh-fade {
   position: absolute;
