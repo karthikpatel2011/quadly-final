@@ -6,12 +6,13 @@ import Logo from '../Logo.jsx';
 /* Hero: black nav + rounded blue panel; the demo video is the panel content —
    silent ambient loop until clicked, then it replays from the start with sound,
    in place. Nothing else is layered on it. */
-export default function HeroSection() {
+export default function HeroSection({ waitlist = false }) {
   const reelRef = useRef(null);
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
+    if (waitlist) return; // pre-launch: nobody is signed in, the product is hidden
     try { setSignedIn(Boolean(localStorage.getItem('quadly:token'))); } catch { /* ignore */ }
-  }, []);
+  }, [waitlist]);
   const playDemo = () => {
     const v = reelRef.current;
     if (!v) return;
@@ -34,14 +35,17 @@ export default function HeroSection() {
         </ul>
 
         <div className="hero-nav__right">
-          {signedIn ? (
-            <Button variant="primary" size="sm" href="/app">Open Dashboard →</Button>
-          ) : (
-            <>
-              <a className="hero-nav__login" href="/join">Login</a>
-              <Button variant="primary" size="sm" href="/join">Join Waitlist</Button>
-            </>
-          )}
+          {waitlist ? (
+              <>
+                <a className="hero-nav__login" href="/join">Join waitlist</a>
+                <Button variant="primary" size="sm" href="/join">Join Waitlist</Button>
+              </>
+            ) : (
+              <>
+                <a className="hero-nav__login" href="/join">Login</a>
+                <Button variant="primary" size="sm" href="/join">Join Waitlist</Button>
+              </>
+            )}
         </div>
       </nav>
 

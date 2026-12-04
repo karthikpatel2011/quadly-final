@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import WaitlistApp from './components/waitlist/WaitlistApp.jsx';
+import WaitlistPage from './components/waitlist/WaitlistPage.jsx';
+import WaitlistAdminPage from './components/waitlist/WaitlistAdminPage.jsx';
 import './components/waitlist/waitlist.css';
 import HeroSection from './components/sections/hero-section.jsx';
 import WorkflowSection from './components/sections/workflow-section.jsx';
@@ -44,6 +45,18 @@ function pageFromLocation() {
 // The full Quadly product (landing, join, app, admin, marketing pages).
 // Kept verbatim behind the WAITLIST_ONLY gate — the pre-launch App below
 // decides which shell runs.
+// The pre-launch face: the existing landing page, its login/dashboard
+// buttons swapped for Join-waitlist ones. The form itself lives at /join.
+function Landing({ waitlist = false }) {
+  return (
+    <>
+      {SECTIONS.map(([name, Section]) =>
+        name === 'hero' ? <HeroSection key={name} waitlist={waitlist} /> : <Section key={name} />,
+      )}
+    </>
+  );
+}
+
 function PlatformApp() {
   const [page, setPage] = useState(pageFromLocation);
 
@@ -181,6 +194,11 @@ export default function App() {
   }, []);
 
   if (mode === null) return <Splash />;
-  if (mode === 'waitlist') return <WaitlistApp />;
+  if (mode === 'waitlist') {
+    const path = pageFromLocation();
+    if (path === 'quadly-admin') return <WaitlistAdminPage />;
+    if (path === 'join') return <WaitlistPage />;
+    return <Landing waitlist />;
+  }
   return <PlatformApp />;
 }
