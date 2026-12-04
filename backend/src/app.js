@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'node:path';
+import { existsSync } from 'node:fs';
 import healthRoutes from './routes/health.js';
 import authRoutes from './routes/auth.js';
 import onboardingRoutes from './routes/onboarding.js';
@@ -40,6 +42,10 @@ const WAITLIST_ONLY = process.env.WAITLIST_ONLY !== 'false';
 export function createApp() {
   const app = express();
 
+  // Production sits behind a reverse proxy (Caddy/Nginx) — without this the
+  // waitlist rate limiter would see the proxy's IP, not the student's.
+  app.set('trust proxy', 1);
+
   app.use(cors());
   app.use(express.json());
 
@@ -70,6 +76,25 @@ export function createApp() {
   app.use('/api', homeRoutes);
   app.use('/api/personalize', personalizeRoutes);
   app.use('/api/opportunities', opportunitiesRoutes);
+  }
+
+  // ---- production frontend ----
+  // In dev Vite serves the frontend on 5173 and this block is skipped
+  // (no dist). In production the built SPA is served here, and every
+  // non-/api GET falls back to index.html — clean-path routing needs it.
+  const DIST = path.resolve(import.meta.dirname, '../../frontend/dist');
+  if (existsSync(DIST)) {
+    app.use(express.static(DIST, {
+      index: false,
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('index.html')) res.setHeader('Cache-Control', 'no-store');
+      },
+    }));
+    // Express 5 path syntax: a use() middleware, not the '*' wildcard
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' || req.path.startsWith('/api/')) return next();
+      res.sendFile(path.join(DIST, 'index.html'));
+    });
   }
 
   // Any /api path no route handled answers as JSON, never an HTML error page
