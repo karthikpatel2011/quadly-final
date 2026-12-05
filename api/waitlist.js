@@ -1,7 +1,7 @@
 // POST /api/waitlist — the join. Email-only on the wire; every answer is
 // validated and stored server-side (Supabase). Honeypot + duplicate
 // handling + referral bump included.
-const { sb, HEADERS, norm, findByEmail, findByCode, countExact, makeReferralCode, positionOf, EMAIL_RE } = require('../_lib/waitlist-db');
+const { sb, HEADERS, norm, findByEmail, findByCode, countExact, makeReferralCode, positionOf, EMAIL_RE } = require('./_lib/waitlist-db');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only.' });

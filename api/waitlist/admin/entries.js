@@ -1,5 +1,5 @@
 // GET /api/waitlist/admin/entries — password-guarded list for the admin page.
-const { sb, HEADERS } = require('../../../_lib/waitlist-db');
+const { sb, HEADERS } = require('../../_lib/waitlist-db');
 
 module.exports = async (req, res) => {
   const expected = process.env.WAITLIST_ADMIN_PASSWORD || '';

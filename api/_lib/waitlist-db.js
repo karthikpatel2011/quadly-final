@@ -14,7 +14,11 @@ const HEADERS = {
 const norm = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 
 async function sb(path, options = {}) {
-  const res = await fetch(`${URL}/rest/v1/${path}`, { headers: HEADERS, ...options });
+  const { headers: extra, ...rest } = options;
+  const res = await fetch(`${URL}/rest/v1/${path}`, {
+    ...rest,
+    headers: { ...HEADERS, ...(extra || {}) }, // merge — never drop the auth
+  });
   if (!res.ok) {
     const text = await res.text().catch(() => '');
     throw new Error(`supabase ${res.status}: ${text.slice(0, 200)}`);
