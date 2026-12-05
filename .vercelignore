@@ -1,0 +1,16 @@
+# The deploy only needs: frontend source, api/ functions, vercel.json.
+# Everything heavy stays out of the upload.
+node_modules
+backend
+companies
+unslop
+.court
+docs
+design-intelligence
+research
+frontend/dist
+frontend/node_modules
+supabase
+*.log
+*.png
+!frontend/public/**
