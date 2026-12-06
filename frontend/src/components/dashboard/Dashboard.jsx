@@ -8,6 +8,11 @@ import PlaceholderPage from './PlaceholderPage.jsx';
 import Home from './Home.jsx';
 import LearnPage from './LearnPage.jsx';
 import { PracticeHome, LabsPage, SocShiftPage, IncidentPage, CommandTrainerPage } from './practice/Benches.jsx';
+import IncidentRoom from './practice/IncidentRoom.jsx';
+import DrillPage from './practice/DrillPage.jsx';
+import PostmortemPage from './practice/PostmortemPage.jsx';
+import RecordPage from './practice/RecordPage.jsx';
+import NightsHome from './practice/PracticeHome.jsx';
 
 /* Signed-in dashboard shell: a fixed 200px left rail with the seven real
    sections (Home, Learn, Practice, Projects, Community, Jobs, Profile).
@@ -39,11 +44,18 @@ const NAV_ITEMS = [
 const NAV_LABELS = Object.fromEntries(
   NAV_ITEMS.flatMap((n) => [[n.id, n.label], ...(n.children || []).map((c) => [c.id, c.label])]),
 );
+Object.assign(NAV_LABELS, {
+  'practice/incident': 'Incident room',
+  'practice/postmortem': 'Incident report',
+  'practice/record': 'Proof record',
+  'practice/drill': 'Nightly drill',
+});
 const ROUTES = new Set(Object.keys(NAV_LABELS));
 
 function routeFromLocation() {
   const sub = window.location.pathname.replace(/\/+$/, '').replace(/^\/app\/?/, '');
   if (sub === 'learn' || sub.startsWith('learn/')) return 'learn'; // the path + its step pages
+  if (sub === 'practice' || sub.startsWith('practice/')) return sub; // the nights + benches
   return ROUTES.has(sub) ? sub : 'home';
 }
 
@@ -358,7 +370,11 @@ export default function Dashboard() {
         <main className="qd-home">
           {route === 'home' ? <Home />
             : route === 'learn' ? <LearnPage />
-            : route === 'practice' ? <PracticeHome goto={(p) => { window.history.pushState({}, '', p); window.dispatchEvent(new PopStateEvent('popstate')); }} />
+            : route === 'practice' ? <NightsHome />
+            : route === 'practice/incident' ? <IncidentRoom />
+            : route === 'practice/drill' ? <DrillPage />
+            : route === 'practice/postmortem' ? <PostmortemPage />
+            : route === 'practice/record' ? <RecordPage />
             : route === 'practice/labs' ? <LabsPage />
             : route === 'practice/soc-shift' ? <SocShiftPage />
             : route === 'practice/incident-week' ? <IncidentPage />
