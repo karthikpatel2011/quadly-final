@@ -169,106 +169,86 @@ export default function JoinPage({ inviteCode = null }) {
   };
 
   return (
-    <main className="join-page">
-      <div className="join-card join-card--photo">
-        <img className="join-bg" src="/art/join-meadow.png" alt="" aria-hidden="true" />
-        <div className="join-glass">
-          <header className="join-topbar">
-            <a className="join-logo" href="/" aria-label="Quadly home"><Logo /></a>
-          </header>
+    <main className="join-fs">
+      <img className="join-fs__bg" src="/art/join-meadow.png" alt="" aria-hidden="true" />
+      <div className="join-fs__tint" aria-hidden="true" />
 
-          {invite && (
-            <p className="qd-iv-capsnote" role="note">
-              <b>You’ve been invited to a Quadly squad</b> (code {invite}). Create your account — we’ll put the code back in when you reach the squad page.
-            </p>
+      <div className="join-fs__top">
+        <a className="join-fs__brand" href="/" aria-label="Quadly home"><Logo /></a>
+        <a className="join-fs__home" href="/">← Back to the landing</a>
+      </div>
+
+      <div className="join-fs__mid">
+        <h1 className="join-fs__title">{mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
+        <p className="join-fs__sub">{mode === 'login' ? 'Log in to continue to Quadly.' : 'Register your account and get started.'}</p>
+
+        {invite && (
+          <p className="join-fs__invite" role="note">
+            <b>You’ve been invited to a Quadly squad</b> (code {invite}). We’ll put the code back in when you reach the squad page.
+          </p>
+        )}
+
+        <form className="join-fs__form" onSubmit={onSubmit} onInput={() => setErrField(null)} noValidate>
+          <label className={`join-fs__field ${errField === 'email' ? 'has-error' : ''}`}>
+            <span className="join-fs__label">Email</span>
+            <input name="email" type="email" placeholder="you@college.edu" autoComplete="email" />
+          </label>
+
+          <label className={`join-fs__field ${errField === 'password' ? 'has-error' : ''}`}>
+            <span className="join-fs__labelrow">
+              <span className="join-fs__label">Password</span>
+              {mode === 'login' && (
+                <button type="button" className="join-fs__forgot" onClick={forgot}>Forgot password?</button>
+              )}
+            </span>
+            <span className="join-fs__wrap">
+              <input
+                name="password"
+                type={showPw ? 'text' : 'password'}
+                placeholder={mode === 'signup' ? 'Create a password' : 'Your password'}
+                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+              />
+              <button
+                type="button"
+                className={`join-fs__eye ${showPw ? 'is-off' : ''}`}
+                onClick={() => setShowPw(!showPw)}
+                aria-label={showPw ? 'Hide password' : 'Show password'}
+              >
+                <EyeIcon />
+              </button>
+            </span>
+          </label>
+
+          {mode === 'signup' && (
+            <label className={`join-fs__field ${errField === 'confirm' ? 'has-error' : ''}`}>
+              <span className="join-fs__label">Confirm password</span>
+              <span className="join-fs__wrap">
+                <input
+                  name="confirm"
+                  type={showPw ? 'text' : 'password'}
+                  placeholder="Repeat your password"
+                  autoComplete="new-password"
+                />
+              </span>
+            </label>
           )}
 
-          <div className="join-form-area" ref={formRef}>
-            <div className="join-seg" data-mode={mode} role="tablist" aria-label="Choose a mode">
-              <span className="join-seg__thumb" aria-hidden="true" />
-              <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'is-on' : ''} onClick={() => switchMode('login')}>
-                Log in
-              </button>
-              <button type="button" role="tab" aria-selected={mode === 'signup'} className={mode === 'signup' ? 'is-on' : ''} onClick={() => switchMode('signup')}>
-                Try Now
-              </button>
-            </div>
+          <button type="submit" className={`join-fs__btn ${status === 'done' ? 'is-done' : ''}`} disabled={status === 'loading'}>
+            {status === 'loading' ? (
+              <span className="join-fs__spinner" aria-label="One moment" />
+            ) : (mode === 'signup' ? 'Try Now' : 'Log in')}
+          </button>
 
-            {mode === 'login' && <h1 className="join-hi">Welcome back</h1>}
+          {msg ? <p key={msg} className={`join-fs__msg is-${status}`} role="status">{msg}</p> : null}
+        </form>
 
-            <form className="join-fields" onSubmit={onSubmit} onInput={() => setErrField(null)} noValidate>
-              <label className={`join-field ${errField === 'email' ? 'has-error' : ''}`}>
-                <span className="join-label">Email</span>
-                <input name="email" type="email" placeholder="Your email address" autoComplete="email" />
-              </label>
-
-              <label className={`join-field ${errField === 'password' ? 'has-error' : ''}`}>
-                <span className="join-label-row">
-                  <span className="join-label">Password</span>
-                  {mode === 'login' && (
-                    <button type="button" className="join-link" onClick={forgot}>Forgot password?</button>
-                  )}
-                </span>
-                <span className="join-input-wrap">
-                  <input
-                    name="password"
-                    type={showPw ? 'text' : 'password'}
-                    placeholder={mode === 'signup' ? 'Create a password' : 'Your password'}
-                    autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  />
-                  <button
-                    type="button"
-                    className={`join-eye ${showPw ? 'is-off' : ''}`}
-                    onClick={() => setShowPw(!showPw)}
-                    aria-label={showPw ? 'Hide password' : 'Show password'}
-                  >
-                    <EyeIcon />
-                  </button>
-                </span>
-              </label>
-
-              {mode === 'signup' && (
-                <label className={`join-field ${errField === 'confirm' ? 'has-error' : ''}`}>
-                  <span className="join-label">Confirm password</span>
-                  <input
-                    name="confirm"
-                    type={showPw ? 'text' : 'password'}
-                    placeholder="Repeat your password"
-                    autoComplete="new-password"
-                  />
-                </label>
-              )}
-
-              <button type="submit" className={`join-btn ${status === 'done' ? 'is-done' : ''}`} disabled={status === 'loading'}>
-                {status === 'loading' ? (
-                  <span className="join-dots" aria-label="Submitting"><i /><i /><i /></span>
-                ) : status === 'done' ? (
-                  <>
-                    <svg className="join-check" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M4 12.5l5 5L20 6.5" />
-                    </svg>
-                    You&rsquo;re in
-                  </>
-                ) : (mode === 'signup' ? 'Try Now' : 'Log in')}
-              </button>
-
-              {msg ? <p key={msg} className={`join-status join-status--${status}`} role="status">{msg}</p> : null}
-              {status === 'done' && mode === 'signup' && (
-                <a className="join-next" href="/onboarding">
-                  Continue to setup →
-                </a>
-              )}
-            </form>
-
-            <p className="join-alt">
-              {mode === 'login' ? (
-                <>Don&rsquo;t have an account? <button type="button" className="join-link" onClick={() => switchMode('signup')}>Sign up here</button> — register your account and get started.</>
-              ) : (
-                <>Already have an account? <button type="button" className="join-link" onClick={() => switchMode('login')}>Log in</button></>
-              )}
-            </p>
-          </div>
-        </div>
+        <p className="join-fs__alt">
+          {mode === 'login' ? (
+            <>Don&rsquo;t have an account? <button type="button" className="join-fs__switch" onClick={() => switchMode('signup')}>Sign up here</button> — register your account and get started.</>
+          ) : (
+            <>Already have an account? <button type="button" className="join-fs__switch" onClick={() => switchMode('login')}>Log in</button></>
+          )}
+        </p>
       </div>
     </main>
   );
