@@ -68,7 +68,9 @@ export default function HeroSection({ waitlist = false }) {
           </div>
 
           <h1 className="hero-title">
-            Cybersecurity +<br />AI automation
+            Break it. Fix it.
+            <br />
+            <span className="hero-title__hired">Get hired.</span>
           </h1>
 
           <div className="hero-intro-row">

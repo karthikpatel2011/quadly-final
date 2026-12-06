@@ -233,8 +233,8 @@
   margin: 44px 0 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 96px;
-  line-height: 1.04;
+  font-size: 72px;
+  line-height: 1.06;
   letter-spacing: -0.015em;
   color: #fff;
 }
@@ -633,6 +633,13 @@
 }
 
 /* ---------- mobile: the landing folds into one column ---------- */
+.hero-title__hired {
+  background: linear-gradient(135deg, #b3b1ff, #7c79f2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 @media (max-width: 760px) {
   /* nav: logo + one CTA; the secondary links fold away */
   .hero-nav { height: 64px; padding: 0 16px; }
