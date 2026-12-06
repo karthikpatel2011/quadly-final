@@ -6,12 +6,6 @@ import Logo from '../Logo.jsx';
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
-const QUOTES = [
-  { text: 'You do not need a brand-name college. You need ninety honest days.', by: 'Quadly Coach' },
-  { text: 'Small daily tasks beat all-night sprints — consistency is the shortcut.', by: 'Quadly Coach' },
-  { text: 'Run AI before it runs you — judge every answer it hands you.', by: 'Quadly Coach' },
-];
-
 function EyeIcon() {
   return (
     <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
@@ -33,9 +27,9 @@ export default function JoinPage({ inviteCode = null }) {
   const [status, setStatus] = useState('idle'); // idle | loading | done | error
   const [msg, setMsg] = useState('');
   const [errField, setErrField] = useState(null);
-  const [quote, setQuote] = useState(0);
-  const [leavingQuote, setLeavingQuote] = useState(null);
-  const quoteRef = useRef(0);
+
+
+
   const cardRef = useRef(null);
   const formRef = useRef(null);
 
@@ -53,23 +47,7 @@ export default function JoinPage({ inviteCode = null }) {
     return () => ctx.revert();
   }, []);
 
-  // Rotating quote — exits left, new one slides in from the right (CSS only).
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setLeavingQuote(quoteRef.current);
-      const next = (quoteRef.current + 1) % QUOTES.length;
-      quoteRef.current = next;
-      setQuote(next);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
 
-  // Drop the exiting slide once its exit animation has played.
-  useEffect(() => {
-    if (leavingQuote === null) return undefined;
-    const t = setTimeout(() => setLeavingQuote(null), 700);
-    return () => clearTimeout(t);
-  }, [leavingQuote]);
 
   const switchMode = (next) => {
     if (next === mode || status === 'loading') return;
@@ -191,20 +169,22 @@ export default function JoinPage({ inviteCode = null }) {
   };
 
   return (
-    <main className="join-page" ref={cardRef}>
-      <div className="join-card">
-        <section className="join-left">
-          <header className="join-topbar join-fade">
+    <main className="join-page">
+      <div className="join-card join-card--photo">
+        <img className="join-bg" src="/art/join-meadow.png" alt="" aria-hidden="true" />
+        <div className="join-glass">
+          <header className="join-topbar">
             <a className="join-logo" href="/" aria-label="Quadly home"><Logo /></a>
           </header>
 
           {invite && (
-            <p className="qd-iv-capsnote" role="note" style={{ marginBottom: 12 }}>
+            <p className="qd-iv-capsnote" role="note">
               <b>You’ve been invited to a Quadly squad</b> (code {invite}). Create your account — we’ll put the code back in when you reach the squad page.
             </p>
           )}
+
           <div className="join-form-area" ref={formRef}>
-            <div className="join-seg join-fade" data-mode={mode} role="tablist" aria-label="Choose a mode">
+            <div className="join-seg" data-mode={mode} role="tablist" aria-label="Choose a mode">
               <span className="join-seg__thumb" aria-hidden="true" />
               <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'is-on' : ''} onClick={() => switchMode('login')}>
                 Log in
@@ -214,14 +194,9 @@ export default function JoinPage({ inviteCode = null }) {
               </button>
             </div>
 
-            <h1 className="join-fade">{mode === 'signup' ? 'Learn cybersecurity + AI' : 'Welcome back'}</h1>
-            <p className="join-sub join-fade">
-              {mode === 'signup'
-                ? 'Create your account to start the free 90-day plan — daily tasks, squads and streaks included.'
-                : 'Log in to continue to Quadly.'}
-            </p>
+            {mode === 'login' && <h1 className="join-hi">Welcome back</h1>}
 
-            <form className="join-fields join-fade" onSubmit={onSubmit} onInput={() => setErrField(null)} noValidate>
+            <form className="join-fields" onSubmit={onSubmit} onInput={() => setErrField(null)} noValidate>
               <label className={`join-field ${errField === 'email' ? 'has-error' : ''}`}>
                 <span className="join-label">Email</span>
                 <input name="email" type="email" placeholder="Your email address" autoComplete="email" />
@@ -284,37 +259,16 @@ export default function JoinPage({ inviteCode = null }) {
                 </a>
               )}
             </form>
-          </div>
 
-          <p className="join-alt join-fade">
-            {mode === 'signup' ? (
-              <>Already have an account? <button type="button" className="join-link" onClick={() => switchMode('login')}>Log in</button></>
-            ) : (
-              <>Don&rsquo;t have an account? <button type="button" className="join-link" onClick={() => switchMode('signup')}>Try Now</button></>
-            )}
-          </p>
-        </section>
-
-        <aside className="join-right">
-          <span className="join-right__streak join-right__streak--a" aria-hidden="true" />
-          <span className="join-right__streak join-right__streak--b" aria-hidden="true" />
-
-          <figure className="join-quote">
-            <span className="join-quote__mark" aria-hidden="true">&ldquo;</span>
-            <div className="join-quote__viewport">
-              {leavingQuote !== null && (
-                <div className="join-quote__slide join-quote__slide--out" key={`out-${leavingQuote}`} aria-hidden="true">
-                  <blockquote>{QUOTES[leavingQuote].text}</blockquote>
-                  <figcaption>— {QUOTES[leavingQuote].by}</figcaption>
-                </div>
+            <p className="join-alt">
+              {mode === 'login' ? (
+                <>Don&rsquo;t have an account? <button type="button" className="join-link" onClick={() => switchMode('signup')}>Sign up here</button> — register your account and get started.</>
+              ) : (
+                <>Already have an account? <button type="button" className="join-link" onClick={() => switchMode('login')}>Log in</button></>
               )}
-              <div className="join-quote__slide join-quote__slide--in" key={`in-${quote}`}>
-                <blockquote>{QUOTES[quote].text}</blockquote>
-                <figcaption>— {QUOTES[quote].by}</figcaption>
-              </div>
-            </div>
-          </figure>
-        </aside>
+            </p>
+          </div>
+        </div>
       </div>
     </main>
   );
