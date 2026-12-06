@@ -10,7 +10,8 @@ import ShowcaseSection from './components/sections/showcase-section.jsx';
 import BackedCtaSection from './components/sections/backed-cta-section.jsx';
 import FooterSection from './components/sections/footer-section.jsx';
 import JoinPage from './components/join/JoinPage.jsx';
-import Dashboard from './components/dashboard/Dashboard.jsx';
+import IncidentScreen from './components/incident/IncidentScreen.jsx';
+import ResultPage from './components/incident/ResultPage.jsx';
 import AdminApp from './components/admin/AdminApp.jsx';
 import LegalPage from './components/legal/LegalPage.jsx';
 import AmbassadorProgram from './components/ambassador/AmbassadorProgram.jsx';
@@ -107,8 +108,14 @@ function PlatformApp() {
     return <OnboardingFlow />;
   }
 
+  // The nightly incident console — the student's home after onboarding.
+  // Sub-routes fold into the console (deep links land on the same screen).
   if (page === 'app' || page.startsWith('app/')) {
-    return <Dashboard />;
+    return <IncidentScreen />;
+  }
+
+  if (page === 'results') {
+    return <ResultPage />;
   }
 
   if (page === 'admin') {
