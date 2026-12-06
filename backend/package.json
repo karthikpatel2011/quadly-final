@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "test": "node --test --test-concurrency=1 \"tests/**/*.test.mjs\""
+    "test": "WAITLIST_ONLY=false node --test --test-concurrency=1 \"tests/**/*.test.mjs\""
   },
   "dependencies": {
     "cors": "^2.8.5",

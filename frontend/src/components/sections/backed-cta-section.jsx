@@ -37,7 +37,7 @@ export default function BackedCtaSection() {
         </div>
       </div>
 
-      <a className="backed-cta__pill" href="/join">
+      <a className="backed-cta__pill" href="/join?mode=signup">
         <span className="backed-cta__pill-glow" aria-hidden="true" />
         <span className="backed-cta__pill-text">Join the Waitlist</span>
       </a>

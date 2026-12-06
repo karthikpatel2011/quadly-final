@@ -28,7 +28,7 @@ function EyeIcon() {
 
 export default function JoinPage({ inviteCode = null }) {
   const invite = inviteCode ? inviteCode.toUpperCase() : null;
-  const [mode, setMode] = useState('signup'); // 'signup' (Try Now) | 'login'
+  const [mode, setMode] = useState(() => (new URLSearchParams(window.location.search).get('mode') === 'login' ? 'login' : 'signup')); // the landing buttons pre-select the tab
   const [showPw, setShowPw] = useState(false);
   const [status, setStatus] = useState('idle'); // idle | loading | done | error
   const [msg, setMsg] = useState('');

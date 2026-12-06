@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Button } from '../ui.jsx';
 import './hero-section.css';
 import Logo from '../Logo.jsx';
@@ -8,11 +8,7 @@ import Logo from '../Logo.jsx';
    in place. Nothing else is layered on it. */
 export default function HeroSection({ waitlist = false }) {
   const reelRef = useRef(null);
-  const [signedIn, setSignedIn] = useState(false);
-  useEffect(() => {
-    if (waitlist) return; // pre-launch: nobody is signed in, the product is hidden
-    try { setSignedIn(Boolean(localStorage.getItem('quadly:token'))); } catch { /* ignore */ }
-  }, [waitlist]);
+
   const playDemo = () => {
     const v = reelRef.current;
     if (!v) return;
@@ -35,17 +31,10 @@ export default function HeroSection({ waitlist = false }) {
         </ul>
 
         <div className="hero-nav__right">
-          {waitlist ? (
-              <>
-                <a className="hero-nav__login" href="/join">Join waitlist</a>
-                <Button variant="primary" size="sm" href="/join">Join Waitlist</Button>
-              </>
-            ) : (
-              <>
-                <a className="hero-nav__login" href="/join">Login</a>
-                <Button variant="primary" size="sm" href="/join">Join Waitlist</Button>
-              </>
-            )}
+          <>
+            <a className="hero-nav__login" href="/join?mode=login">Log In</a>
+            <Button variant="primary" size="sm" href="/join?mode=signup">Sign Up</Button>
+          </>
         </div>
       </nav>
 
@@ -81,7 +70,7 @@ export default function HeroSection({ waitlist = false }) {
             </p>
 
             <div className="hero-ctas">
-              <Button variant="dark" size="md" href="/join">Join Waitlist →</Button>
+              <Button variant="dark" size="md" href="/join?mode=signup">Sign Up →</Button>
             </div>
           </div>
 

@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from '
 import path from 'node:path';
 import { PRACTICE_FILES, dropStudentFromCache } from '../lib/practice/store.js';
 import { USER_DATA_FILES as BENCH_FILES } from '../lib/benches.js';
+import { syncNewUser, touchLogin, syncOnboarded } from '../lib/usersdb.js';
 
 // Accounts now persist to backend/data/accounts.json (pre-beta store; the
 // documented migration target is Supabase). Passwords are salted + scrypt
@@ -79,7 +80,7 @@ router.post('/register', (req, res) => {
 
   const salt = randomBytes(16).toString('hex');
   const token = randomUUID();
-  accounts.set(email, {
+  const account = {
     salt,
     passwordHash: hashPassword(password, salt),
     onboarded: false,
@@ -87,8 +88,10 @@ router.post('/register', (req, res) => {
     dashboard: { done: {}, chat: [] },
     tokens: [token],
     createdAt: new Date().toISOString(),
-  });
+  };
+  accounts.set(email, account);
   persistAccounts();
+  syncNewUser({ ...account, email }); // the durable record in SQL — never blocks
   res.status(201).json({ ok: true, email, onboarded: false, token });
 });
 
@@ -107,6 +110,7 @@ router.post('/login', (req, res) => {
   account.tokens.push(token);
   account.tokens = account.tokens.slice(-MAX_TOKENS);
   persistAccounts();
+  touchLogin(email); // last seen, in SQL — never blocks
   res.json({ ok: true, email, onboarded: Boolean(account.onboarded), token });
 });
 
@@ -333,6 +337,7 @@ export function markOnboarded(email, profile) {
   account.onboarded = true;
   if (profile) account.profile = profile;
   persistAccounts();
+  syncOnboarded(email, account); // the user record completes in SQL
   return true;
 }
 
