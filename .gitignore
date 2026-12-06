@@ -57,3 +57,5 @@ backend/data/benches-shifts.json
 backend/data/benches-drill-attempts.json
 backend/data/benches-thm.json
 backend/data/benches-incident-runs.json
+.vercel
+.env*
