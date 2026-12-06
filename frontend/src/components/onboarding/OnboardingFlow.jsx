@@ -4,220 +4,214 @@ import { apiFetch } from '../../lib/api.js';
 import { playPing } from '../../lib/sfx.js';
 import Logo from '../Logo.jsx';
 import './onboarding.css';
+import {
+  ClaudeMark, GeminiMark, GitHubMark, ThmMark,
+  ShieldIcon, CompassIcon, BugIcon, WrenchIcon, TerminalIcon,
+  BriefcaseIcon, BadgeIcon, BookIcon, BuildingIcon, CalendarIcon, ClockIcon, MailIcon,
+} from './Icons.jsx';
 
-/* The path-based AI onboarding, Didit-structured: a numbered stepper header
-   on a deep-blue canvas, a floating dark card per step, a compulsory flow
-   with no dead ends. Steps: intro → goal → spot-the-phish micro → situation
-   → knowledge (multi-select areas + typed topics) → the AI builds a
-   personalised 5-question skill check (10s budget) → results (score, gaps,
-   feedback) → the AI compares 3 paths against the market → pick → done.
-   The dashboard gates on onboarding: no completed setup, no entry. */
+/* The post-login onboarding: five questions, one screen each, in the
+   reference's two-panel frame — the question + icon cards on the left, a
+   live preview of the plan they're building on the right. The curved
+   "carbon threads" sweep across the top of the question panel. Answers
+   save per step (draft, fails soft) and the plan is generated on finish. */
 
-const PATH_OPTIONS = {
-  cyber: {
-    goals: ['Get hired in security', 'Getting freelance side income', 'Grow into a security engineer role', 'Just exploring for now'],
-    areas: [
-      { key: 'networking', name: 'Networking' },
-      { key: 'web', name: 'Web & HTML' },
-      { key: 'linux', name: 'Linux & terminal' },
-      { key: 'scripting', name: 'Python scripting' },
-    ],
-  },
-  aiml: {
-    goals: ['Build AI products', 'Getting freelance side income', 'Automate my current work', 'Just exploring for now'],
-    areas: [
-      { key: 'prompting', name: 'Prompting & context' },
-      { key: 'python', name: 'Python basics' },
-      { key: 'data', name: 'Data & datasets' },
-      { key: 'automations', name: 'Automations & triggers' },
-    ],
-  },
-};
-
-const TRACKS = [
-  { id: 'cyber', index: '01', name: 'Cybersecurity', line: 'You defend systems — hunting what’s real in the noise. In the future, that potential only grows.' },
-  { id: 'aiml', index: '02', name: 'AI & ML', line: 'You build automations and testing — so in the future, you have the potential to build AI.' },
+// Role → the platform track + the plan's target role (the generator reads
+// target.role when it writes task titles).
+const ROLES = [
+  { id: 'Software', label: 'Software', mark: 'github', track: 'Software Engineering', planRole: 'Software engineer',
+    line: 'Ship code people can run — repos, reviews, real bugs.' },
+  { id: 'AI', label: 'AI', mark: 'gemini', track: 'AI & ML', planRole: 'AI/ML engineer',
+    line: 'Build automations and models — and verify everything they output.' },
+  { id: 'Cybersecurity', label: 'Cybersecurity', mark: 'thm', track: 'Cyber Security', planRole: 'Security engineer',
+    line: 'Defend real systems — alerts, labs, and the instinct to check twice.' },
+  { id: 'Not sure', label: 'Not sure', mark: 'compass', track: 'Not sure', planRole: null,
+    line: 'Sample both crafts for two weeks — the plan decides with you.' },
 ];
 
-// The stepper phases — numbered chips in the header, Didit-style.
-const PHASES = [
-  { id: 'goal', label: 'Goal' },
-  { id: 'micro', label: 'Quick break' },
-  { id: 'situation', label: 'Situation' },
-  { id: 'knowledge', label: 'Knowledge' },
-  { id: 'skill', label: 'Skill check' },
-  { id: 'paths', label: 'Your paths' },
+const EXPERIENCE = [
+  { id: 'never', label: 'Never fixed a bug', mark: 'bug', selfRating: 'Just starting',
+    line: 'Starting from zero — day one assumes nothing.' },
+  { id: 'few', label: 'Fixed a bug (or just a few)', mark: 'wrench', selfRating: 'Know the basics',
+    line: 'You have touched real code — we build from there.' },
+  { id: 'comfortable', label: 'Comfortable debugging', mark: 'terminal', selfRating: 'Can build small things',
+    line: 'You can read a stack trace — the missions go deeper, faster.' },
+  { id: 'withai', label: 'Fixed a bug with AI', mark: 'claude', selfRating: 'Can build small things',
+    line: 'You already work with AI — here you learn to verify it, not just trust it.' },
 ];
 
-function phaseFor(step) {
-  if (step === 'goal' || step === 'micro') return 'goal';
-  if (step === 'situation') return 'situation';
-  if (step === 'knowledge') return 'knowledge';
-  if (step === 'genq' || step.startsWith('check-')) return 'skill';
-  if (step === 'genpaths' || step === 'paths') return 'paths';
-  return null;
+const GOALS = [
+  { id: 'First job', label: 'First job', mark: 'briefcase', line: 'Everything counts down to an offer you can accept.' },
+  { id: 'Internship', label: 'Internship', mark: 'badge', line: 'A shorter arc, tuned to internship hiring windows.' },
+  { id: 'Just learning', label: 'Just learning', mark: 'book', line: 'No hiring pressure — the craft is the point.' },
+];
+
+const GRAD_YEARS = [2026, 2027, 2028, 2029, 2030, 2031, 2032];
+const REMINDER_TIMES = ['7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM', '9:00 PM', '9:30 PM', '10:00 PM', '10:30 PM', '11:00 PM'];
+
+const STEPS = ['role', 'college', 'experience', 'goal', 'reminder'];
+
+function markFor(id, size) {
+  switch (id) {
+    case 'github': return <GitHubMark size={size} />;
+    case 'gemini': return <GeminiMark size={size} />;
+    case 'thm': return <ThmMark size={size} />;
+    case 'claude': return <ClaudeMark size={size} />;
+    case 'bug': return <BugIcon size={size} />;
+    case 'wrench': return <WrenchIcon size={size} />;
+    case 'terminal': return <TerminalIcon size={size} />;
+    case 'briefcase': return <BriefcaseIcon size={size} />;
+    case 'badge': return <BadgeIcon size={size} />;
+    case 'book': return <BookIcon size={size} />;
+    case 'compass': return <CompassIcon size={size} />;
+    default: return <ShieldIcon size={size} />;
+  }
+}
+
+// The missions in the preview panel bend toward the chosen craft — the
+// student watches their plan take shape while they answer.
+function previewMissions(roleId) {
+  switch (roleId) {
+    case 'Software': return [
+      'Fix one open issue in a real repo',
+      'Write one test that fails before the fix',
+      'Ship a proof: the PR link',
+    ];
+    case 'AI': return [
+      'Wire one automation end to end',
+      'Prompt it — then verify one output',
+      'Ship a proof: repo + README',
+    ];
+    case 'Cybersecurity': return [
+      'Recon a target and log 5 open ports',
+      'Read one SOC alert and write the verdict',
+      'Ship a proof: screenshot + note',
+    ];
+    default: return [
+      'Learn one networking fundamental',
+      'Automate one boring task with AI',
+      'Ship a proof: screenshot + note',
+    ];
+  }
 }
 
 export default function OnboardingFlow() {
   const [stepIndex, setStepIndex] = useState(0);
-  const [barOpen, setBarOpen] = useState(false);
-  const [picked, setPicked] = useState(null);
-  const [answers, setAnswers] = useState({ goal: '', situation: '', knowledge: '' });
-  const [topicsText, setTopicsText] = useState('');
-  const [check, setCheck] = useState(null); // { questions, source } — built by the AI
-  const [checkPicks, setCheckPicks] = useState([]);
-  const [checkBusy, setCheckBusy] = useState(false);
-  const [checkErr, setCheckErr] = useState('');
-  const [aiPaths, setAiPaths] = useState(null); // { verdict, paths: [3], source }
-  const [pathsBusy, setPathsBusy] = useState(false);
-  const [pathsErr, setPathsErr] = useState('');
-  const [phishPick, setPhishPick] = useState(null); // the micro-quiz pick
-  const [areas, setAreas] = useState([]); // multi-select: the areas they know something about
-  const [rolePick, setRolePick] = useState(null);
-  const [save, setSave] = useState('idle');
+  const [roleChoice, setRoleChoice] = useState(null); // 'Software' | 'AI' | 'Cybersecurity' | 'Not sure'
+  const [college, setCollege] = useState('');
+  const [gradYear, setGradYear] = useState(null);
+  const [expChoice, setExpChoice] = useState(null); // 'never' | 'few' | 'comfortable' | 'withai'
+  const [goal, setGoal] = useState(null); // 'First job' | 'Internship' | 'Just learning'
+  const [reminderTime, setReminderTime] = useState(null);
+  const [reminderOn, setReminderOn] = useState(true);
+  const [email, setEmail] = useState('');
+  const [save, setSave] = useState('idle'); // idle | saving | saved | error
   const [saveMsg, setSaveMsg] = useState('');
   const stageRef = useRef(null);
 
-  const pickedTrack = picked ? TRACKS.find((t) => t.id === picked) : null;
-  const options = picked ? PATH_OPTIONS[picked] : null;
-
-  // STABLE the moment a track is picked — it never rebuilds, so no
-  // setStepIndex can ever slide against a different list.
-  const steps = useMemo(() => (
-    picked
-      ? ['intro', 'preview', 'goal', 'micro', 'situation', 'knowledge', 'genq',
-         'check-0', 'check-1', 'check-2', 'check-3', 'check-4',
-         'genpaths', 'paths', 'done']
-      : ['intro']
-  ), [picked]);
-
-  const step = steps[stepIndex] ?? 'intro';
-  const checkIndex = step.startsWith('check-') ? Number(step.split('-')[1]) : -1;
-  const currentQ = check?.questions?.[checkIndex] ?? null;
+  const step = STEPS[stepIndex];
+  const role = ROLES.find((r) => r.id === roleChoice) || null;
+  const exp = EXPERIENCE.find((x) => x.id === expChoice) || null;
 
   useEffect(() => { document.title = 'Quadly — Setup'; }, []);
 
-  // Motion: every step settles in; the bar open slides. Reduced motion gets
-  // none of it.
+  // Resume: the account email + anything already saved as a draft. A student
+  // who bookmarked mid-flow lands on their first UNANSWERED step.
+  useEffect(() => {
+    try { setEmail(localStorage.getItem('quadly:email') || ''); } catch { /* ignore */ }
+    apiFetch('/onboarding/draft')
+      .then((res) => {
+        const p = res.profile || {};
+        if (p.roleChoice) setRoleChoice(p.roleChoice);
+        if (p.college) setCollege(p.college);
+        if (p.gradYear) setGradYear(Number(p.gradYear));
+        if (p.expChoice) setExpChoice(p.expChoice);
+        if (p.goal) setGoal(p.goal);
+        if (p.reminderTime) { setReminderTime(p.reminderTime); setReminderOn(p.reminderOn !== false); }
+        else if (p.reminderOn === false) setReminderOn(false);
+        if (!res.onboarded) {
+          const idx = !p.roleChoice ? 0
+            : !(p.college && p.gradYear) ? 1
+              : !p.expChoice ? 2
+                : !p.goal ? 3
+                  : 4;
+          setStepIndex(idx);
+        }
+      })
+      .catch(() => { /* no token / no draft — a blank flow is fine */ });
+  }, []);
+
+  // Motion: each step settles in. Reduced motion gets none of it.
   useEffect(() => {
     if (!stageRef.current) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const els = stageRef.current.querySelectorAll('.ob2-step > *');
-    const tween = gsap.fromTo(els, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06, clearProps: 'all' });
+    const els = stageRef.current.querySelectorAll('.ob3-step > *');
+    const tween = gsap.fromTo(els, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', stagger: 0.05, clearProps: 'all' });
     return () => tween.kill();
   }, [stepIndex]);
 
-  useEffect(() => {
-    if (!barOpen || !stageRef.current) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const tween = gsap.from(stageRef.current.querySelectorAll('.ob2-bar__open > *'), { opacity: 0, y: -10, duration: 0.35, ease: 'power2.out', stagger: 0.06, clearProps: 'all' });
-    return () => tween.kill();
-  }, [barOpen]);
+  // The step's answer, for gating Next.
+  const answered = useMemo(() => {
+    switch (step) {
+      case 'role': return Boolean(roleChoice);
+      case 'college': return college.trim().length > 1 && Boolean(gradYear);
+      case 'experience': return Boolean(expChoice);
+      case 'goal': return Boolean(goal);
+      case 'reminder': return !reminderOn || Boolean(reminderTime);
+      default: return false;
+    }
+  }, [step, roleChoice, college, gradYear, expChoice, goal, reminderOn, reminderTime]);
 
-  function go(stepName) {
-    const i = steps.indexOf(stepName);
-    if (i >= 0) setStepIndex(i);
+  // Per-step draft save — fails soft (the local state is the source of truth
+  // until the final POST, so a revoked token loses nothing).
+  function saveDraft() {
+    const patch = {};
+    if (roleChoice) { patch.roleChoice = roleChoice; patch.track = role?.track; patch.role = role?.planRole || null; }
+    if (college.trim()) patch.college = college.trim();
+    if (gradYear) patch.gradYear = gradYear;
+    if (expChoice) { patch.expChoice = expChoice; patch.selfRating = exp?.selfRating; }
+    if (goal) patch.goal = goal;
+    if (reminderOn && reminderTime) { patch.reminderTime = reminderTime; patch.reminderOn = true; }
+    if (!reminderOn) patch.reminderOn = false;
+    apiFetch('/onboarding/draft', { method: 'POST', body: JSON.stringify(patch) }).catch(() => { /* soft */ });
   }
 
   function next() {
-    const i = steps.indexOf(step);
-    if (i < steps.length - 1) setStepIndex(i + 1);
+    if (!answered || save === 'saving') return;
+    if (step === 'reminder') { submit(); return; }
+    saveDraft();
+    setStepIndex((i) => Math.min(i + 1, STEPS.length - 1));
   }
 
   function back() {
-    const i = steps.indexOf(step);
-    if (i > 0) setStepIndex(i - 1);
+    setStepIndex((i) => Math.max(i - 1, 0));
   }
-
-  function choosePath(id) {
-    setPicked(id);
-  }
-
-  // The AI builds the personalised skill check the moment the three answers
-  // exist. The server holds itself to the 10-second budget.
-  useEffect(() => {
-    if (step !== 'genq' || check || checkBusy) return;
-    setCheckBusy(true);
-    apiFetch('/onboarding/generate-questions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ path: picked, areas, goal: answers.goal, situation: answers.situation, knowledge: answers.knowledge, topics: topicsText }),
-    })
-      .then((res) => {
-        setCheck({ questions: res.questions, source: res.source });
-        setStepIndex(steps.indexOf('check-0'));
-      })
-      .catch((err) => setCheckErr(err.message || 'The questions didn’t build — go back and try again.'))
-      .finally(() => setCheckBusy(false));
-  }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // The AI reads everything — answers, skill-check score, weak areas — and
-  // compares the 3 paths against the real market.
-  useEffect(() => {
-    if (step !== 'genpaths' || aiPaths || pathsBusy) return;
-    setPathsBusy(true);
-    const strong = [];
-    const weak = [];
-    const perArea = {};
-    (check?.questions || []).forEach((q, i) => {
-      perArea[q.area] = perArea[q.area] || { c: 0, t: 0 };
-      perArea[q.area].t += 1;
-      if (checkPicks[i] === q.answer) perArea[q.area].c += 1;
-    });
-    Object.entries(perArea).forEach(([area, v]) => {
-      (v.c / v.t >= 0.5 ? strong : weak).push(area);
-    });
-    apiFetch('/onboarding/recommend-paths', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        path: picked,
-        areas,
-        goal: answers.goal,
-        situation: answers.situation,
-        knowledge: answers.knowledge,
-        score: checkPicks.filter((p, i) => p === (check?.questions[i]?.answer)).length,
-        of: (check?.questions || []).length,
-        strong,
-        weak,
-      }),
-    })
-      .then((res) => {
-        setAiPaths(res);
-        const best = res.paths.find((p) => p.best);
-        if (best) setRolePick(best.name);
-        setStepIndex(steps.indexOf('paths'));
-      })
-      .catch((err) => setPathsErr(err.message || 'The comparison didn’t come through — go back and try again.'))
-      .finally(() => setPathsBusy(false));
-  }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function submit() {
-    if (save === 'saving') return;
+    if (save === 'saving' || save === 'saved') return;
     setSave('saving');
-    let email = null;
-    try { email = localStorage.getItem('quadly:email'); } catch { /* ignore */ }
-    const score = (check?.questions || []).reduce((n, q, i) => n + (checkPicks[i] === q.answer ? 1 : 0), 0);
-    const of = (check?.questions || []).length || 5;
     apiFetch('/onboarding', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        email,
-        path: picked,
-        goal: answers.goal,
-        situation: answers.situation,
-        knowledge: areas.length ? areas.join(', ') + (topicsText.trim() ? ' + topics: ' + topicsText.trim() : '') : (answers.knowledge || topicsText || 'Nothing yet — starting from zero'),
-        gauge: { score, of },
-        roleInterest: rolePick || 'Not set',
-        topics: topicsText,
-        checkSource: check?.source || 'fallback',
+        email: email || undefined,
+        track: role?.track || 'Not sure',
+        role: role?.planRole || null,
+        roleChoice,
+        college: college.trim() || null,
+        gradYear: gradYear || null,
+        experience: exp?.label || null,
+        expChoice,
+        selfRating: exp?.selfRating || null,
+        goal,
+        reminderTime: reminderOn ? reminderTime : null,
+        reminderOn,
+        planDays: 90,
       }),
     })
       .then(() => {
         setSave('saved');
-        playPing(); // the walk into the Home — the flow's biggest dopamine moment
-        setTimeout(() => window.location.assign('/app'), 700);
+        playPing();
+        setTimeout(() => window.location.assign('/app'), 800);
       })
       .catch((err) => {
         setSave('error');
@@ -225,388 +219,242 @@ export default function OnboardingFlow() {
       });
   }
 
-  useEffect(() => {
-    if (step === 'done' && save === 'idle') submit();
-  }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // ---- derived ----
-  const checkTotal = check?.questions?.length || 5;
-  const score = (check?.questions || []).reduce((n, q, i) => n + (checkPicks[i] === q.answer ? 1 : 0), 0);
-  const currentDiag = check?.questions?.[checkIndex] ?? null;
-  const currentPhase = phaseFor(step);
-  const currentPhaseIdx = PHASES.findIndex((p) => p.id === currentPhase);
+  const missions = previewMissions(roleChoice);
+  const isLast = stepIndex === STEPS.length - 1;
 
   return (
-    <main className="ob2">
-      {/* ---- top bar: brand + the numbered stepper + the time expectation ---- */}
-      <header className="ob2-top">
-        <a className="ob2-brand" href="/" aria-label="Quadly home"><Logo /></a>
-        <nav className="ob2-steps" aria-label="Setup progress">
-          {PHASES.map((p, i) => {
-            const state = i < currentPhaseIdx ? ' is-done' : i === currentPhaseIdx ? ' is-now' : '';
-            return (
-              <span key={p.id} className={`ob2-stepchip${state}`}>
-                <span className="ob2-stepchip__num">{i < currentPhaseIdx ? '✓' : i + 1}</span>
-                {p.label}
-              </span>
-            );
-          })}
-        </nav>
-        <span className="ob2-time">Takes ~2 minutes</span>
-      </header>
+    <main className="ob3">
+      <div className="ob3-frame">
+        {/* ================= left: the question panel ================= */}
+        <section className="ob3-left">
+          <span className="ob3-threads" aria-hidden="true">
+            <svg viewBox="0 0 640 220" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ob3-thread" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stopColor="#7c79f2" stopOpacity="0.85" />
+                  <stop offset="0.55" stopColor="#7c79f2" stopOpacity="0.22" />
+                  <stop offset="1" stopColor="#7c79f2" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="ob3-thread2" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stopColor="#ffffff" stopOpacity="0.16" />
+                  <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M-20 18 C 180 40, 380 8, 660 52" stroke="url(#ob3-thread)" strokeWidth="1.6" fill="none" />
+              <path d="M-20 44 C 190 70, 370 34, 660 86" stroke="url(#ob3-thread)" strokeWidth="1.2" fill="none" opacity="0.7" />
+              <path d="M-20 72 C 200 100, 360 64, 660 122" stroke="url(#ob3-thread)" strokeWidth="1" fill="none" opacity="0.45" />
+              <path d="M-20 30 C 200 18, 400 46, 660 20" stroke="url(#ob3-thread2)" strokeWidth="1" fill="none" />
+              <path d="M-20 58 C 210 44, 390 76, 660 60" stroke="url(#ob3-thread2)" strokeWidth="0.8" fill="none" opacity="0.7" />
+              <path d="M-20 86 C 220 78, 380 104, 660 96" stroke="url(#ob3-thread2)" strokeWidth="0.6" fill="none" opacity="0.45" />
+            </svg>
+          </span>
 
-      {/* ---- the floating card: one step at a time, Didit-style ---- */}
-      <div className="ob2-card" key={stepIndex} ref={stageRef}>
+          <header className="ob3-top">
+            <a className="ob3-brand" href="/app" aria-label="Quadly"><Logo /></a>
+            <a className="ob3-help" href="/contact">Need help?</a>
+          </header>
 
-        {/* ---- intro: the bar opens the two tracks; clicking one enters it ---- */}
-        {step === 'intro' && (
-          <section className="ob2-step" aria-label="The two tracks">
-            <p className="ob2__count">Before we start</p>
-            <h1 className="ob2__q">Two tracks. One job.</h1>
-            <p className="ob2__sub">
-              Cybersecurity has 3.5M+ open roles worldwide and AI is the
-              fastest-growing skill on record — here, you learn both by doing
-              the job.
-            </p>
+          <nav className="ob3-prog" aria-label={`Step ${stepIndex + 1} of ${STEPS.length}`}>
+            {STEPS.map((s, i) => (
+              <span key={s} className={`ob3-prog__seg${i === stepIndex ? ' is-now' : ''}${i < stepIndex ? ' is-done' : ''}`} />
+            ))}
+          </nav>
 
-            <div className="ob2-barwrap">
-              <button
-                type="button"
-                className="ob2-bar"
-                aria-expanded={barOpen}
-                onClick={() => setBarOpen(!barOpen)}
-              >
-                <span className="ob2-bar__label">The tracks</span>
-                <span className="ob2-bar__names">Cybersecurity · AI &amp; ML</span>
-                <span className="ob2-bar__toggle" aria-hidden="true">{barOpen ? '−' : '+'}</span>
-              </button>
+          <div className="ob3-stage" key={step} ref={stageRef}>
+            <div className="ob3-step">
+              <p className="ob3-count">Question {stepIndex + 1} of {STEPS.length}</p>
 
-              {barOpen && (
-                <div className="ob2-bar__open">
-                  <div className="ob2-tracks">
-                    {TRACKS.map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        aria-pressed={picked === t.id}
-                        className={`ob2-track${picked === t.id ? ' is-on' : ''}`}
-                        onClick={() => choosePath(t.id)}
-                      >
-                        <span className="ob2-track__index">{t.index}</span>
-                        <span className="ob2-track__name">{t.name}</span>
+              {/* ---- 1 · target role ---- */}
+              {step === 'role' && (
+                <>
+                  <h1 className="ob3-q">What’s your target role?</h1>
+                  <p className="ob3-sub">This bends every mission toward the job you actually want.</p>
+                  <div className="ob3-cards ob3-cards--2" role="radiogroup" aria-label="Target role">
+                    {ROLES.map((r) => (
+                      <button key={r.id} type="button" role="radio" aria-checked={roleChoice === r.id}
+                        className={`ob3-card${roleChoice === r.id ? ' is-on' : ''}`} onClick={() => setRoleChoice(r.id)}>
+                        <span className="ob3-card__top">
+                          <span className="ob3-card__icon">{markFor(r.mark, 22)}</span>
+                          <span className="ob3-card__radio" aria-hidden="true" />
+                        </span>
+                        <span className="ob3-card__label">{r.label}</span>
                       </button>
                     ))}
                   </div>
-                  {picked && (
-                    <>
-                      <p className="ob2-pickline">
-                        {TRACKS.find((t) => t.id === picked).line}
-                      </p>
-                      <button type="button" className="ob2-cta" onClick={() => go('preview')}>
-                        Start the {TRACKS.find((t) => t.id === picked).name} track →
-                      </button>
-                    </>
-                  )}
-                </div>
+                  {role && <p className="ob3-echo">{role.line}</p>}
+                </>
               )}
-            </div>
-          </section>
-        )}
 
-        {/* ---- the path preview: here's what happens next (Anchor-style) ---- */}
-        {step === 'preview' && (
-          <section className="ob2-step" aria-label="What happens next">
-            <p className="ob2__count">Your path</p>
-            <h1 className="ob2__q">Here’s what happens next.</h1>
-            <p className="ob2__sub">
-              Four short steps — about two minutes, and the dashboard opens.
-            </p>
+              {/* ---- 2 · college + graduation year ---- */}
+              {step === 'college' && (
+                <>
+                  <h1 className="ob3-q">Where are you studying?</h1>
+                  <p className="ob3-sub">Typed once — it rides on your profile, nothing else uses it.</p>
+                  <div className="ob3-fields">
+                    <label className="ob3-field">
+                      <span className="ob3-field__icon"><BuildingIcon size={18} /></span>
+                      <span className="ob3-field__label">College</span>
+                      <input
+                        type="text"
+                        placeholder="e.g. RV College of Engineering"
+                        autoComplete="organization"
+                        maxLength={120}
+                        value={college}
+                        onChange={(e) => setCollege(e.target.value)}
+                      />
+                    </label>
+                    <label className="ob3-field">
+                      <span className="ob3-field__icon"><CalendarIcon size={18} /></span>
+                      <span className="ob3-field__label">Graduation year</span>
+                      <select value={gradYear ?? ''} onChange={(e) => setGradYear(Number(e.target.value) || null)}>
+                        <option value="" disabled>Pick the year</option>
+                        {GRAD_YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
+                      </select>
+                    </label>
+                  </div>
+                </>
+              )}
 
-            <div className="ob2-nextbar" aria-hidden="true">
-              {[1, 2, 3, 4].map((n) => (
-                <span key={n} className={`ob2-nextbar__seg${n === 1 ? ' is-now' : ''}`} />
-              ))}
-            </div>
+              {/* ---- 3 · experience ---- */}
+              {step === 'experience' && (
+                <>
+                  <h1 className="ob3-q">How much have you debugged so far?</h1>
+                  <p className="ob3-sub">Honest answer — day one is built around exactly this.</p>
+                  <div className="ob3-cards ob3-cards--2" role="radiogroup" aria-label="Experience">
+                    {EXPERIENCE.map((x) => (
+                      <button key={x.id} type="button" role="radio" aria-checked={expChoice === x.id}
+                        className={`ob3-card${expChoice === x.id ? ' is-on' : ''}`} onClick={() => setExpChoice(x.id)}>
+                        <span className="ob3-card__top">
+                          <span className="ob3-card__icon">{markFor(x.mark, 22)}</span>
+                          <span className="ob3-card__radio" aria-hidden="true" />
+                        </span>
+                        <span className="ob3-card__label">{x.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                  {exp && <p className="ob3-echo">{exp.line}</p>}
+                </>
+              )}
 
-            <div className="ob2-nextsteps">
-              <div className="ob2-nextstep">
-                <span className="ob2-nextstep__btn is-solid">Your goal</span>
-                <p>What you want from this — the plan bends around it.</p>
-              </div>
-              <div className="ob2-nextstep">
-                <span className="ob2-nextstep__btn is-ghost">Your background</span>
-                <p>Where you are today — college, graduate, switching fields.</p>
-              </div>
-              <div className="ob2-nextstep">
-                <span className="ob2-nextstep__btn is-ghost">A skill check</span>
-                <p>
-                  5 quick questions built by the AI on what you already know —
-                  type topics like port scanning and it checks those, not
-                  something generic.
-                </p>
-              </div>
-              <div className="ob2-nextstep">
-                <span className="ob2-nextstep__btn is-ghost">Your role paths</span>
-                <p>The roles the market actually rewards for you — salary, competition, Japan.</p>
-              </div>
-            </div>
+              {/* ---- 4 · goal ---- */}
+              {step === 'goal' && (
+                <>
+                  <h1 className="ob3-q">What are you aiming at?</h1>
+                  <p className="ob3-sub">One pick — the plan counts down to it.</p>
+                  <div className="ob3-cards ob3-cards--3" role="radiogroup" aria-label="Goal">
+                    {GOALS.map((g) => (
+                      <button key={g.id} type="button" role="radio" aria-checked={goal === g.id}
+                        className={`ob3-card${goal === g.id ? ' is-on' : ''}`} onClick={() => setGoal(g.id)}>
+                        <span className="ob3-card__top">
+                          <span className="ob3-card__icon">{markFor(g.mark, 22)}</span>
+                          <span className="ob3-card__radio" aria-hidden="true" />
+                        </span>
+                        <span className="ob3-card__label">{g.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                  {goal && <p className="ob3-echo">{GOALS.find((g) => g.id === goal)?.line}</p>}
+                </>
+              )}
 
-            <button type="button" className="ob2-cta" onClick={() => go('goal')}>
-              Let’s go →
-            </button>
-          </section>
-        )}
+              {/* ---- 5 · nightly reminder ---- */}
+              {step === 'reminder' && (
+                <>
+                  <h1 className="ob3-q">Nightly reminder — what time works?</h1>
+                  <p className="ob3-sub">
+                    Confirm a time and we’ll email you a two-minute nightly check-in
+                    {email ? <> to <b>{email}</b></> : null}.
+                  </p>
+                  <div className="ob3-times" role="radiogroup" aria-label="Reminder time">
+                    {REMINDER_TIMES.map((t) => (
+                      <button key={t} type="button" role="radio" aria-checked={reminderOn && reminderTime === t}
+                        className={`ob3-time${reminderOn && reminderTime === t ? ' is-on' : ''}`}
+                        onClick={() => { setReminderOn(true); setReminderTime(t); }}>
+                        <span className="ob3-time__clock" aria-hidden="true"><ClockIcon size={15} /></span>
+                        {t}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="ob3-quietline">
+                    <span className="ob3-quietline__icon" aria-hidden="true"><MailIcon size={15} /></span>
+                    {reminderOn ? (
+                      <>
+                        One email a night, nothing else.{' '}
+                        <button type="button" className="ob3-linkbtn" onClick={() => setReminderOn(false)}>
+                          Don’t email me
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        Nightly email is off.{' '}
+                        <button type="button" className="ob3-linkbtn" onClick={() => setReminderOn(true)}>
+                          Actually, email me
+                        </button>
+                      </>
+                    )}
+                  </p>
+                  {!reminderOn && (
+                    <p className="ob3-echo">No email — the dashboard still waits for you every night.</p>
+                  )}
+                </>
+              )}
 
-        {/* ---- Q1: goal (path-aware) ---- */}
-        {step === 'goal' && options && (
-          <section className="ob2-step" aria-label="Your goal">
-            <p className="ob2__count">Question 1 of 4</p>
-            <h1 className="ob2__q">What’s your goal?</h1>
-            <p className="ob2__sub">On the {pickedTrack?.name} track — pick the one that’s most true.</p>
-            <div className="ob2-rows" role="radiogroup" aria-label="Your goal">
-              {options.goals.map((g) => (
-                <button key={g} type="button" role="radio" aria-checked={answers.goal === g}
-                  className={`ob2-row${answers.goal === g ? ' is-on' : ''}`} onClick={() => setAnswers((a) => ({ ...a, goal: g }))}>
-                  <span className="ob2-row__dot" aria-hidden="true" />
-                  <span className="ob2-row__text">{g}</span>
+              <div className="ob3-nav">
+                {stepIndex > 0 && (
+                  <button type="button" className="ob3-back" onClick={back}>Back</button>
+                )}
+                <button type="button" className={`ob3-next${answered ? '' : ' is-idle'}`} disabled={!answered || save === 'saving'} onClick={next}>
+                  {isLast
+                    ? (save === 'saving' ? <span className="ob3-dots" aria-label="Saving"><i /><i /><i /></span> : save === 'error' ? 'Retry' : 'Finish →')
+                    : 'Next'}
                 </button>
-              ))}
-            </div>
-            <div className="ob2__nav">
-              <button type="button" className="ob2__back" onClick={back}>← Back</button>
-            </div>
-            <button type="button" className="ob2-cta" disabled={!answers.goal} onClick={next}>Continue</button>
-          </section>
-        )}
-
-        {/* ---- the dopamine micro-quiz: spot the phish ---- */}
-        {step === 'micro' && (
-          <section className="ob2-step" aria-label="Quick break — spot the phish">
-            <p className="ob2__count">Quick break — 10 seconds</p>
-            <h1 className="ob2__q">Which email is the phish?</h1>
-            <p className="ob2__sub">Tap one. Trust your gut — this is what the job feels like.</p>
-            <div className="ob2-phish">
-              <button
-                type="button"
-                className={`ob2-phish__mail is-a${phishPick === 'a' ? ' is-pick' : ''}`}
-                onClick={() => { playPing(); setPhishPick('a'); }}
-              >
-                <span className="ob2-phish__from">security@yourbank-verify.ru</span>
-                <span className="ob2-phish__subj">URGENT — verify your password now</span>
-                <span className="ob2-phish__body">Your account will be locked in 24 hours unless you confirm your password on our secure page.</span>
-              </button>
-              <button
-                type="button"
-                className={`ob2-phish__mail is-b${phishPick === 'b' ? ' is-pick' : ''}`}
-                onClick={() => setPhishPick('b')}
-              >
-                <span className="ob2-phish__from">no-reply@yourbank.com</span>
-                <span className="ob2-phish__subj">Your monthly statement is ready</span>
-                <span className="ob2-phish__body">Your statement for this month is available in the app. We never ask for your password by email.</span>
-              </button>
-            </div>
-            {phishPick && (
-              <div className={`ob2-phish__verdict is-${phishPick === 'a' ? 'right' : 'wrong'}`}>
-                {phishPick === 'a'
-                  ? 'Exactly — the lookalike domain and the urgency are the tells. That instinct is the job.'
-                  : 'Actually, that one’s real — the other mail shouts urgency from a lookalike domain. Now you know the tell.'}
               </div>
-            )}
-            <div className="ob2__nav">
-              <button type="button" className="ob2__back" onClick={back}>← Back</button>
+              {save === 'error' && <p className="ob3-err" role="alert">{saveMsg}</p>}
             </div>
-            {phishPick && (
-              <button type="button" className="ob2-cta" onClick={next}>Continue</button>
-            )}
-          </section>
-        )}
+          </div>
+        </section>
 
-        {/* ---- Q2: situation ---- */}
-        {step === 'situation' && (
-          <section className="ob2-step" aria-label="Your current situation">
-            <p className="ob2__count">Question 2 of 4</p>
-            <h1 className="ob2__q">What’s your current situation?</h1>
-            <p className="ob2__sub">“Still in college” is completely fine — the plan is built around where you are.</p>
-            <div className="ob2-rows" role="radiogroup" aria-label="Your current situation">
-              {['Still in college', 'Final year', 'Graduated, job hunting', 'Working — switching fields'].map((o) => (
-                <button key={o} type="button" role="radio" aria-checked={answers.situation === o}
-                  className={`ob2-row${answers.situation === o ? ' is-on' : ''}`} onClick={() => setAnswers((a) => ({ ...a, situation: o }))}>
-                  <span className="ob2-row__dot" aria-hidden="true" />
-                  <span className="ob2-row__text">{o}</span>
-                </button>
-              ))}
+        {/* ================= right: the live preview ================= */}
+        <aside className="ob3-right" aria-hidden="true">
+          <span className="ob3-stars" />
+          <div className="ob3-preview">
+            <p className="ob3-preview__tag">Live preview — your plan</p>
+            <h2 className="ob3-preview__title">
+              {role ? `${role.label === 'Not sure' ? 'Your plan' : `Your ${role.label}`} · 90 days` : 'Your 90-day plan'}
+            </h2>
+
+            <div className="ob3-meter">
+              <div className="ob3-meter__head"><span>Day 1</span><span>of 90</span></div>
+              <div className="ob3-meter__bar"><span className="ob3-meter__fill" /></div>
             </div>
-            <div className="ob2__nav">
-              <button type="button" className="ob2__back" onClick={back}>← Back</button>
-            </div>
-            <button type="button" className="ob2-cta" disabled={!answers.situation} onClick={next}>Continue</button>
-          </section>
-        )}
 
-        {/* ---- Q3: knowledge, strictly relevant to the path ---- */}
-        {step === 'knowledge' && options && (
-          <section className="ob2-step" aria-label="What you already know">
-            <p className="ob2__count">Question 3 of 4</p>
-            <h1 className="ob2__q">What do you already know?</h1>
-            <p className="ob2__sub">
-              {pickedTrack?.name} only — tap every area you know something about,
-              or start from zero. The AI calibrates your skill check to exactly
-              this.
-            </p>
-
-            <div className="ob2-areas" role="group" aria-label="Areas you know">
-              <button
-                type="button"
-                className={`ob2-area${areas.length === 0 ? ' is-zero' : ''}`}
-                onClick={() => setAreas([])}
-              >
-                Nothing yet — start from zero
-              </button>
-              {options.areas.map((a) => (
-                <button
-                  key={a.key}
-                  type="button"
-                  aria-pressed={areas.includes(a.key)}
-                  className={`ob2-area${areas.includes(a.key) ? ' is-on' : ''}`}
-                  onClick={() => setAreas((ar) => (ar.includes(a.key) ? ar.filter((x) => x !== a.key) : [...ar, a.key]))}
-                >
-                  {a.name}
-                </button>
+            <div className="ob3-missions">
+              {missions.map((m, i) => (
+                <div key={m} className={`ob3-mission${i === 0 ? ' is-done' : ''}`}>
+                  <span className="ob3-mission__check" aria-hidden="true">{i === 0 ? '✓' : ''}</span>
+                  <span className="ob3-mission__text">{m}</span>
+                </div>
               ))}
             </div>
 
-            <div className="ob2-typed">
-              <label className="ob2-typed__label" htmlFor="ob2-topics">
-                Or type the topics and skills you already know — comma separated
-              </label>
-              <input
-                id="ob2-topics"
-                className="ob2-input"
-                placeholder="e.g. git, linux, excel, port scanning"
-                maxLength={200}
-                value={topicsText}
-                onChange={(e) => setTopicsText(e.target.value)}
-              />
+            <div className="ob3-facts">
+              {role && roleChoice !== 'Not sure' && (
+                <span className="ob3-fact"><b>Track</b>{role.track}</span>
+              )}
+              {exp && <span className="ob3-fact"><b>Level</b>{exp.label}</span>}
+              {goal && <span className="ob3-fact"><b>Aim</b>{goal}</span>}
+              {college.trim() && (
+                <span className="ob3-fact"><b>College</b>{college.trim()}{gradYear ? ` · ${gradYear}` : ''}</span>
+              )}
+              {reminderOn && reminderTime && (
+                <span className="ob3-fact"><b>Nightly email</b>{reminderTime}</span>
+              )}
+              {!reminderOn && <span className="ob3-fact"><b>Nightly email</b>off</span>}
             </div>
 
-            <div className="ob2__nav">
-              <button type="button" className="ob2__back" onClick={back}>← Back</button>
-            </div>
-            <button type="button" className="ob2-cta" onClick={next}>Continue</button>
-          </section>
-        )}
-
-        {/* ---- the AI builds the skill check ---- */}
-        {step === 'genq' && (
-          <section className="ob2-step" aria-label="Creating your questions">
-            <p className="ob2__count">The skill check</p>
-            <h1 className="ob2__q">Now we are going to do a small skill check.</h1>
-            <div className="ob2-loading" role="status" aria-live="polite">
-              <span className="ob2-spinner" aria-hidden="true" />
-              <p className="ob2-loading__label">Just wait while we are creating the questions — personalised to your answers.</p>
-              <p className="ob2-loading__note">Real time — usually a few seconds, never more than ten.</p>
-            </div>
-            {checkErr ? <p className="ob2__save is-err" role="alert">{checkErr}</p> : null}
-          </section>
-        )}
-
-        {/* ---- the AI-built skill check ---- */}
-        {checkIndex >= 0 && currentQ && (
-          <section className="ob2-step" aria-label={currentQ.q}>
-            <p className="ob2__count">Skill check — {checkIndex + 1} of {checkTotal}</p>
-            <h1 className="ob2__q">{currentQ.q}</h1>
-            <div className="ob2-rows" role="radiogroup" aria-label={currentQ.q}>
-              {currentQ.options.map((o, oi) => (
-                <button key={o} type="button" role="radio" aria-checked={checkPicks[checkIndex] === oi}
-                  className={`ob2-row${checkPicks[checkIndex] === oi ? ' is-on' : ''}`} onClick={() => { playPing(); setCheckPicks((p) => { const n = [...p]; n[checkIndex] = oi; return n; }); }}>
-                  <span className="ob2-row__dot" aria-hidden="true" />
-                  <span className="ob2-row__text">{o}</span>
-                </button>
-              ))}
-            </div>
-            <div className="ob2__nav">
-              <button type="button" className="ob2__back" onClick={back}>← Back</button>
-            </div>
-            <button type="button" className="ob2-cta" disabled={checkPicks[checkIndex] === undefined} onClick={next}>Continue</button>
-          </section>
-        )}
-
-        {/* ---- the AI reads the market: 3 paths + the verdict ---- */}
-        {step === 'genpaths' && (
-          <section className="ob2-step" aria-label="Comparing the paths">
-            <p className="ob2__count">Reading the market for you</p>
-            <h1 className="ob2__q">Three paths. One honest answer.</h1>
-            <div className="ob2-loading" role="status" aria-live="polite">
-              <span className="ob2-spinner" aria-hidden="true" />
-              <p className="ob2-loading__label">Comparing the 3 paths against your answers — and against how crowded each one is right now.</p>
-            </div>
-            {pathsErr ? <p className="ob2__save is-err" role="alert">{pathsErr}</p> : null}
-          </section>
-        )}
-
-        {/* ---- the 3 paths + the verdict: which one is better ---- */}
-        {step === 'paths' && aiPaths && (
-          <section className="ob2-step" aria-label="The three paths">
-            <p className="ob2__count">Your paths</p>
-            <h1 className="ob2__q">Three paths. One honest answer.</h1>
-            <p className="ob2__sub">{aiPaths.verdict}</p>
-
-            <div className="ob2-paths" role="radiogroup" aria-label="The three paths">
-              {aiPaths.paths.map((p) => (
-                <button
-                  key={p.name}
-                  type="button"
-                  role="radio"
-                  aria-checked={rolePick === p.name}
-                  className={`ob2-path${rolePick === p.name ? ' is-on' : ''}${p.best ? ' is-best' : ''}`}
-                  onClick={() => setRolePick(p.name)}
-                >
-                  <span className="ob2-path__top">
-                    <span className="ob2-path__name">{p.name}</span>
-                    {p.best && <span className="ob2-path__best">Better in this market</span>}
-                  </span>
-                  <span className="ob2-path__fits">{p.fits}</span>
-                  <span className="ob2-path__stats">
-                    <span className="ob2-path__stat"><b>Salary</b>{p.salary}</span>
-                    <span className={`ob2-path__stat ob2-path__comp is-${p.name.replace(/[^a-z]/gi, '').toLowerCase()}`}><b>Competition</b>{p.competition}</span>
-                  </span>
-                  <span className="ob2-path__japan">Japan — {p.japan}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="ob2__nav">
-              <button type="button" className="ob2__back" onClick={back}>← Back</button>
-            </div>
-            <button type="button" className="ob2-cta" onClick={next}>Continue</button>
-          </section>
-        )}
-
-        {/* ---- done ---- */}
-        {step === 'done' && (
-          <section className="ob2-step" aria-label="All set">
-            <p className="ob2__count">All set</p>
-            <h1 className="ob2__q">You’re in.</h1>
-            <p className="ob2__sub">
-              Everything is saved to your profile on the {pickedTrack?.name} track.
-              Your skill check ({score}/{checkTotal}) tunes where your personalised
-              plan starts.
-            </p>
-            <p className={`ob2__save ${save === 'error' ? 'is-err' : ''}`}>
-              {save === 'saving' && 'Saving…'}
-              {save === 'saved' && 'Saved ✓'}
-              {save === 'error' && saveMsg}
-            </p>
-            <button
-              type="button"
-              className="ob2-cta"
-              disabled={save === 'saving' || save === 'idle'}
-              onClick={() => (save === 'error' ? submit() : window.location.assign('/app'))}
-            >
-              {save === 'saving' || save === 'idle' ? 'Saving…' : save === 'error' ? 'Retry saving' : 'Open my dashboard'}
-            </button>
-          </section>
-        )}
+            <p className="ob3-proofline">#ProofOverResume — every mission ships an artifact.</p>
+          </div>
+        </aside>
       </div>
     </main>
   );

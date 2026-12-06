@@ -10,6 +10,7 @@ import {
   cleanList, cleanStage, cleanTime,
   cleanTrack, cleanYear, cleanDailyTime, cleanPracticeTime,
   cleanSelfRating, cleanTargetDate, cleanRole, cleanPhone,
+  cleanGradYear, cleanReminderTime,
 } from '../lib/personalize.js';
 
 const DATA_DIR = fileURLToPath(new URL('../../data/', import.meta.url));
@@ -61,6 +62,16 @@ function profilePatch(b = {}) {
   if (b.situation !== undefined) patch.situation = str(b.situation, 120);
   if (b.knowledge !== undefined) patch.knowledge = str(b.knowledge, 200);
   if (b.roleInterest !== undefined) patch.roleInterest = str(b.roleInterest, 80);
+  // The five-question flow's answers: the role card they picked (with the
+  // track + plan role derived on the client), college + graduation year,
+  // the debugging-experience card (mirrored to selfRating), and the
+  // nightly reminder slot they confirmed.
+  if (b.roleChoice !== undefined) patch.roleChoice = str(b.roleChoice, 40);
+  if (b.expChoice !== undefined) patch.expChoice = str(b.expChoice, 40);
+  if (b.experience !== undefined) patch.experience = str(b.experience, 80);
+  if (b.gradYear !== undefined) patch.gradYear = cleanGradYear(b.gradYear);
+  if (b.reminderTime !== undefined) patch.reminderTime = cleanReminderTime(b.reminderTime);
+  if (b.reminderOn !== undefined) patch.reminderOn = Boolean(b.reminderOn);
   // The chosen path (cybersecurity or AI/ML) and the knowledge-gauge result —
   // the gauge score is what adjusts where the personalised plan starts.
   if (b.path !== undefined) patch.path = ['cyber', 'aiml'].includes(b.path) ? b.path : null;
@@ -182,6 +193,14 @@ router.post('/', async (req, res) => {
     situation: patch.situation ?? null,
     knowledge: patch.knowledge ?? null,
     roleInterest: patch.roleInterest ?? null,
+    // The five-question flow: the role card they picked, graduation year,
+    // the debugging-experience card, and the nightly reminder they confirmed.
+    roleChoice: patch.roleChoice ?? null,
+    gradYear: patch.gradYear ?? null,
+    experience: patch.experience ?? null,
+    expChoice: patch.expChoice ?? null,
+    reminderTime: patch.reminderTime ?? null,
+    reminderOn: patch.reminderOn ?? true,
     // The plan length the student chose (30/60/90). The default covers every
     // request that predates the choice — including API clients from before it.
     planDays: patch.planDays ?? 90,

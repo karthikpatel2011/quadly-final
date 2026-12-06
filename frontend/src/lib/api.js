@@ -1,11 +1,24 @@
 // Every request goes through the /api prefix; in dev the Vite proxy
 // forwards it to the backend, in production a reverse proxy should do the same.
+// The session token rides along automatically when one is stored — callers
+// can still override with their own headers.
 export async function apiFetch(path, options = {}) {
+  let token = '';
+  try {
+    token = localStorage.getItem('quadly:token') || '';
+  } catch {
+    /* storage unavailable */
+  }
+  const { headers: extra = {}, ...rest } = options;
   let res;
   try {
     res = await fetch(`/api${path}`, {
-      headers: { 'Content-Type': 'application/json' },
-      ...options,
+      ...rest,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...extra,
+      },
     });
   } catch (err) {
     // Backend not reachable: a plain, honest message instead of a cryptic one.

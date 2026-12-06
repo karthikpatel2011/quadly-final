@@ -472,3 +472,18 @@
     transition: none !important;
   }
 }
+
+/* the squad-invite note on the join card (shared class) */
+.qd-iv-capsnote {
+  padding: 10px 12px;
+  border: 1px solid #2a2a33;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  font: 400 12.5px/1.5 var(--font-body);
+  color: #a1a1aa;
+}
+
+.qd-iv-capsnote b {
+  color: #e8e8ec;
+  font-weight: 600;
+}

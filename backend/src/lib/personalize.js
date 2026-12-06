@@ -96,6 +96,17 @@ export function cleanSelfRating(value) {
 export function cleanRole(value, max = 60) {
   return String(value ?? '').trim().slice(0, max) || null;
 }
+// Graduation year as the plain calendar year the student picks.
+export function cleanGradYear(value) {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 2024 && n <= 2036 ? n : null;
+}
+// The nightly reminder slot, "H:MM AM/PM" (e.g. "9:30 PM") — the time the
+// student confirmed for the nightly check-in email.
+export function cleanReminderTime(value) {
+  const s = String(value ?? '').trim().toUpperCase();
+  return /^([1-9]|1[0-2]):[0-5]\d (AM|PM)$/.test(s) ? s : null;
+}
 export function cleanTargetDate(value) {
   const s = String(value ?? '');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
